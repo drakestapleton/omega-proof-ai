@@ -1,0 +1,23 @@
+{
+  "profile_name": "grh_lean",
+  "train_file": "dataset/train.jsonl",
+  "heldout_file": "dataset/heldout_eval.jsonl",
+  "train_count": 68,
+  "heldout_count": 20,
+  "train_branches": [
+    "T1_main_inequality_cutoffs",
+    "T2_theoremA_short_forms",
+    "T3_theoremB_spanning",
+    "T4_theoremC_long_forms"
+  ],
+  "heldout_branches": [
+    "H_analytic_exclusion"
+  ],
+  "branch_overlap": [],
+  "profile_heldout_in_train": [],
+  "id_overlap": [],
+  "forbidden_token_count": 5,
+  "token_leaks": [],
+  "token_leak_count": 0,
+  "pass": true
+}

@@ -1,0 +1,224 @@
+{
+  "model_id": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+  "upstream_base_model": "Qwen/Qwen2.5-3B-Instruct (Sept 2024, pre-Nov-2026)",
+  "riemann_source_adapter": {
+    "path": "experiments/omega_riemann_explainer/results/v2/omega-riemann-v2-lora-best",
+    "sha256": "98b7ed10a14641c5a9cd8b7e59c9889dcaee619f3566b8dcf8bea9d28547cee6",
+    "bytes": 13315774
+  },
+  "data_split": {
+    "train_count": 45,
+    "valid_count": 8
+  },
+  "training": {
+    "command": "/Users/drakestapleton/.venvs/omega-riemann-mlx/bin/python -m mlx_lm lora --model mlx-community/Qwen2.5-3B-Instruct-4bit --train --data /Users/drakestapleton/workspace/omega-principia/experiments/navier_stokes_proof_training/artifacts/mlx_ns_data --resume-adapter-file /Users/drakestapleton/workspace/omega-principia/experiments/omega_riemann_explainer/results/v2/omega-riemann-v2-lora-best/adapters.safetensors --adapter-path /Users/drakestapleton/workspace/omega-principia/experiments/navier_stokes_proof_training/artifacts/omega-ns-after-riemann-3b-lora --iters 60 --batch-size 1 --num-layers 8 --learning-rate 3e-5 --max-seq-length 768 --mask-prompt --grad-checkpoint --seed 42 --val-batches 8 --steps-per-eval 20 --save-every 20 --steps-per-report 10",
+    "runtime_seconds": 103.72,
+    "val_curve": [
+      {
+        "iter": 1,
+        "val_loss": 2.738
+      },
+      {
+        "iter": 20,
+        "val_loss": 2.065
+      },
+      {
+        "iter": 40,
+        "val_loss": 1.82
+      },
+      {
+        "iter": 60,
+        "val_loss": 1.8
+      }
+    ],
+    "selected_best_iter": 60,
+    "selected_best_val_loss": 1.8,
+    "tensors_checked_finite": 112,
+    "best_adapter_sha256": "1f6cfb91214ca75ef9046a428efc4b84505c1994ed070d71a78587c0f7d4e08e",
+    "best_adapter_bytes": 13315774,
+    "best_config_sha256": "2fcdba35234a2c042b3fd7008c31e8778a3cc3f18c7e3b6011da692c09f81743"
+  },
+  "eval_budget": {
+    "temp": 0.0,
+    "seed": 42,
+    "max_tokens": 220,
+    "ns_heldout_count": 24,
+    "riemann_heldout_count": 18,
+    "lean_bin": "/Users/drakestapleton/.elan/bin/lean"
+  },
+  "hardware": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64"
+  },
+  "total_runtime_seconds": 1090.38,
+  "arms": {
+    "qwen25_3b_baseline": {
+      "adapter_path": null,
+      "ns": {
+        "expl_pass": 6,
+        "expl_total": 18,
+        "expl_pass_rate": 0.3333,
+        "expl_mean_claim_recall": 0.2917,
+        "expl_by_task": {
+          "FALSE_INFERENCE": {
+            "passed": 2,
+            "total": 6,
+            "mean_claim_recall": 0.375
+          },
+          "HYPOTHESIS_WHY": {
+            "passed": 3,
+            "total": 6,
+            "mean_claim_recall": 0.3333
+          },
+          "RECONSTRUCT_LEMMA": {
+            "passed": 1,
+            "total": 6,
+            "mean_claim_recall": 0.1667
+          }
+        },
+        "lean_accept": 0,
+        "lean_total": 6,
+        "lean_accept_rate": 0.0
+      },
+      "riemann": {
+        "expl_pass": 9,
+        "expl_total": 12,
+        "expl_pass_rate": 0.75,
+        "expl_mean_claim_recall": 0.5278,
+        "expl_by_task": {
+          "FALSE_INFERENCE": {
+            "passed": 3,
+            "total": 4,
+            "mean_claim_recall": 0.5625
+          },
+          "HYPOTHESIS_WHY": {
+            "passed": 3,
+            "total": 4,
+            "mean_claim_recall": 0.5
+          },
+          "RECONSTRUCT_LEMMA": {
+            "passed": 3,
+            "total": 4,
+            "mean_claim_recall": 0.5208
+          }
+        },
+        "lean_accept": 0,
+        "lean_total": 6,
+        "lean_accept_rate": 0.0
+      },
+      "core_question_excerpt": "To address the question of how a smooth push can produce arbitrarily large local speed in finite time, we need to consider the nature of smooth functions and the implications of their derivatives. Let's break this down step by step.\n\n1. **Smoothness and Derivatives**: A function \\( f \\) is smooth if it is infinitely di"
+    },
+    "qwen25_3b_riemann_v2_lora": {
+      "adapter_path": "/Users/drakestapleton/workspace/omega-principia/experiments/omega_riemann_explainer/results/v2/omega-riemann-v2-lora-best",
+      "ns": {
+        "expl_pass": 5,
+        "expl_total": 18,
+        "expl_pass_rate": 0.2778,
+        "expl_mean_claim_recall": 0.3056,
+        "expl_by_task": {
+          "FALSE_INFERENCE": {
+            "passed": 1,
+            "total": 6,
+            "mean_claim_recall": 0.4167
+          },
+          "HYPOTHESIS_WHY": {
+            "passed": 3,
+            "total": 6,
+            "mean_claim_recall": 0.3333
+          },
+          "RECONSTRUCT_LEMMA": {
+            "passed": 1,
+            "total": 6,
+            "mean_claim_recall": 0.1667
+          }
+        },
+        "lean_accept": 0,
+        "lean_total": 6,
+        "lean_accept_rate": 0.0
+      },
+      "riemann": {
+        "expl_pass": 9,
+        "expl_total": 12,
+        "expl_pass_rate": 0.75,
+        "expl_mean_claim_recall": 0.5486,
+        "expl_by_task": {
+          "FALSE_INFERENCE": {
+            "passed": 3,
+            "total": 4,
+            "mean_claim_recall": 0.5
+          },
+          "HYPOTHESIS_WHY": {
+            "passed": 3,
+            "total": 4,
+            "mean_claim_recall": 0.5625
+          },
+          "RECONSTRUCT_LEMMA": {
+            "passed": 3,
+            "total": 4,
+            "mean_claim_recall": 0.5833
+          }
+        },
+        "lean_accept": 0,
+        "lean_total": 6,
+        "lean_accept_rate": 0.0
+      },
+      "core_question_excerpt": "**Proof by Contradiction:**\n\n**Objective:** That a smooth push cannot produce arbitrarily large local speed in finite time.\n\n**Step 1:** Let the push be represented by a function(t), which is infinitely differentiable (hence, smooth). Suppose, for the sake of contradiction, that it produces arbitrarily large local spee"
+    },
+    "qwen25_3b_ns_after_riemann_lora": {
+      "adapter_path": "/Users/drakestapleton/workspace/omega-principia/experiments/navier_stokes_proof_training/artifacts/omega-ns-after-riemann-3b-lora-best",
+      "ns": {
+        "expl_pass": 5,
+        "expl_total": 18,
+        "expl_pass_rate": 0.2778,
+        "expl_mean_claim_recall": 0.2639,
+        "expl_by_task": {
+          "FALSE_INFERENCE": {
+            "passed": 2,
+            "total": 6,
+            "mean_claim_recall": 0.3333
+          },
+          "HYPOTHESIS_WHY": {
+            "passed": 3,
+            "total": 6,
+            "mean_claim_recall": 0.3333
+          },
+          "RECONSTRUCT_LEMMA": {
+            "passed": 0,
+            "total": 6,
+            "mean_claim_recall": 0.125
+          }
+        },
+        "lean_accept": 4,
+        "lean_total": 6,
+        "lean_accept_rate": 0.6667
+      },
+      "riemann": {
+        "expl_pass": 5,
+        "expl_total": 12,
+        "expl_pass_rate": 0.4167,
+        "expl_mean_claim_recall": 0.3889,
+        "expl_by_task": {
+          "FALSE_INFERENCE": {
+            "passed": 0,
+            "total": 4,
+            "mean_claim_recall": 0.25
+          },
+          "HYPOTHESIS_WHY": {
+            "passed": 2,
+            "total": 4,
+            "mean_claim_recall": 0.4375
+          },
+          "RECONSTRUCT_LEMMA": {
+            "passed": 3,
+            "total": 4,
+            "mean_claim_recall": 0.4792
+          }
+        },
+        "lean_accept": 4,
+        "lean_total": 6,
+        "lean_accept_rate": 0.6667
+      },
+      "core_question_excerpt": "Speed and acceleration are related by the second derivative of position with respect to time. A smooth push produces a smooth acceleration, so the acceleration is a smooth function."
+    }
+  }
+}

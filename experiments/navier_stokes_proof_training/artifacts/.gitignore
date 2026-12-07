@@ -1,0 +1,5 @@
+# Ignore large regenerable adapter weights and MLX data cache (exact SHA-256 pinned in eval_3b_summary.json)
+*.safetensors
+mlx_ns_data/
+omega-ns-after-riemann-3b-lora/
+omega-ns-after-riemann-3b-lora-best/*.safetensors

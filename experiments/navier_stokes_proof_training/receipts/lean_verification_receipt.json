@@ -1,0 +1,57 @@
+{
+  "schema": "omega-lean4-audit-v1",
+  "date_utc": "2026-12-06",
+  "upstream_replay": {
+    "repo": "https://github.com/openai/NavierStokesAndEuler",
+    "commit": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "build_jobs": 9580,
+    "build_exit_code": 0,
+    "comparator_config": "ComparatorChallenges/NavierStokes.json",
+    "comparator_exit_code": 0,
+    "nanoda_verdict": "nanoda kernel accepts the solution",
+    "lean_kernel_verdict": "Lean default kernel accepts the solution",
+    "sorry_count": 0,
+    "native_decide_count": 0,
+    "axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "verified_declarations": [
+      "NavierStokes.Comparator.navier_stokes_breakdown_R3",
+      "NavierStokes.Comparator.navier_stokes_breakdown_periodic",
+      "NavierStokesR3.theorem_1_1",
+      "NavierStokesR3.theorem_1_1_with_initial_rest",
+      "NavierStokesR3.theorem_1_1_with_dissipation",
+      "NavierStokes.PeriodicPaper.periodic_corollary",
+      "NavierStokes.LocalResidualFlatness.selected_schedule",
+      "NavierStokes.LocalAngularGrowth.selected_candidate_one_with_angular_growth",
+      "NavierStokesR3.CompactEnergy.candidate_integrable_dissipation"
+    ],
+    "inspected_only_separate_euler": [
+      "Euler.euler_breakdown_R3",
+      "Euler.exists_compact_smooth_euler_singularity"
+    ]
+  },
+  "mechanism_oracle": {
+    "file": "experiments/navier_stokes_proof_training/lean/MechanismOracle.lean",
+    "sorry_count": 0,
+    "native_decide_count": 0,
+    "axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "broken_model_controls": [
+      {"name": "OmegaProofMechanism.neg_ctrl_ns_large_h_breaks_core_energy", "refuted": true, "verdict": "REFUTED_AS_EXPECTED"},
+      {"name": "OmegaProofMechanism.neg_ctrl_ns_wrong_cross_coeff_fails", "refuted": true, "verdict": "REFUTED_AS_EXPECTED"},
+      {"name": "OmegaProofMechanism.neg_ctrl_ns_cone_boundary_loses_positivity", "refuted": true, "verdict": "REFUTED_AS_EXPECTED"},
+      {"name": "OmegaProofMechanism.neg_ctrl_ns_half_cube_overlaps", "refuted": true, "verdict": "REFUTED_AS_EXPECTED"},
+      {"name": "OmegaProofMechanism.neg_ctrl_rh_complex_quad_violates_turan", "refuted": true, "verdict": "REFUTED_AS_EXPECTED"}
+    ]
+  },
+  "sorry_count": 0,
+  "native_decide_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "broken_model_controls": [
+    {"name": "OmegaProofMechanism.neg_ctrl_ns_large_h_breaks_core_energy", "refuted": true, "verdict": "REFUTED_AS_EXPECTED"},
+    {"name": "OmegaProofMechanism.neg_ctrl_ns_wrong_cross_coeff_fails", "refuted": true, "verdict": "REFUTED_AS_EXPECTED"},
+    {"name": "OmegaProofMechanism.neg_ctrl_ns_cone_boundary_loses_positivity", "refuted": true, "verdict": "REFUTED_AS_EXPECTED"},
+    {"name": "OmegaProofMechanism.neg_ctrl_ns_half_cube_overlaps", "refuted": true, "verdict": "REFUTED_AS_EXPECTED"},
+    {"name": "OmegaProofMechanism.neg_ctrl_rh_complex_quad_violates_turan", "refuted": true, "verdict": "REFUTED_AS_EXPECTED"}
+  ],
+  "verdict": "PASS"
+}

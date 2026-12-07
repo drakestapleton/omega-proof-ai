@@ -1,0 +1,148 @@
+{
+  "pinned_source": {
+    "repo": "https://github.com/lsernau/grh-lean",
+    "commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "edition": "grh",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "lean_files": 803,
+    "total_lines": 477124,
+    "sorry_count": 0,
+    "native_decide_count": 0,
+    "custom_axiom_count": 0,
+    "computational_certificates": "none"
+  },
+  "steps": [
+    {
+      "id": "S0",
+      "branch": "H_analytic_exclusion",
+      "declaration": "riemannHypothesis",
+      "file": "grh/src/Main.lean",
+      "line": 5,
+      "signature": "theorem riemannHypothesis : RiemannHypothesis := New.zeta_zeros_on_line New.grh",
+      "known_before": "New.grh (nonvanishing of all Dirichlet L-functions for Re(s) > 1/2, pole excluded) and New.zeta_zeros_on_line.",
+      "possible_after": "Every nontrivial zero of riemannZeta has Re(s) = 1/2.",
+      "enabling_theorems": ["New.zeta_zeros_on_line", "New.grh"],
+      "key_idea": "Reduce Re(s) = 1/2 to one-sided nonvanishing in Re(s) > 1/2 across all Dirichlet L-functions.",
+      "math_vs_bookkeeping": {
+        "math": "None beyond invoking reflection and half-plane nonvanishing.",
+        "bookkeeping": "Identifies Mathlib's RiemannHypothesis with Statements.RiemannZetaZerosOnLine."
+      }
+    },
+    {
+      "id": "S1",
+      "branch": "H_analytic_exclusion",
+      "declaration": "New.zeta_zeros_on_line",
+      "file": "grh/src/New/Main.lean",
+      "line": 47,
+      "signature": "lemma New.zeta_zeros_on_line (h : DirichletLNonvanishingRightOfHalf) : RiemannZetaZerosOnLine",
+      "known_before": "A nontrivial zero s of riemannZeta (s != 1, not a negative even integer) and DirichletLNonvanishingRightOfHalf.",
+      "possible_after": "Both s.re <= 1/2 and 1 - s.re <= 1/2, forcing s.re = 1/2.",
+      "enabling_theorems": ["completedRiemannZeta_one_sub", "New.grh", "riemannZeta_zero", "Gammaℝ_eq_zero_iff"],
+      "key_idea": "Functional-equation symmetry s -> 1 - s alone permits off-line pairs {rho, 1 - rho}; combining it with nonvanishing in Re(z) > 1/2 rules out both Re(s) > 1/2 and Re(s) < 1/2.",
+      "math_vs_bookkeeping": {
+        "math": "Functional equation reflection s -> 1 - s paired with right half-plane nonvanishing.",
+        "bookkeeping": "Excludes s = 0, verifies Gammaℝ s != 0 to pass to completedRiemannZeta, and casts riemannZeta as the mod-1 Dirichlet L-function."
+      },
+      "interpretation": "Symmetry is a mirror at Re(s) = 1/2; it guarantees an off-line zero on the left has a partner on the right, where New.grh excludes it."
+    },
+    {
+      "id": "S2",
+      "branch": "H_analytic_exclusion",
+      "declaration": "New.grh",
+      "file": "grh/src/New/Reduction/OneSidedBound.lean",
+      "line": 239,
+      "signature": "theorem grh : DirichletLNonvanishingRightOfHalf",
+      "known_before": "Dirichlet's theorem at Re(s) >= 1, the one-sided bound eventually_primeRemainder_le_rpow for 18480 | q0 and d == q0/2 - 1 mod q0, and LFunction_ne_zero_of_primeRemainder_le.",
+      "possible_after": "L(rho, chi) != 0 for every modulus q >= 1, every character chi mod q, and every rho with Re(rho) > 1/2 (except principal pole at 1).",
+      "enabling_theorems": ["DirichletCharacter.LFunction_ne_zero_of_one_le_re", "New.eventually_primeRemainder_le_rpow", "New.LFunction_ne_zero_of_primeRemainder_le", "LFunction_changeLevel"],
+      "key_idea": "Insert beta with 1/2 < beta < Re(rho), amplify modulus to q0 = 18480*q with d0 = 9240*q - 1 = q0/2 - 1, and apply the one-sided criterion.",
+      "math_vs_bookkeeping": {
+        "math": "Strict gap beta in (1/2, Re(rho)) turns x^(-1/2+eps) into x^(beta-1) with margin below Re(rho).",
+        "bookkeeping": "Verifies d0 coprime to 18480*q and strips finitely many nonzero Euler factors via LFunction_changeLevel."
+      }
+    },
+    {
+      "id": "S3",
+      "branch": "H_analytic_exclusion",
+      "declaration": "New.LFunction_ne_zero_of_primeRemainder_le",
+      "file": "grh/src/New/Reduction/Zeros/Criterion.lean",
+      "line": 37,
+      "signature": "theorem New.LFunction_ne_zero_of_primeRemainder_le ... : ψ.LFunction ρ ≠ 0",
+      "known_before": "For every prime d == d0 mod q0 (with 8 | q0, d0 % 8 = 7, gcd(d0, q0) = 1), eventually primeRemainder d q0 x <= x^(beta - 1) where beta > 1/2.",
+      "possible_after": "L(rho, psi) != 0 for every psi mod q0 and every rho != 1 with Re(rho) > beta. DECISIVE ANALYTIC EXCLUSION POINT.",
+      "enabling_theorems": ["New.exists_entireL_quadTwist_ne_zero", "New.isPolar_primeRemainder", "New.IsPolar.landau"],
+      "key_idea": "Choose a good prime d with no twisted zeros in {Re(s) >= beta, |Im(s)| <= |Im(rho)|} so n(rho) cannot be canceled by n'(rho); then real-axis residues Re(r(x)) >= 0 force Landau's nonnegative Laplace integral to converge up to beta, killing any pole at rho.",
+      "math_vs_bookkeeping": {
+        "math": "Quadratic-twist zero-density avoidance + Laplace pole visibility + Landau's sign obstruction.",
+        "bookkeeping": "Congruence casts in ZMod q0, x = exp v substitution, and unwrapping entireL psi back to psi.LFunction for principal psi."
+      },
+      "interpretation": "An off-line zero in Re(s) > beta creates an oscillation in R_{q0}(x) that would force a real-axis blowup of the nonnegative shifted Laplace transform, but real zeros have the wrong residue sign."
+    },
+    {
+      "id": "S3a",
+      "branch": "H_analytic_exclusion",
+      "declaration": "New.exists_entireL_quadTwist_ne_zero",
+      "file": "grh/src/Lib/Analytic/QuadraticTwist.lean",
+      "line": 796,
+      "signature": "lemma exists_entireL_quadTwist_ne_zero ... : ∃ d : Primes, ((d : ℕ) : ZMod N) = a ∧ ∀ χ s, β ≤ s.re → |s.im| ≤ H → entireL (quadTwist χ d) s ≠ 0",
+      "known_before": "Zero-density bound O(X^(1 - delta/2)) for bad primes via smoothed Jacobi theta series, Hadamard three-lines, and Polya-Vinogradov, plus divergence of sum_{p == a} log p / p.",
+      "possible_after": "Guarantees a prime d == d0 mod q0 with n'(s) = 0 on the box {Re(s) >= beta, |Im(s)| <= |Im(rho)|}.",
+      "enabling_theorems": ["New.zero_density_quadTwist", "New.sum_thetaTailIntegral_le", "New.norm_sum_jacobiSym_le", "New.legendreSym_eq_jacobiSym_ordCompl"],
+      "key_idea": "Prevent accidental cancellation n(rho) - n'(rho) = 0 by showing almost all primes d in the residue class have zero-free quadratic twists in the box.",
+      "math_vs_bookkeeping": {
+        "math": "Smoothed theta-series mollifier + three-lines + Polya-Vinogradov mean square.",
+        "bookkeeping": "Reciprocity rewriting (n/d) = (-d/n_odd) using d == 7 mod 8."
+      }
+    },
+    {
+      "id": "S3b",
+      "branch": "H_analytic_exclusion",
+      "declaration": "New.IsPolar.landau",
+      "file": "grh/src/Lib/Analytic/Landau.lean",
+      "line": 217,
+      "signature": "lemma IsPolar.landau {r : ℂ → ℂ} (h : IsPolar E r) {β : ℝ} (hβ : 0 < β) (hr : ∀ x : ℝ, β < x → 0 ≤ (r x).re) (hE_le : ∀ᶠ v : ℝ in atTop, E v ≤ Real.exp ((β - 1) * v)) {ρ : ℂ} (hρ : β < ρ.re) : r ρ = 0",
+      "known_before": "One-sided bound E(v) <= exp((beta - 1)v), meromorphic continuation Phi of the Laplace transform with simple poles of residue r, and Re(r(x)) >= 0 for real x > beta.",
+      "possible_after": "r(rho) = 0 for every complex rho with Re(rho) > beta.",
+      "enabling_theorems": ["New.exists_measure_laplace_eq", "New.exists_Ioi_subset_integrableExpSet", "New.mem_integrableExpSet_of_summable_taylor"],
+      "key_idea": "Shift Phi by K/(s-beta) to form the Laplace transform Psi of a nonnegative measure. At the abscissa a > beta, nonnegativity forces residue >= 0 while -Re(r(a)) <= 0, making a removable and extending convergence past a.",
+      "math_vs_bookkeeping": {
+        "math": "Landau's theorem: a nonnegative Laplace integral has its leftmost singularity on the real axis.",
+        "bookkeeping": "Bounding E(v) on compact [0, Y] to choose K and constructing the supremum a = sSup (insert beta S^c)."
+      }
+    },
+    {
+      "id": "S4",
+      "branch": "T1_main_inequality_cutoffs",
+      "declaration": "New.eventually_primeRemainder_le_rpow",
+      "file": "grh/src/New/Reduction/OneSidedBound.lean",
+      "line": 200,
+      "signature": "theorem eventually_primeRemainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq₀ : 18480 ∣ q₀) {d : ℕ} [hd_prime : Fact d.Prime] (hd : d ≡ q₀ / 2 - 1 [MOD q₀]) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ y : ℝ in atTop, primeRemainder d q₀ y ≤ y ^ (-1 / 2 + ε)",
+      "known_before": "star_inequality at scales x << x1 << b with m >= sqrt(x), plus classical PNT |R(y)| <= (log y)^(-B) applied at the huge cutoff x1 = exp(x^(eps/12)).",
+      "possible_after": "Pure one-sided upper bound R_{q0}(y) <= y^(-1/2 + eps) for all large real y.",
+      "enabling_theorems": ["New.eventually_primeRemainder_natCast_le", "New.Data.primeRemainder_le", "New.eventually_abs_primeRemainder_exp_le", "New.star_inequality"],
+      "key_idea": "Use the classical PNT at a super-exponentially larger cutoff x1 so logarithmic decay (log x1)^(-B) becomes polynomial x^(-2), isolating R_{q0}(x) <= O((log b)^6 / m) = O(x^(-1/2 + 6*eps)).",
+      "math_vs_bookkeeping": {
+        "math": "Two-cutoff PNT cancellation + lift count m ~ sqrt(x) giving the -1/2 exponent.",
+        "bookkeeping": "Integer-to-real floor interpolation (26/y) and delta = min(1/200, eps/7) rescaling."
+      }
+    },
+    {
+      "id": "S5",
+      "branch": "T1_main_inequality_cutoffs",
+      "declaration": "New.star_inequality",
+      "file": "grh/src/New/Reduction/MainInequality.lean",
+      "line": 87,
+      "signature": "theorem star_inequality {P : Parameters} (D : Data P) : D.m * D.totalRemainder ≤ D.f * D.a * D.logB ^ 5",
+      "known_before": "Theorem A (short integral source forms & small index), Theorem B (enough translates spanning (1 - 4/b^2) targetDim), and Theorem C (integral forms are long via TwistedLattice product formula).",
+      "possible_after": "Upper bound D.m * D.totalRemainder <= D.f * D.a * D.logB^5 after exact cancellation of targetDim * D.mainAmount.",
+      "enabling_theorems": ["New.Data.span_short_integralRamified_eq_top", "New.Data.indexLe_normalizedPoincare", "New.Data.enough_forms", "New.Data.integral_forms_long", "New.TwistedLattice.covolume_add_index_nonneg"],
+      "key_idea": "Size-vs-divisibility height comparison: Theorems A+B build a near-basis of integral theta lifts compressed by exp(-m * totalRemainder), while Theorem C's adelic product formula gives a lower bound matching mainAmount; subtracting cancels mainAmount.",
+      "math_vs_bookkeeping": {
+        "math": "Cancelling D.mainAmount between the upper bound (A+B) and lower bound (C).",
+        "bookkeeping": "Extracting Fin n basis, proving n >= targetDim/2, and absorbing 4*loss + 2*indexPerDim into f*a*log^5 b."
+      },
+      "interpretation": "If R_{q0}(x) surged too far above x^(-1/2+eps), the integral theta lifts would violate the global product formula for algebraic integers."
+    }
+  ]
+}

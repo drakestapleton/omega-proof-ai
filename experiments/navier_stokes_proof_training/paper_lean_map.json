@@ -1,0 +1,48 @@
+{
+  "pinned_commit": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+  "paper_pdf": "https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf",
+  "paper_sha256": "0e779481c4da40bd28d1e642e1d8ca57447d129610df28dfa5a11e9af8ae228f",
+  "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+  "steps": [
+    {"id": 1, "step": "Clay (C) whole-space breakdown", "paper": "Theorem 1.1, p. 1", "lean_file": "NavierStokes/ComparatorSolution.lean", "lean_line": 16, "lean_decl": "NavierStokes.Comparator.navier_stokes_breakdown_R3", "match": "exact", "branch": "NS-B1"},
+    {"id": 2, "step": "Clay (D) periodic torus breakdown", "paper": "Corollary 10.6, pp. 1, 125", "lean_file": "NavierStokes/ComparatorSolution.lean", "lean_line": 23, "lean_decl": "NavierStokes.Comparator.navier_stokes_breakdown_periodic", "match": "exact", "branch": "NS-HOLD-2"},
+    {"id": 3, "step": "Full Theorem 1.1 with initial rest and integrated dissipation", "paper": "Theorem 1.1 & Lemma 10.4, pp. 1, 121", "lean_file": "NavierStokes/R3/Theorem.lean", "lean_line": 26, "lean_decl": "NavierStokesR3.theorem_1_1_with_initial_rest", "match": "exact", "branch": "NS-B5"},
+    {"id": 4, "step": "Viscosity rescaling nu=1 to all nu>0", "paper": "Section 3 p. 7, eqs (10.22)-(10.23)", "lean_file": "NavierStokes/R3/ViscosityScaling.lean", "lean_line": 172, "lean_decl": "NavierStokesR3.ViscosityScaling.candidate_at_viscosity", "match": "exact", "branch": "NS-B1"},
+    {"id": 5, "step": "Similarity coordinates (X, eta, q) with q - z^2 q^(2h) = tau", "paper": "Section 3.1 (3.2), Section 4.1 (4.1)", "lean_file": "NavierStokes/SimilarityCoordinates.lean", "lean_line": 124, "lean_decl": "NavierStokes.SimilarityCoordinates.coordinateQ", "match": "exact", "branch": "NS-B2"},
+    {"id": 6, "step": "Leading tangential residual as cylindrical stress divergence", "paper": "Proposition 4.2, eq (4.11)", "lean_file": "NavierStokes/ZerothStressIdentity.lean", "lean_line": 44, "lean_decl": "NavierStokes.ZerothStressIdentity.leading_angular_coefficient", "match": "exact", "branch": "NS-B2"},
+    {"id": 7, "step": "Admissible stress cone inequalities", "paper": "Lemma 4.5, eqs (4.20)-(4.22)", "lean_file": "NavierStokes/ConeAlgebra.lean", "lean_line": 69, "lean_decl": "NavierStokes.ConeAlgebra.true_cone_iff", "match": "exact", "branch": "NS-B3"},
+    {"id": 8, "step": "Borel-summed axisymmetric background with annular stress + flat error", "paper": "Proposition 5.5, eq (5.41)", "lean_file": "NavierStokes/ActualBaseResidual.lean", "lean_line": 931, "lean_decl": "NavierStokes.ActualBaseResidual.errorState_common", "match": "indirect through another lemma", "branch": "NS-B3"},
+    {"id": 9, "step": "Two-family oscillatory pulse leading Reynolds-stress cancellation", "paper": "Proposition 7.5, eqs (7.24)-(7.28)", "lean_file": "NavierStokes/ActualPrimaryCovariance.lean", "lean_line": 58, "lean_decl": "NavierStokes.ActualPrimaryCovariance.pair_diagonal_common", "match": "indirect through another lemma", "branch": "NS-B3"},
+    {"id": 10, "step": "Factor-of-2 bilinear cross-covariance for subleading stress repair", "paper": "Proposition 7.6, eqs (7.32)-(7.34)", "lean_file": "NavierStokes/SignedCovariance.lean", "lean_line": 62, "lean_decl": "NavierStokes.SignedCovariance.cross_reconstruct", "match": "exact", "branch": "NS-B4"},
+    {"id": 11, "step": "Exact divergence-free wave velocities via curl of vector potential", "paper": "Lemma 7.7, eq (7.38)", "lean_file": "NavierStokes/LocalizedCurlRealization.lean", "lean_line": 106, "lean_decl": "NavierStokes.LocalizedCurlRealization.native_divergence_zero", "match": "exact", "branch": "NS-B3"},
+    {"id": 12, "step": "Four-operation correction cycle advancing sigma_{j+1} = sigma_j + 1/10", "paper": "Propositions 9.5-9.6, eqs (9.8), (9.18)", "lean_file": "NavierStokes/ActualCycleResidualBounds.lean", "lean_line": 1190, "lean_decl": "NavierStokes.ActualCycleResidualBounds.finite_residual_rates", "match": "indirect through another lemma", "branch": "NS-B4"},
+    {"id": 13, "step": "All-order Cartesian space-time flatness of local residual", "paper": "Theorem 3.1(iii), Prop 9.9, eqs (3.4), (9.20)", "lean_file": "NavierStokes/LocalResidualFlatness.lean", "lean_line": 113, "lean_decl": "NavierStokes.LocalResidualFlatness.selected_schedule", "match": "exact", "branch": "NS-B4"},
+    {"id": 14, "step": "Exterior radial swirl heat equation with identically zero residual", "paper": "Theorem 3.1(iii), eqs (3.5), (10.8)", "lean_file": "NavierStokes/LocalPaperHeat.lean", "lean_line": 40, "lean_decl": "NavierStokes.LocalPaperHeat.Properties.exterior_heat_equation", "match": "exact", "branch": "NS-B4"},
+    {"id": 15, "step": "Inner core swirl blowup u_theta ~ tau^(-1/2-h)", "paper": "Theorem 3.1(iv), eq (3.6)", "lean_file": "NavierStokes/LocalAngularGrowth.lean", "lean_line": 238, "lean_decl": "NavierStokes.LocalAngularGrowth.selected_candidate_one_with_angular_growth", "match": "exact", "branch": "NS-B2"},
+    {"id": 16, "step": "Localization and smooth force extension across t=1", "paper": "Prop 10.1, Lemmas 10.2-10.3, eqs (10.4)-(10.6)", "lean_file": "NavierStokes/CandidateFromLimits.lean", "lean_line": 47, "lean_decl": "NavierStokes.CandidateFromLimits.tracedResidual_smooth", "match": "indirect through another lemma", "branch": "NS-B5"},
+    {"id": 17, "step": "Uniform kinetic energy & finite integrated dissipation via PDE energy balance", "paper": "Lemma 10.4, eq (10.14)", "lean_file": "NavierStokes/R3/IntegratedDissipation.lean", "lean_line": 27, "lean_decl": "NavierStokesR3.CompactEnergy.integrated_energy_balance", "match": "exact", "branch": "NS-B5"},
+    {"id": 18, "step": "Whole-space comparison / uniqueness via heat-kernel Riesz representation", "paper": "Lemma 10.5, eqs (10.15)-(10.19)", "lean_file": "NavierStokes/R3/RieszHeatRepresentation.lean", "lean_line": 46, "lean_decl": "NavierStokesR3.Comparison.integral_heatSecondSymbol", "match": "indirect through another lemma", "branch": "NS-HOLD-1"},
+    {"id": 19, "step": "Periodic torus breakdown via parabolic compression into [-1/4,1/4]^3", "paper": "Corollary 10.6, p. 125", "lean_file": "NavierStokes/PeriodicPaperTheorem.lean", "lean_line": 155, "lean_decl": "NavierStokes.PeriodicPaper.periodic_corollary", "match": "exact", "branch": "NS-HOLD-2"},
+    {"id": 20, "step": "Separate unforced Euler finite-time blowup (distinct theorem)", "paper": "euler.pdf Theorem 1.1", "lean_file": "Euler/Solution.lean", "lean_line": 33, "lean_decl": "Euler.euler_breakdown_R3", "match": "exact", "branch": "NS-HOLD-3"}
+  ],
+  "route_divergences": [
+    {
+      "id": "DIV-1",
+      "topic": "Uniform finite kinetic energy",
+      "paper_physical_route": "Section 2.1 anisotropic volume scaling: l_r ~ tau^(1/2), l_z ~ tau^(1/2-h), Vol ~ tau^(3/2-h), |u|^2 * Vol ~ tau^(1/2-3h) -> 0 for h < 1/6.",
+      "formal_proof_route": "Paper Lemma 10.4 & Lean IntegratedDissipation.integrated_energy_balance + SharpEnergyBound.energy_le_integral_sq: test PDE against u on [0,T] to obtain ||u(t)||_2 <= int_0^t ||f(s)||_2 ds <= F(1) < inf without integrating the self-similar profile."
+    },
+    {
+      "id": "DIV-2",
+      "topic": "Pressure gradient recovery in whole-space comparison",
+      "paper_physical_route": "Paper Lemma 10.5 (pp. 121-123): define pi_* = sum R_i R_j g_ij in H^(-s)(R^3) (s > 3/2), prove Delta H_a = 0 in H^(-3), and apply Calderon-Zygmund L^p commutator bounds.",
+      "formal_proof_route": "Lean NavierStokes/R3/RieszHeatRepresentation.lean + HeatKernel*.lean: express double Riesz multiplier as positive-time heat-semigroup second-derivative integral int_0^inf (-4*pi^2*xi_i*xi_j*exp(-4*pi^2*||xi||^2*s)) ds = rieszSymbol i j xi, avoiding tempered distributions."
+    },
+    {
+      "id": "DIV-3",
+      "topic": "Smooth extension at t=1 and periodic compression",
+      "paper_physical_route": "Paper Lemmas 10.2-10.3 FTC Cauchy convergence + Whitney extension; Corollary 10.6 rescaling remark.",
+      "formal_proof_route": "Lean CandidateFromLimits.tracedResidual_smooth via ftaylorSeries + SpacetimeEndpoint.contDiffOn_joint_extension; PeriodicPaper.periodic_corollary via ParabolicScaling.compressedCandidate into [-1/4, 1/4]^3 preserving singular time t=1."
+    }
+  ]
+}

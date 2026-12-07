@@ -1,0 +1,73 @@
+NavierStokes.Comparator.navier_stokes_breakdown_R3 : ∀ nu > 0,
+  ∃ u₀ f,
+    NavierStokes.Comparator.InitialVelocityConditionDecay u₀ ∧
+      NavierStokes.Comparator.ForceConditionDecay f ∧
+        ¬∃ v p, NavierStokes.Comparator.NavierStokesExistenceAndSmoothnessRn nu u₀ f v p
+NavierStokes.Comparator.navier_stokes_breakdown_periodic : ∀ nu > 0,
+  ∃ u₀ f,
+    NavierStokes.Comparator.InitialVelocityConditionPeriodic u₀ ∧
+      NavierStokes.Comparator.ForceConditionPeriodic f ∧
+        ¬∃ v p, NavierStokes.Comparator.NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f v p
+NavierStokesR3.theorem_1_1 : NavierStokesR3.ProblemStatement.breakdownStatement
+NavierStokesR3.theorem_1_1_with_initial_rest : ∀ (ν : ℝ),
+  0 < ν →
+    ∃ u p f K,
+      NavierStokesR3.ProblemStatement.CandidateProperties ν u p f K ∧
+        ¬Nonempty (NavierStokesR3.ProblemStatement.GlobalFiniteEnergySolution ν f) ∧
+          ∀ (t : ℝ), |t| ≤ 3 / 8 → ∀ (x : NavierStokesR3.ProblemStatement.Space), u (t, x) = 0 ∧ p (t, x) = 0
+NavierStokesR3.theorem_1_1_with_dissipation : ∀ (ν : ℝ),
+  0 < ν →
+    ∃ u p f K,
+      NavierStokesR3.ProblemStatement.CandidateProperties ν u p f K ∧
+        ¬Nonempty (NavierStokesR3.ProblemStatement.GlobalFiniteEnergySolution ν f) ∧
+          IntervalIntegrable (NavierStokesR3.CompactEnergy.l2Norm f) MeasureTheory.volume 0 1 ∧
+            MeasureTheory.IntegrableOn (NavierStokesR3.CompactEnergy.dissipation u) (Set.Ico 0 1) MeasureTheory.volume ∧
+              (∀ T ∈ Set.Ico 0 1,
+                  NavierStokesR3.CompactEnergy.l2Sq u T +
+                      2 * ν * ∫ (t : ℝ) in 0..T, NavierStokesR3.CompactEnergy.dissipation u t ≤
+                    NavierStokesR3.CompactEnergy.cumulativeForceNorm f T ^ 2) ∧
+                2 * ν * ∫ (t : ℝ) in Set.Ico 0 1, NavierStokesR3.CompactEnergy.dissipation u t ≤
+                  NavierStokesR3.CompactEnergy.cumulativeForceNorm f 1 ^ 2
+NavierStokes.PeriodicPaper.periodic_corollary : NavierStokes.PeriodicPaper.breakdownStatement
+NavierStokes.LocalResidualFlatness.selected_schedule : ∃ a,
+  NavierStokes.MixedCandidateWitness.SelectedSchedule NavierStokes.CorrectionInitialization.ActualPrimary.h
+      NavierStokes.ActualCandidateConstruction.selectedQbig NavierStokes.ActualCandidateAssembly.selectedPotentialStages
+      NavierStokes.ActualCandidateAssembly.selectedDirectStages
+      NavierStokes.ActualCandidateAssembly.selectedPressureStages a ∧
+    NavierStokes.MixedDiagonalSchedule.ThreeCutBounds a NavierStokes.CorrectionInitialization.ActualPrimary.h
+        NavierStokes.ActualCandidateAssembly.selectedPotentialStages
+        NavierStokes.ActualCandidateAssembly.selectedDirectStages
+        NavierStokes.ActualCandidateAssembly.selectedPressureStages
+        (fun j => NavierStokes.LocalResidualFlatness.selectedEstimates.gain j / 2)
+        (NavierStokes.MixedDiagonalSchedule.commonLoss
+          NavierStokes.LocalResidualFlatness.selectedEstimates.potentialLoss
+          NavierStokes.LocalResidualFlatness.selectedEstimates.directLoss
+          NavierStokes.LocalResidualFlatness.selectedEstimates.pressureLoss)
+        NavierStokes.PhysicalWaveSum.preterminal ∧
+      NavierStokes.LocalResidualFlatness.AllResidualJetRates NavierStokes.CorrectionInitialization.ActualPrimary.h
+        NavierStokes.ActualCandidateAssembly.selectedPotentialStages
+        NavierStokes.ActualCandidateAssembly.selectedDirectStages
+        NavierStokes.ActualCandidateAssembly.selectedPressureStages a
+NavierStokes.LocalAngularGrowth.selected_candidate_one_with_angular_growth : ∃ u p f K,
+  NavierStokesR3.ProblemStatement.CandidateProperties 1 u p f K ∧
+    NavierStokes.LocalAngularGrowth.AngularGrowth u ∧
+      ∀ (t : ℝ), |t| ≤ 3 / 8 → ∀ (x : NavierStokes.ProblemStatement.Space), u (t, x) = 0 ∧ p (t, x) = 0
+@NavierStokesR3.CompactEnergy.candidate_integrable_dissipation : ∀ {ν : ℝ},
+  0 < ν →
+    ∀ {u f : NavierStokes.ProblemStatement.VelocityField} {p : NavierStokes.ProblemStatement.PressureField}
+      {K : Set NavierStokes.ProblemStatement.Space},
+      NavierStokesR3.ProblemStatement.CandidateProperties ν u p f K →
+        MeasureTheory.IntegrableOn (NavierStokesR3.CompactEnergy.dissipation u) (Set.Ico 0 1) MeasureTheory.volume
+'NavierStokes.Comparator.navier_stokes_breakdown_R3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokes.Comparator.navier_stokes_breakdown_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokesR3.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokesR3.theorem_1_1_with_initial_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokesR3.theorem_1_1_with_dissipation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokes.PeriodicPaper.periodic_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokes.LocalResidualFlatness.selected_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokes.LocalAngularGrowth.selected_candidate_one_with_angular_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NavierStokesR3.CompactEnergy.candidate_integrable_dissipation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

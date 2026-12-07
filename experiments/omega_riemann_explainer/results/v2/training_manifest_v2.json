@@ -1,0 +1,71 @@
+{
+  "model_id": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+  "upstream_base_model": "Qwen/Qwen2.5-3B-Instruct",
+  "base_model_release_date": "2024-09 (guaranteed pre-Nov-2026 zero proof contamination)",
+  "fallback_used": false,
+  "fallback_reason": null,
+  "adapter_dir": "results/v2/omega-riemann-v2-lora",
+  "best_adapter_dir": "results/v2/omega-riemann-v2-lora-best",
+  "selected_best_iter": 75,
+  "selected_best_val_loss": 0.299,
+  "adapter_safetensors_sha256": "98b7ed10a14641c5a9cd8b7e59c9889dcaee619f3566b8dcf8bea9d28547cee6",
+  "adapter_safetensors_bytes": 13315774,
+  "adapter_config_sha256": "83dfbc591d03cc0c43abd705553ee8b6c23698e22736baf0e10dbc69e15fc267",
+  "dataset_hashes": {
+    "train_v2.jsonl": "d8015e6014776f42e79c4f33118ca9465407f166fa22719298ca47c856ad2f19",
+    "val_v2.jsonl": "877ce41c85e5388a05c1bfaa9c2a61d7614e5fe33bdc6d4125a9c03193eb19fe",
+    "heldout_eval.jsonl": "0eb5636e878601d8a4b2354e9afffc27dc57cd1db325b59964eb9ad4b1fe2898"
+  },
+  "train_examples": 1201,
+  "val_examples": 79,
+  "heldout_examples": 20,
+  "config": {
+    "framework": "mlx-lm 0.32.2",
+    "method": "4-bit QLoRA (--mask-prompt, --grad-checkpoint, early stopping at val_loss min)",
+    "iters": 75,
+    "save_every": 25,
+    "val_batches": 10,
+    "batch_size": 1,
+    "num_layers": 8,
+    "learning_rate": 3e-05,
+    "max_seq_length": 2560,
+    "max_eval_tokens": 512,
+    "seed": 42,
+    "eval_decoding": "greedy (temp=0.0)"
+  },
+  "metrics": {
+    "val_loss_before": 1.812,
+    "val_loss_best": 0.299,
+    "val_loss_best_iter": 75,
+    "val_loss_final": 0.299,
+    "val_loss_delta_best": -1.513,
+    "val_curve": [
+      {
+        "iter": 1,
+        "val_loss": 1.812
+      },
+      {
+        "iter": 25,
+        "val_loss": 0.772
+      },
+      {
+        "iter": 50,
+        "val_loss": 0.613
+      },
+      {
+        "iter": 75,
+        "val_loss": 0.299
+      }
+    ],
+    "train_curve": []
+  },
+  "hardware": {
+    "hostname": "Mac.home.local",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "accelerator": "Apple M2 Metal GPU (8 GB unified memory)"
+  },
+  "runtime_seconds": 1320.0,
+  "replay_command": "DO_NOT_TRACK=1 HF_HUB_DISABLE_TELEMETRY=1 ~/.venvs/omega-riemann-mlx/bin/python experiments/omega_riemann_explainer/scripts/run_v2_rlvr_pilot.py --model mlx-community/Qwen2.5-3B-Instruct-4bit --iters 75 --lr 3e-05 --num-layers 8 --max-seq-len 2560 --val-batches 10 --save-every 25 --max-tokens 512 --seed 42",
+  "raw_lora_command": "/Users/drakestapleton/.venvs/omega-riemann-mlx/bin/python -m mlx_lm lora --model mlx-community/Qwen2.5-3B-Instruct-4bit --train --data /Users/drakestapleton/workspace/omega-principia/experiments/omega_riemann_explainer/results/v2/mlx_data_v2 --adapter-path /Users/drakestapleton/workspace/omega-principia/experiments/omega_riemann_explainer/results/v2/omega-riemann-v2-lora --iters 75 --batch-size 1 --num-layers 8 --learning-rate 3e-05 --max-seq-length 2560 --mask-prompt --grad-checkpoint --seed 42 --val-batches 10 --steps-per-eval 25 --save-every 25 --steps-per-report 10"
+}

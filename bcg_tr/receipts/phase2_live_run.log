@@ -1,0 +1,23 @@
+=== PHASE 2 LIVE 35B q36-35b x BCG-TR H2H START 2026-12-02T15:22:28Z ===
+name, driver_version, temperature.gpu, pstate
+NVIDIA GB10, 580.173.02, 43, P8
+XID_BEFORE=0
+spark-window: note, other lanes also want the chip (uxl-brief/SparkPaired L679 L332 L424 L401 L400 L386 L312 L354 L355 L356 L314 L313 L352 L369 L371 L375 L376 L788). Courtesy rule (Drake 2026-10-24): post what you run and for how long on ~/handoffs/BOARD.md, let anyone mid-measurement finish, step aside if asked.
+spark-window: window 20261202T152228Z-82baab open, chip lock exclusive, quiet lock exclusive (waited 3 s); box state in /home/drakestapleton/yardsticks/windows/20261202T152228Z-82baab/open.json
+SPARK_WINDOW_ID=20261202T152228Z-82baab
+Q36_PID=328334 waiting for /health (up to 150s)...
+Q36_READY=1 COLD_LOAD_SEC=56
+{"status":"ok","model":"qwen3.6-35b-a3b-fp8","engine":"omega-zero-cuda","context_window":131072,"precision":"w4","arboris_enabled":true,"arboris_hits":0,"arboris_total":0,"arboris_hit_pct":0}
+
+=== SUITE 1: 64 STRICT OM-2 TASKS (AR vs BCG-TR, max_iters=4, max_tokens=768) ===
+BCG_TR_SUMMARY tasks=64 ar_compile=5 ar_pass=2 bcg_compile=7 bcg_pass=6 bcg_total_iters=245 cycles_blocked=85
+OM2_WALL_SEC=1289
+=== SUITE 2: 32 LEAN 4.36.0 TASKS (AR vs BCG-TR, max_iters=4, max_tokens=768) ===
+BCG_TR_SUMMARY tasks=32 ar_compile=11 ar_pass=9 bcg_compile=15 bcg_pass=12 bcg_total_iters=97 cycles_blocked=37
+LEAN_WALL_SEC=196
+=== Q36-SERVE HEALTH POST-RUN ===
+{"status":"ok","model":"qwen3.6-35b-a3b-fp8","engine":"omega-zero-cuda","context_window":131072,"precision":"w4","arboris_enabled":true,"arboris_hits":35903095,"arboris_total":111248776,"arboris_hit_pct":32}
+
+=== PHASE 2 LIVE RUN COMPLETE ===
+=== CLEANUP 2026-12-02T15:48:12Z ===
+XID_AFTER=0 XID_DELTA=0

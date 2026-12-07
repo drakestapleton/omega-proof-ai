@@ -1,0 +1,22 @@
+{
+  "pass": true,
+  "train_count": 68,
+  "val_count": 3,
+  "heldout_count": 20,
+  "train_branches": [
+    "T1_main_inequality_cutoffs",
+    "T2_theoremA_short_forms",
+    "T3_theoremB_spanning",
+    "T4_theoremC_long_forms"
+  ],
+  "val_branches": [
+    "T1_main_inequality_cutoffs",
+    "T3_theoremB_spanning",
+    "T4_theoremC_long_forms"
+  ],
+  "heldout_branches": [
+    "H_analytic_exclusion"
+  ],
+  "forbidden_tokens_checked": 16,
+  "violations": []
+}

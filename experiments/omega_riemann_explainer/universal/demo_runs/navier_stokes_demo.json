@@ -1,0 +1,110 @@
+{
+  "repo": "navier_stokes",
+  "title": "Navier-Stokes and Euler Finite-Time Singularity (NavierStokesAndEuler)",
+  "host": "spark",
+  "git_commit": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+  "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+  "index": {
+    "profile_name": "navier_stokes",
+    "title": "Navier-Stokes and Euler Finite-Time Singularity (NavierStokesAndEuler)",
+    "repo_root": "/home/drakestapleton/work/ns-proof-replay/NavierStokesAndEuler",
+    "src_dirs": [
+      "Euler",
+      "NavierStokes",
+      "ComparatorChallenges"
+    ],
+    "git_commit": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+    "expected_commit": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+    "commit_matches_expected": true,
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "expected_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "toolchain_matches_expected": true,
+    "num_lean_files": 2657,
+    "num_declarations": 51107,
+    "heldout_branches": [
+      "H_comparator_and_final_blowup"
+    ],
+    "train_decl_count": 51057,
+    "heldout_decl_count": 50,
+    "branch_counts": {
+      "H_comparator_and_final_blowup": 50,
+      "Lib_euler_analysis": 10808,
+      "T1_navier_stokes_r3_and_actual": 6527,
+      "T2_navier_stokes_core": 29619,
+      "T3_euler_packet_dynamics": 3569,
+      "T4_euler_base_and_kernels": 534
+    },
+    "kind_counts": {
+      "abbrev": 899,
+      "class": 3,
+      "def": 10827,
+      "inductive": 14,
+      "instance": 148,
+      "lemma": 29,
+      "structure": 669,
+      "theorem": 38518
+    },
+    "files_manifest_sha256": "1ab0cbf1bd628c22be627c3a1783e35272a1eddcd6ca23a85d298774ceebd951",
+    "declarations_manifest_sha256": "4ec211841016f000ad170f3e9495009d8c8467026e5431758337276297532b24"
+  },
+  "verify_lean": {
+    "profile_name": "navier_stokes",
+    "repo_root": "/home/drakestapleton/work/ns-proof-replay/NavierStokesAndEuler",
+    "git_commit": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "task_id": "ns_periodize_lattice_cover_reconstruction",
+    "positive_verification": {
+      "pass": true,
+      "reason": "lean_kernel_pass",
+      "required_decl_name": "reconstructed_exists_lattice_near",
+      "sandbox_sha256": "4add7b600222f19d7d84ef63779715e619044bc78c1622d023751a8a5838a3a7",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "denylist_hits": [],
+      "elapsed_sec": 4.335,
+      "stdout": "'reconstructed_exists_lattice_near' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "negative_control": {
+      "candidate_file": "demo_runs/fixtures/ns_candidate_broken.lean",
+      "rejected_as_expected": true,
+      "result": {
+        "pass": false,
+        "reason": "kernel_detected_sorry",
+        "required_decl_name": "reconstructed_exists_lattice_near",
+        "sandbox_sha256": "da0a2df3ef5a419316375a320be3613b6107d432687b8cf7fa6b2536594b0d46",
+        "sorry_count": 1,
+        "native_decide_count": 0,
+        "axioms": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "denylist_hits": [],
+        "elapsed_sec": 9.048,
+        "stdout": "/home/drakestapleton/work/ns-proof-replay/NavierStokesAndEuler/_omega_verify_glboa7pk.lean:11:2: error: 'change' tactic failed, pattern\n  |x.ofLp i - 0| \u2264 1 / 2\nis not definitionally equal to target\n  |(x - lattice fun x => 0).ofLp i| \u2264 1 / 2\n'reconstructed_exists_lattice_near' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+        "stderr": ""
+      }
+    },
+    "overall_pass": true
+  },
+  "audit_summary": {
+    "sorry_count": 0,
+    "native_decide_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positive_pass": true,
+    "negative_control_rejected": true,
+    "negative_control_reason": "kernel_detected_sorry",
+    "overall_pass": true
+  }
+}

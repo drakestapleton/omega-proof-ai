@@ -1,0 +1,25 @@
+=== STEP 1: BASELINE EVAL (ollm-macos, Apple Silicon) ===
+val_vpvnp (W=5, already measured): E 10000 5 6582467 3434730
+E 10000 4 2945731 1043844
+=== STEP 2: GROWPRO L=16 -> L=18 (total=200, lr=1500e-6) ===
+GP 16 18 33535872
+=== STEP 3: FCACHE (W=16 frozen 16L windows from shuffled train_vpvnp_1x.tok) ===
+FCACHE 16 256 384 16
+=== STEP 4: TRAINFC (steps 0 -> 160, every=40, freeze=16, batch=2) ===
+FC 40 16 3756804
+FC 80 16 92926
+FC 120 16 40719
+FC 160 16 3683
+=== STEP 5: TRAINED EVAL ===
+E 160 5 2540894 1325838
+E 160 4 3932173 1393398
+=== STEP 6: SPEXT (verify frozen 16L bit-identical & extract OLLMSP01 .sp) ===
+SPEXT 16 18 3540864
+=== STEP 7: SPAPP ROUNDTRIP CHECK ===
+SPAPP 16 18 3540864
+E 10000 5 2540894 1325838
+=== SHA256 ===
+f17a1e1932c87980bb5bb7d8a393af433ec29b88d49f2d7f01bf0aea04dc8afe  /tmp/vpvnp_train/helix_mathphys_16L.ck
+fe84ec199b36a98e0b40d888c67615ea10d9ddc5de921c7ae0a21741b71b0535  /tmp/vpvnp_train/helix_mathphys_vpvnp_18L.ck
+196d73f1c5c1f2b12d498458ba03f66563cc792e0253b2e389dbbc049fe142da  /tmp/vpvnp_train/vp_vnp_flat_branch.sp
+6bce123e72c7a1538a704cb6ba14634107540d45cd8b7be878fd045103558ec0  /tmp/vpvnp_train/merges4096.bin

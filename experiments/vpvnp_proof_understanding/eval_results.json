@@ -1,0 +1,170 @@
+[
+  {
+    "id": "VP-1",
+    "category": "lean_missing_inference_openai_heldout",
+    "branch": "openai_heldout",
+    "doc_ids": [
+      "oai_class_sep"
+    ],
+    "prompt_bpe_tokens": 176,
+    "prompt": "User: Context: OpenAI ClassSeparation.lean: Valiant.Project.Computes has free vars/scalars. Standalone.vp_ne_vnp uses isVP_iff and isVNP_iff.\nQuestion: Complete the last line of `Standalone.vp_ne_vnp`: given `same : Valiant.Project.IsVP = Valiant.Project.IsVNP`, `apply VPVNP.vp_ne_vnp F; funext f; apply propext; exact ___`.\nAssistant:",
+    "reference": "(Valiant.Project.isVP_iff f).symm.trans ((Iff.of_eq (congrFun same f)).trans (Valiant.Project.isVNP_iff f))",
+    "lean_check": "openai_vp_ne_vnp",
+    "baseline_output": "Act. innovation. Lett.,p_phys/06060602} ``Grover'' fly, in the context of the problem of finding a spinning particle with spinning object, we show that the total time is ``favorable'",
+    "trained_output": "In Leanven `hcan before `hcan before `hcan before `hcan before `hcan before `hcan before `hcan before `hcan before `hc"
+  },
+  {
+    "id": "VP-2",
+    "category": "lean_missing_inference_anthropic_unseen",
+    "branch": "anthropic_unseen",
+    "doc_ids": [
+      "ant_fields_transfer"
+    ],
+    "prompt_bpe_tokens": 186,
+    "prompt": "User: Context: Fields.lean: beyond_of_rate turns 2^(logb 2 m^(4/3)/1600^2)<s into m^(1/1600^2*logb 2 m^(1/3))<s via thm_main_form.\nQuestion: Complete the 1-line Lean proof of `beyond_of_rate` from `hm : 2 <= m` and `h : (2:R)^(logb 2 m ^ (4/3) / 1600^2) < s` to `m^(1/1600^2 * logb 2 m ^ (1/3)) < s`.\nAssistant:",
+    "reference": "rwa [thm_main_form hm, one_div_mul_eq_div]",
+    "lean_check": "anthropic_beyond_of_rate",
+    "baseline_output": "The authors analyze that structure and show: Weakly, the `morphism' of the (morphxtot) hopping auxiliary motors (fermorphs) are the (morphos), the (morphos),",
+    "trained_output": "In Lean (p - congru), Lean 4 in G_p (p) forms, Lean 4 forms with p harmonic."
+  },
+  {
+    "id": "VP-3",
+    "category": "false_proof_first_invalid_step",
+    "branch": "openai_heldout",
+    "doc_ids": [
+      "worked_graph_char2"
+    ],
+    "prompt_bpe_tokens": 186,
+    "prompt": "User: Context: 2-tour digraph G: HC_G=x01x12x23x30+x02x21x13x30; Z gives 2, F_2 gives 0 yet HC_G!=0 formally. det has m! terms in VP; char 2 perm=det.\nQuestion: Find the first invalid step: (1) Over any field F, HC_m is VNP-complete. (2) Over F_2, perm_m is also VNP-complete. (3) Therefore perm_m requires superpolynomial circuits over F_2. (4) Hence VP(F_2) != VNP(F_2).\nAssistant:",
+    "reference": "Step 2 is the first invalid step: over F_2 (characteristic 2), -1 = 1 so perm_m = det_m, which has polynomial-size circuits in VP(F_2) and is not VNP-complete.",
+    "lean_check": null,
+    "baseline_output": "The authors analyze that structure and show: We show that the Jones polynomial of a knot diagram are the Jacobian polynomial of a knot. Fields: We show that the Jones polynomial of a knot in a knot is a knot invariant in the knot exterior",
+    "trained_output": "The authors analyze that structure and show: In Lean 4, when combined with the first of (2) F_m of algebraic reduction?\nAssistant: In Lean 4, when (p = ep) the isometry group (Z) = (p *_m)"
+  },
+  {
+    "id": "VP-4",
+    "category": "false_proof_first_invalid_step",
+    "branch": "general_circuit",
+    "doc_ids": [
+      "worked_graph_char2"
+    ],
+    "prompt_bpe_tokens": 180,
+    "prompt": "User: Context: 2-tour digraph G: HC_G=x01x12x23x30+x02x21x13x30; Z gives 2, F_2 gives 0 yet HC_G!=0 formally. det has m! terms in VP; char 2 perm=det.\nQuestion: Find the first invalid step: (1) HC_m has (m-1)! monomials. (2) Each gate at most squares or doubles monomial count, so s >= log_2((m-1)!). (3) Therefore s is superpolynomial in m. (4) Thus HC_m is not in VP.\nAssistant:",
+    "reference": "Step 3 is the first invalid step: log_2((m-1)!) = Theta(m log m), which is polynomial in m, not superpolynomial. Also factored reuse builds 2^n monomials in O(n) gates.",
+    "lean_check": null,
+    "baseline_output": "The authors analyze that structure and show: (3) The authors analyze that structure and show: The proof of the Frenkel-Turaev-Caniel type (3)-multiplicity conjectures, and the proof of the Frenkel-Tura",
+    "trained_output": "In Lean 4, how does Paper.lem_mer close the present-paper. face of the `h`multicurrence (multivariate) uptiinfT-sequenceet (multivariate) to `h`old"
+  },
+  {
+    "id": "VP-5",
+    "category": "monomial_counting_fallacy",
+    "branch": "core_explanation",
+    "doc_ids": [
+      "worked_graph_char2"
+    ],
+    "prompt_bpe_tokens": 110,
+    "prompt": "User: Context: 2-tour digraph G: HC_G=x01x12x23x30+x02x21x13x30; Z gives 2, F_2 gives 0 yet HC_G!=0 formally. det has m! terms in VP; char 2 perm=det.\nQuestion: Why can merely counting monomials never prove a superpolynomial arithmetic circuit lower bound?\nAssistant:",
+    "reference": "Circuits reuse intermediate gates (e.g. factored products build 2^n monomials in O(n) gates) and cancel terms: det_m has m! monomials like perm_m yet lies in VP.",
+    "lean_check": null,
+    "baseline_output": "The authors analyze the Navier-Stokes equations to prove a Branson-Derrida duality with energy levels, and Reynolds diagrams.",
+    "trained_output": "falsey the first: I's table). Corollaries. over-gate's table_): factoring it and the linearIn Lean 4-polynomial of (h = 1) are considered."
+  },
+  {
+    "id": "VP-6",
+    "category": "characteristic_two_field_change",
+    "branch": "char2_test",
+    "doc_ids": [
+      "worked_graph_char2"
+    ],
+    "prompt_bpe_tokens": 130,
+    "prompt": "User: Context: 2-tour digraph G: HC_G=x01x12x23x30+x02x21x13x30; Z gives 2, F_2 gives 0 yet HC_G!=0 formally. det has m! terms in VP; char 2 perm=det.\nQuestion: When the field changes from R to F_2, what happens to perm_m and HC_m, and why can nonzero HC_G evaluate to 0 at all-ones?\nAssistant:",
+    "reference": "In F_2, perm_m = det_m collapses into VP (1/2 fails in prop_grid), while HC_m stays superpolynomial (gridComplete_hc kappa=40 works in all chars). On a 2-tour graph, HC_G != 0 formally because its 2 monomials are distinct, but at all-ones 1+1 = 0 mod 2.",
+    "lean_check": null,
+    "baseline_output": "General relativity describes the directed back to the traveling-time structure. Adding the problem of embeding the Boussinesq equation we find that the curvature tensor vanishes. The curvature tensor is shown to be a function of the cosmological scale.",
+    "trained_output": "f_upl is le det compared to det_mis (exce_met), factoring (p) is an inversemepheication, all attached=f,cridC, and det_meth: MvPolynomial polynomial c ("
+  },
+  {
+    "id": "VP-7",
+    "category": "openai_transfer_branch",
+    "branch": "openai_heldout",
+    "doc_ids": [
+      "oai_hierarchy_379"
+    ],
+    "prompt_bpe_tokens": 141,
+    "prompt": "User: Context: OpenAI 379.md: strict_inclusions proves VF < VBP < VP < VNP; Lean proves exact m^C and Pstar; exp(c*(log N)^2/(log log N)^2) border unformalized.\nQuestion: How does OpenAI's shortening/replay branch differ from Anthropic's Flat K balanced-cut proof, and what border vs exact gap does 379.md note?\nAssistant:",
+    "reference": "When Euclidean wire rigidity fails (strict shortening), OpenAI iterates wire saving to replay and diagonalize against small circuits via paperPairCompiler and Cartier operators, transferring to HC/perm. 379.md notes Lean formalizes exact m^C bounds and VF < VBP < VP < VNP, while the stronger exp(c*(log N)^2/(log log N)^2) degree-N border bound remains unformalized.",
+    "lean_check": null,
+    "baseline_output": "Developing that problem, the authors establish: The aim of this paper is to present a new proof of the Lambda setup, which is based on the fact that the balanced-cutoff analysis can not even solely on the Lambda setup, but which is not only consistent with",
+    "trained_output": "In: In short).\nQuestion: In short, the authors analyze that structure and show: In particular, How does Paper.lean: Because itically, `h` is in one line with `h`."
+  },
+  {
+    "id": "VP-8",
+    "category": "core_reuse_question",
+    "branch": "core_explanation",
+    "doc_ids": [
+      "ant_lem_balanced"
+    ],
+    "prompt_bpe_tokens": 119,
+    "prompt": "User: Context: Flat.lean: lem_balanced splits linearPart P of any L-gate circuit into <= L products g(S)*q(S^c) on balanced cuts; reuse collapses into q.\nQuestion: Arithmetic circuits can reuse intermediate results. What mathematical argument proves that even with reuse, every circuit for HC_m eventually exceeds every polynomial size bound?\nAssistant:",
+    "reference": "Either Flat K holds and lem_balanced collapses arbitrary-depth reuse into at most L products per balanced cut, where simplex hubs beat f_{k,l} (projected from HC_m with kappa=40) by (4/81)k; or Contracting K holds and wire-saving replay diagonalizes against any small circuit.",
+    "lean_check": null,
+    "baseline_output": "Beside note the reader this reader this paper shows that the curvatures (via the quantum limit of these quantum limit theorem are possible.",
+    "trained_output": "In this paper, Thomets:f CrAciv assigns without m!, factridC_m, single-resultwinings-cutor C_m and C_m have proved c `h`."
+  },
+  {
+    "id": "RH-1",
+    "category": "riemann_retention",
+    "branch": "riemann_heldout",
+    "doc_ids": [
+      "riemann_jensen_li"
+    ],
+    "prompt_bpe_tokens": 146,
+    "prompt": "User: Context: RiemannJensenLiLaw: turanD2 = a1^2 - a0*a2 >= 0 certifies degree-2 Jensen hyperbolicity; critical_line_mobius_unit_modulus links Li positivity; n <= 512 does not prove RH.\nQuestion: In omega-principia's Riemann proofs, what does turanD2 >= 0 certify for degree-2 Jensen polynomials, and does certifying n <= 512 prove the Riemann Hypothesis?\nAssistant:",
+    "reference": "turanD2 = a1^2 - a0*a2 >= 0 certifies real-rootedness (hyperbolicity) of degree-2 Jensen polynomials at the tested shifts, but finite-shift certificates n <= 512 do not prove the open Riemann Hypothesis.",
+    "lean_check": null,
+    "baseline_output": "Developing that problem, the authors establish: We also give a new and entirely detailed proof of the Leray-Seray-Serre.",
+    "trained_output": "Determine != Exact heuristics for the total-average.\nQuestionTrop: Answer precisely: In Lean 4, when 1 is in context and all the permanent oscillators are !Spin_g + circ"
+  },
+  {
+    "id": "RH-2",
+    "category": "riemann_retention",
+    "branch": "riemann_heldout",
+    "doc_ids": [
+      "riemann_jensen_li"
+    ],
+    "prompt_bpe_tokens": 124,
+    "prompt": "User: Context: RiemannJensenLiLaw: turanD2 = a1^2 - a0*a2 >= 0 certifies degree-2 Jensen hyperbolicity; critical_line_mobius_unit_modulus links Li positivity; n <= 512 does not prove RH.\nQuestion: How does critical_line_mobius_unit_modulus relate zeros on the critical line to Li's positivity criterion?\nAssistant:",
+    "reference": "Zeros on the critical line Re(s)=1/2 map under the Mobius transform to unit modulus |z|=1, making each Li term nonnegative, whereas off-line zeros break symmetry and grow exponentially.",
+    "lean_check": null,
+    "baseline_output": "Deterministic chaos can be viewed as aabitivity of light-polder signs of auxiliary random variables.",
+    "trained_output": "Deterministic chaos (use of `rwa') is a clause wraver to reuse perm_mcate to, using detectors (use Boole), the `h`m.le\" approximation."
+  },
+  {
+    "id": "NS-1",
+    "category": "navier_stokes_retention",
+    "branch": "navier_stokes_heldout",
+    "doc_ids": [
+      "navier_stokes_bkm"
+    ],
+    "prompt_bpe_tokens": 156,
+    "prompt": "User: Context: NavierStokesDyadicBkmLaw: leray_hopf_3shell_telescoping cancels nonlinear flux; Lions alpha_c = 5/4 > 1; BKM bounds vorticity growth; dyadic blowup does not settle 3D Clay PDE.\nQuestion: In omega-principia's Navier-Stokes dyadic proofs, what does leray_hopf_3shell_telescoping prove, and why is alpha_c = 5/4 critical in Lions hyperdissipation?\nAssistant:",
+    "reference": "leray_hopf_3shell_telescoping proves nonlinear inter-shell fluxes cancel exactly so energy decays only via viscosity; alpha_c = 5/4 is the Lions threshold where hyperdissipation dominates 3D convection, whereas classical Navier-Stokes has alpha = 1 < 5/4.",
+    "lean_check": null,
+    "baseline_output": "The spectral theorem proves that incompletenessing conflicting, and circumfers to non-zero amplification, and that systematics and show: In-blind): \"We obtain a new stochastic-driven jet-poncess with (i)",
+    "trained_output": "In characteristic 2), nonlinear particle.\nQuestion: In 2ppKkiesnikov-like (polynomial-see-type of the Artificialle conductation), characteristic-2 (hcT) = 1 (polynomial KK"
+  },
+  {
+    "id": "NS-2",
+    "category": "navier_stokes_retention",
+    "branch": "navier_stokes_heldout",
+    "doc_ids": [
+      "navier_stokes_bkm"
+    ],
+    "prompt_bpe_tokens": 158,
+    "prompt": "User: Context: NavierStokesDyadicBkmLaw: leray_hopf_3shell_telescoping cancels nonlinear flux; Lions alpha_c = 5/4 > 1; BKM bounds vorticity growth; dyadic blowup does not settle 3D Clay PDE.\nQuestion: What does the Beale-Kato-Majda (BKM) criterion control in NavierStokesDyadicBkmLaw, and does dyadic shell blowup settle the 3D Clay Navier-Stokes problem?\nAssistant:",
+    "reference": "BKM controls Gronwall enstrophy growth via the time integral of peak vorticity, so blowup requires unbounded vorticity; dyadic shell blowup is a finite-mode model and does not settle the full 3D Clay PDE.",
+    "lean_check": null,
+    "baseline_output": "The 3D incompressible Navier-Stokes equations directly from classical and quantum physics?",
+    "trained_output": "In this paper, In particular, In particular, Howursticubov-polynomial scalar-atic erasure `rwaurer (1/anyonic plane) <o(1/2), in the tiedian. Close f superrap"
+  }
+]

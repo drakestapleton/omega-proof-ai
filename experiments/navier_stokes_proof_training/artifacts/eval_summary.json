@@ -1,0 +1,550 @@
+{
+  "arms": {
+    "baseline_arxiv15m": {
+      "nll_ns_held": {
+        "step": 1000,
+        "windows": 16,
+        "loss_nats": 5.381131,
+        "bpb": 3.726108,
+        "raw": "E 1000 16 5381131 3726108"
+      },
+      "nll_rh_held": {
+        "step": 1000,
+        "windows": 11,
+        "loss_nats": 5.573125,
+        "bpb": 3.926052,
+        "raw": "E 1000 11 5573125 3926052"
+      },
+      "nll_arxiv_held": {
+        "step": 1000,
+        "windows": 8,
+        "loss_nats": 3.328324,
+        "bpb": 1.339599,
+        "raw": "E 1000 8 3328324 1339599"
+      },
+      "ns": {
+        "expl_pass": 1,
+        "expl_total": 18,
+        "expl_recall_sum": 0.5,
+        "by_task": {
+          "RECONSTRUCT_LEMMA": {
+            "pass": 0,
+            "total": 6,
+            "recall_sum": 0.0,
+            "mean_recall": 0.0
+          },
+          "HYPOTHESIS_WHY": {
+            "pass": 0,
+            "total": 6,
+            "recall_sum": 0.0,
+            "mean_recall": 0.0
+          },
+          "FALSE_INFERENCE": {
+            "pass": 1,
+            "total": 6,
+            "recall_sum": 0.5,
+            "mean_recall": 0.0833
+          }
+        },
+        "lean_pass": 0,
+        "lean_total": 6,
+        "expl_mean_recall": 0.0278
+      },
+      "rh": {
+        "expl_pass": 0,
+        "expl_total": 12,
+        "expl_recall_sum": 0.75,
+        "by_task": {
+          "RECONSTRUCT_LEMMA": {
+            "pass": 0,
+            "total": 4,
+            "recall_sum": 0.5,
+            "mean_recall": 0.125
+          },
+          "HYPOTHESIS_WHY": {
+            "pass": 0,
+            "total": 4,
+            "recall_sum": 0.0,
+            "mean_recall": 0.0
+          },
+          "FALSE_INFERENCE": {
+            "pass": 0,
+            "total": 4,
+            "recall_sum": 0.25,
+            "mean_recall": 0.0625
+          }
+        },
+        "lean_pass": 0,
+        "lean_total": 6,
+        "expl_mean_recall": 0.0625
+      }
+    },
+    "riemann_ft": {
+      "nll_ns_held": {
+        "step": 16,
+        "windows": 16,
+        "loss_nats": 5.142104,
+        "bpb": 3.560596,
+        "raw": "E 16 16 5142104 3560596"
+      },
+      "nll_rh_held": {
+        "step": 16,
+        "windows": 11,
+        "loss_nats": 5.309814,
+        "bpb": 3.740559,
+        "raw": "E 16 11 5309814 3740559"
+      },
+      "nll_arxiv_held": {
+        "step": 16,
+        "windows": 8,
+        "loss_nats": 3.330543,
+        "bpb": 1.340492,
+        "raw": "E 16 8 3330543 1340492"
+      },
+      "ns": {
+        "expl_pass": 0,
+        "expl_total": 18,
+        "expl_recall_sum": 0.25,
+        "by_task": {
+          "RECONSTRUCT_LEMMA": {
+            "pass": 0,
+            "total": 6,
+            "recall_sum": 0.0,
+            "mean_recall": 0.0
+          },
+          "HYPOTHESIS_WHY": {
+            "pass": 0,
+            "total": 6,
+            "recall_sum": 0.0,
+            "mean_recall": 0.0
+          },
+          "FALSE_INFERENCE": {
+            "pass": 0,
+            "total": 6,
+            "recall_sum": 0.25,
+            "mean_recall": 0.0417
+          }
+        },
+        "lean_pass": 0,
+        "lean_total": 6,
+        "expl_mean_recall": 0.0139
+      },
+      "rh": {
+        "expl_pass": 0,
+        "expl_total": 12,
+        "expl_recall_sum": 0.75,
+        "by_task": {
+          "RECONSTRUCT_LEMMA": {
+            "pass": 0,
+            "total": 4,
+            "recall_sum": 0.5,
+            "mean_recall": 0.125
+          },
+          "HYPOTHESIS_WHY": {
+            "pass": 0,
+            "total": 4,
+            "recall_sum": 0.0,
+            "mean_recall": 0.0
+          },
+          "FALSE_INFERENCE": {
+            "pass": 0,
+            "total": 4,
+            "recall_sum": 0.25,
+            "mean_recall": 0.0625
+          }
+        },
+        "lean_pass": 0,
+        "lean_total": 6,
+        "expl_mean_recall": 0.0625
+      }
+    },
+    "ns_after_riemann_ft": {
+      "nll_ns_held": {
+        "step": 16,
+        "windows": 16,
+        "loss_nats": 4.93033,
+        "bpb": 3.413955,
+        "raw": "E 16 16 4930330 3413955"
+      },
+      "nll_rh_held": {
+        "step": 16,
+        "windows": 11,
+        "loss_nats": 5.124366,
+        "bpb": 3.609918,
+        "raw": "E 16 11 5124366 3609918"
+      },
+      "nll_arxiv_held": {
+        "step": 16,
+        "windows": 8,
+        "loss_nats": 3.335356,
+        "bpb": 1.342429,
+        "raw": "E 16 8 3335356 1342429"
+      },
+      "ns": {
+        "expl_pass": 0,
+        "expl_total": 18,
+        "expl_recall_sum": 0.25,
+        "by_task": {
+          "RECONSTRUCT_LEMMA": {
+            "pass": 0,
+            "total": 6,
+            "recall_sum": 0.0,
+            "mean_recall": 0.0
+          },
+          "HYPOTHESIS_WHY": {
+            "pass": 0,
+            "total": 6,
+            "recall_sum": 0.0,
+            "mean_recall": 0.0
+          },
+          "FALSE_INFERENCE": {
+            "pass": 0,
+            "total": 6,
+            "recall_sum": 0.25,
+            "mean_recall": 0.0417
+          }
+        },
+        "lean_pass": 0,
+        "lean_total": 6,
+        "expl_mean_recall": 0.0139
+      },
+      "rh": {
+        "expl_pass": 0,
+        "expl_total": 12,
+        "expl_recall_sum": 0.5,
+        "by_task": {
+          "RECONSTRUCT_LEMMA": {
+            "pass": 0,
+            "total": 4,
+            "recall_sum": 0.5,
+            "mean_recall": 0.125
+          },
+          "HYPOTHESIS_WHY": {
+            "pass": 0,
+            "total": 4,
+            "recall_sum": 0.0,
+            "mean_recall": 0.0
+          },
+          "FALSE_INFERENCE": {
+            "pass": 0,
+            "total": 4,
+            "recall_sum": 0.0,
+            "mean_recall": 0.0
+          }
+        },
+        "lean_pass": 0,
+        "lean_total": 6,
+        "expl_mean_recall": 0.0417
+      }
+    },
+    "base_plus_riemann_sp01": {
+      "nll_ns_held": {
+        "step": 1000,
+        "windows": 16,
+        "loss_nats": 4.933959,
+        "bpb": 3.416468,
+        "raw": "E 1000 16 4933959 3416468"
+      },
+      "nll_rh_held": {
+        "step": 1000,
+        "windows": 11,
+        "loss_nats": 5.101372,
+        "bpb": 3.59372,
+        "raw": "E 1000 11 5101372 3593720"
+      },
+      "nll_arxiv_held": {
+        "step": 1000,
+        "windows": 8,
+        "loss_nats": 3.348773,
+        "bpb": 1.34783,
+        "raw": "E 1000 8 3348773 1347830"
+      },
+      "ns": {
+        "expl_pass": 0,
+        "expl_total": 18,
+        "expl_recall_sum": 0.0,
+        "by_task": {
+          "RECONSTRUCT_LEMMA": {
+            "pass": 0,
+            "total": 6,
+            "recall_sum": 0.0,
+            "mean_recall": 0.0
+          },
+          "HYPOTHESIS_WHY": {
+            "pass": 0,
+            "total": 6,
+            "recall_sum": 0.0,
+            "mean_recall": 0.0
+          },
+          "FALSE_INFERENCE": {
+            "pass": 0,
+            "total": 6,
+            "recall_sum": 0.0,
+            "mean_recall": 0.0
+          }
+        },
+        "lean_pass": 0,
+        "lean_total": 6,
+        "expl_mean_recall": 0.0
+      },
+      "rh": {
+        "expl_pass": 0,
+        "expl_total": 12,
+        "expl_recall_sum": 0.75,
+        "by_task": {
+          "RECONSTRUCT_LEMMA": {
+            "pass": 0,
+            "total": 4,
+            "recall_sum": 0.5,
+            "mean_recall": 0.125
+          },
+          "HYPOTHESIS_WHY": {
+            "pass": 0,
+            "total": 4,
+            "recall_sum": 0.0,
+            "mean_recall": 0.0
+          },
+          "FALSE_INFERENCE": {
+            "pass": 0,
+            "total": 4,
+            "recall_sum": 0.25,
+            "mean_recall": 0.0625
+          }
+        },
+        "lean_pass": 0,
+        "lean_total": 6,
+        "expl_mean_recall": 0.0625
+      }
+    },
+    "base_plus_ns_sp01": {
+      "nll_ns_held": {
+        "step": 1000,
+        "windows": 16,
+        "loss_nats": 4.970942,
+        "bpb": 3.442077,
+        "raw": "E 1000 16 4970942 3442077"
+      },
+      "nll_rh_held": {
+        "step": 1000,
+        "windows": 11,
+        "loss_nats": 5.208886,
+        "bpb": 3.669459,
+        "raw": "E 1000 11 5208886 3669459"
+      },
+      "nll_arxiv_held": {
+        "step": 1000,
+        "windows": 8,
+        "loss_nats": 3.342125,
+        "bpb": 1.345154,
+        "raw": "E 1000 8 3342125 1345154"
+      },
+      "ns": {
+        "expl_pass": 0,
+        "expl_total": 18,
+        "expl_recall_sum": 0.5,
+        "by_task": {
+          "RECONSTRUCT_LEMMA": {
+            "pass": 0,
+            "total": 6,
+            "recall_sum": 0.0,
+            "mean_recall": 0.0
+          },
+          "HYPOTHESIS_WHY": {
+            "pass": 0,
+            "total": 6,
+            "recall_sum": 0.25,
+            "mean_recall": 0.0417
+          },
+          "FALSE_INFERENCE": {
+            "pass": 0,
+            "total": 6,
+            "recall_sum": 0.25,
+            "mean_recall": 0.0417
+          }
+        },
+        "lean_pass": 0,
+        "lean_total": 6,
+        "expl_mean_recall": 0.0278
+      },
+      "rh": {
+        "expl_pass": 0,
+        "expl_total": 12,
+        "expl_recall_sum": 0.5,
+        "by_task": {
+          "RECONSTRUCT_LEMMA": {
+            "pass": 0,
+            "total": 4,
+            "recall_sum": 0.5,
+            "mean_recall": 0.125
+          },
+          "HYPOTHESIS_WHY": {
+            "pass": 0,
+            "total": 4,
+            "recall_sum": 0.0,
+            "mean_recall": 0.0
+          },
+          "FALSE_INFERENCE": {
+            "pass": 0,
+            "total": 4,
+            "recall_sum": 0.0,
+            "mean_recall": 0.0
+          }
+        },
+        "lean_pass": 0,
+        "lean_total": 6,
+        "expl_mean_recall": 0.0417
+      }
+    },
+    "base_plus_merged_rh_ns_sp01": {
+      "nll_ns_held": {
+        "step": 1000,
+        "windows": 16,
+        "loss_nats": 4.954054,
+        "bpb": 3.430383,
+        "raw": "E 1000 16 4954054 3430383"
+      },
+      "nll_rh_held": {
+        "step": 1000,
+        "windows": 11,
+        "loss_nats": 5.157969,
+        "bpb": 3.63359,
+        "raw": "E 1000 11 5157969 3633590"
+      },
+      "nll_arxiv_held": {
+        "step": 1000,
+        "windows": 8,
+        "loss_nats": 3.342805,
+        "bpb": 1.345428,
+        "raw": "E 1000 8 3342805 1345428"
+      },
+      "ns": {
+        "expl_pass": 0,
+        "expl_total": 18,
+        "expl_recall_sum": 0.25,
+        "by_task": {
+          "RECONSTRUCT_LEMMA": {
+            "pass": 0,
+            "total": 6,
+            "recall_sum": 0.0,
+            "mean_recall": 0.0
+          },
+          "HYPOTHESIS_WHY": {
+            "pass": 0,
+            "total": 6,
+            "recall_sum": 0.0,
+            "mean_recall": 0.0
+          },
+          "FALSE_INFERENCE": {
+            "pass": 0,
+            "total": 6,
+            "recall_sum": 0.25,
+            "mean_recall": 0.0417
+          }
+        },
+        "lean_pass": 0,
+        "lean_total": 6,
+        "expl_mean_recall": 0.0139
+      },
+      "rh": {
+        "expl_pass": 0,
+        "expl_total": 12,
+        "expl_recall_sum": 1.0,
+        "by_task": {
+          "RECONSTRUCT_LEMMA": {
+            "pass": 0,
+            "total": 4,
+            "recall_sum": 0.5,
+            "mean_recall": 0.125
+          },
+          "HYPOTHESIS_WHY": {
+            "pass": 0,
+            "total": 4,
+            "recall_sum": 0.0,
+            "mean_recall": 0.0
+          },
+          "FALSE_INFERENCE": {
+            "pass": 0,
+            "total": 4,
+            "recall_sum": 0.5,
+            "mean_recall": 0.125
+          }
+        },
+        "lean_pass": 0,
+        "lean_total": 6,
+        "expl_mean_recall": 0.0833
+      }
+    }
+  },
+  "protocol": {
+    "max_tok": 96,
+    "seed": 42,
+    "temp_milli": 0,
+    "merges": "/home/drakestapleton/work/arxiv-model/run/merges4096.bin",
+    "workers": 12
+  },
+  "sp02_spweval": {
+    "sp02_riemann_on_rh": {
+      "n_strands": 1,
+      "top_k": 1,
+      "windows": 4,
+      "base_loss_nats": 5.425616,
+      "woven_loss_nats": 4.756307,
+      "delta_nats": -0.669309,
+      "raw": "SPWEVAL 1 1 4 5425616 4756307 6861901"
+    },
+    "sp02_riemann_on_ns": {
+      "n_strands": 1,
+      "top_k": 1,
+      "windows": 4,
+      "base_loss_nats": 5.189975,
+      "woven_loss_nats": 4.668822,
+      "delta_nats": -0.521153,
+      "raw": "SPWEVAL 1 1 4 5189975 4668822 6735686"
+    },
+    "sp02_ns_on_ns": {
+      "n_strands": 1,
+      "top_k": 1,
+      "windows": 4,
+      "base_loss_nats": 5.189975,
+      "woven_loss_nats": 4.56994,
+      "delta_nats": -0.620035,
+      "raw": "SPWEVAL 1 1 4 5189975 4569940 6593029"
+    },
+    "sp02_ns_on_rh": {
+      "n_strands": 1,
+      "top_k": 1,
+      "windows": 4,
+      "base_loss_nats": 5.425616,
+      "woven_loss_nats": 4.852072,
+      "delta_nats": -0.573544,
+      "raw": "SPWEVAL 1 1 4 5425616 4852072 7000060"
+    },
+    "sp02_woven2_on_ns": {
+      "n_strands": 2,
+      "top_k": 2,
+      "windows": 4,
+      "base_loss_nats": 5.189975,
+      "woven_loss_nats": 4.608687,
+      "delta_nats": -0.581288,
+      "raw": "SPWEVAL 2 2 4 5189975 4608687 6648929"
+    },
+    "sp02_woven2_on_rh": {
+      "n_strands": 2,
+      "top_k": 2,
+      "windows": 4,
+      "base_loss_nats": 5.425616,
+      "woven_loss_nats": 4.789777,
+      "delta_nats": -0.635839,
+      "raw": "SPWEVAL 2 2 4 5425616 4789777 6910187"
+    },
+    "sp02_woven2_on_arxiv": {
+      "n_strands": 2,
+      "top_k": 2,
+      "windows": 4,
+      "base_loss_nats": 3.233716,
+      "woven_loss_nats": 3.265261,
+      "delta_nats": 0.031545,
+      "raw": "SPWEVAL 2 2 4 3233716 3265261 4710776"
+    }
+  }
+}

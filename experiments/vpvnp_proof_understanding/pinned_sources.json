@@ -1,0 +1,60 @@
+{
+  "anthropic_vp_vnp": {
+    "repo": "https://github.com/anthropics/formal-math",
+    "path": "vp-vnp",
+    "head_commit": "db8472ee0fe3ebea21765160a6e3a04f5eaba4c5",
+    "vp_vnp_intro_commit": "918c8e2778aee18b0283dc5a33ed39ab3cd63a96",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "sha256": {
+      "Statement.lean": "f090345dafa13c7629ff0c0737bb1c2fe5d60e8b2d08372281cbb2e65b506ffd",
+      "Challenge.lean": "808337bc2f4bc2a60d3a1971c9caa1da11ce22bcd7ad5da94a663387a9540912",
+      "Solution.lean": "97bdfbf83eb1f84b9791d0c525a324c5bf1cbbda5e253efb0b536022eadb4c85",
+      "Paper.lean": "91e5df3888661e1f39bcec5c7c2bd448d89f1c9f3d7e4f75104762c029403121",
+      "paper.pdf": "882f5eefb1e067cc8c99ddfe660c10d1d67f9fcee7b69364bd0bab06c0c1f97c"
+    },
+    "declarations": [
+      "Statement.Computes",
+      "Statement.Approximates",
+      "Statement.hc",
+      "Statement.perm",
+      "Statement.Beyond",
+      "Solution.mainTheorem",
+      "Solution.mainTheoremApprox",
+      "Solution.separation",
+      "Solution.separationClosure",
+      "Solution.permanent_over_real"
+    ],
+    "circuit_model": "Variables X v, constants C a, binary + and * all count toward s; arbitrary depth & reuse; Approximates uses LaurentSeries F (all-degree border).",
+    "bound": "m^((1/1600^2) * (log2 m)^(1/3)) < s (exact & border; hc all char p, perm p != 2)"
+  },
+  "openai_math": {
+    "repo": "https://github.com/openai/math",
+    "head_commit": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+    "nov24_commit": "92b516ef8e2abf66c3db7aa31438d3010bc7956f",
+    "lean_toolchain": "leanprover/lean4:v4.34.1",
+    "preprints": [
+      "preprints/VP-and-VNP-are-different-November-23-2026",
+      "preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026",
+      "preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026"
+    ],
+    "sha256": {
+      "nov23_paper.pdf": "a5c07d8591d5d5cd93620c429e4ba4f9e86cf0ff5b6c3a5f213d36edcd94e811",
+      "nov24_hierarchy_paper.pdf": "5fb87fe08aba63af8258ae71d8105b6a26c94dd8fec1fe57a45e68e6303edb99",
+      "nov24_hc_perm_paper.pdf": "a7bab8a78dfe73c3f59f190d7c6cc289c30c6340e06afaa5514621f88e62be01",
+      "lean/docs/379.md": "46db2c1905f4687a732cba2eb11f50777fb5b64aefc99b9f5a3b4824cb7e1a8c",
+      "lean/OAI/Computability/VPVNP/ClassSeparation.lean": "00840d6c82d4bf7f578f1766d3e153a401a3146ee60f355dbee8f185b8669c68",
+      "lean/OAI/Computability/VPVNP/Separation.lean": "abf32a1a1aab4a059161b5f89861e9171fed1a16c4b025c9543e5f06a8fd7f7d",
+      "lean/OAI/Hierarchy/Strict.lean": "2318804f37e9d65e0fd9d403388d71d5df444b887b8e7e263baa130f19ec8c82"
+    },
+    "declarations": [
+      "OAI.Computability.VPVNP.Valiant.Project.Computes",
+      "OAI.Computability.VPVNP.explicit_complete_family",
+      "OAI.Computability.VPVNP.separation_lower_bound",
+      "OAI.Computability.VPVNP.Standalone.vp_ne_vnp",
+      "OAI.Computability.VPVNP.Standalone.pstar_circuit_lower_bound",
+      "OAI.Computability.VPVNP.corollary12",
+      "OAI.Hierarchy.Valiant.strict_inclusions"
+    ],
+    "circuit_model": "Variables and field scalars are FREE; binary +, -, * count toward s; arbitrary depth & reuse. Paper proves degree-N component border bounds; Lean formalizes exact superpolynomial n^C / m^C, 2^(c*(log2 n)^(5/4)) for Pstar, and exact VF < VBP < VP < VNP."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "track": "Pure-Omega Native Stack (ollm + OLLMSP01 frozen-core specialist)",
+  "binary": "~/workspace/omega-helix/build/verify-om/ollm",
+  "hardware": "DGX Spark (spark-b87b, 20-core Grace ARM64 CPU, zero GPU contention)",
+  "tokenizer": {
+    "type": "Pure-Omega BPE (ollm bpefit, V=512, fit strictly on T1..T4 train corpus)",
+    "merges_file": "~/work/omega-riemann-explainer/ollm_spec/m512.bin",
+    "merges_sha256": "8707a19fbe9e7e42b1b5c6ce752aba957463ffc0592829aac1b0577418ab3342",
+    "train_tokens": 157217,
+    "heldout_tokens": 53444
+  },
+  "base_checkpoint": {
+    "arch": "V=512, T=32, D=64, H=4, F=128, L=2, B=4 (100,672 params, 20 pre-steps on T1..T4)",
+    "sha256": "2d38549360bfc30519b1ef5ed0b39ae62baa1fc30011bd2704d76d2c652f6b93",
+    "heldout_H_eval_loss_nats": 5.680338,
+    "heldout_H_eval_bpb": 5.677724
+  },
+  "specialist_pack": {
+    "format": "OLLMSP01 (growpro L=2->3, 32,960 frozen-core specialist params, trainf 60 steps on T1..T4)",
+    "file": "~/work/omega-riemann-explainer/ollm_spec/omega_riemann.sp",
+    "size_bytes": 263728,
+    "sha256": "8c567e8d5b600dc0a64535ba4409501b64e13feafe0623f6321f4a9ca3ee48e6",
+    "heldout_H_speval_loss_nats": 5.608294,
+    "heldout_H_speval_bpb": 5.605712,
+    "delta_loss_nats": -0.072044,
+    "delta_bpb": -0.072012
+  },
+  "scope_note": "Demonstrates real frozen-core OLLMSP01 weight adaptation and held-out branch compression improvement on the pure-Omega stack; full English+Lean4 research-assistant dialogue and Lean reconstruction are evaluated on the 1.5B LoRA track."
+}

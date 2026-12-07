@@ -1,0 +1,11 @@
+'BcgTr35bLaw.om2_zero_energy_iff_verified' depends on axioms: [propext]
+'BcgTr35bLaw.lean_zero_energy_iff_clean_proof' depends on axioms: [propext]
+'BcgTr35bLaw.bcg_dominates_ar' depends on axioms: [propext, Quot.sound]
+'BcgTr35bLaw.finite_strict_drops_bound' depends on axioms: [propext, Quot.sound]
+'BcgTr35bLaw.neg_ctrl_compile_only_admits_wrong_exit' does not depend on any axioms
+'BcgTr35bLaw.neg_ctrl_lean_without_sorry_guard_admits_cheating' does not depend on any axioms
+'BcgTr35bLaw.neg_ctrl_lean_without_sig_guard_admits_wrong_theorem' does not depend on any axioms
+'BcgTr35bLaw.neg_ctrl_unmonotone_accept_allows_regression' depends on axioms: [propext, Quot.sound]
+'BcgTr35bLaw.neg_ctrl_low_compile_penalty_breaks_hierarchy' does not depend on any axioms
+'BcgTr35bLaw.neg_ctrl_no_cycle_guard_allows_duplicate_waste' does not depend on any axioms
+LEAN_RC=0

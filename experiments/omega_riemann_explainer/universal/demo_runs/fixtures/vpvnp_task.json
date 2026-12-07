@@ -1,0 +1,29 @@
+{
+  "id": "vpvnp_bitslot_xor_reconstruction",
+  "repo": "vpvnp_oai",
+  "source_file": "OAI/Computability/VPVNP/BitSlotXor.lean",
+  "original_decl": "OAI.Computability.VPVNP.Compression.bitWordFinEquiv_add_val",
+  "branch": "T1_advice_and_ram",
+  "lean_check": {
+    "required_decl_name": "reconstructed_bitWordFinEquiv_add_val",
+    "imports": [
+      "OAI.Computability.VPVNP.BitSlotIndex",
+      "OAI.Computability.VPVNP.RAMProgram"
+    ],
+    "open_namespaces": [
+      "OAI.Computability.VPVNP.Compression",
+      "OAI.Computability.VPVNP.BurstRAM",
+      "OAI.Computability.VPVNP.BurstRAM.PrivateRAM"
+    ],
+    "blocked_identifiers": [
+      "OAI.Computability.VPVNP.Compression.bitWordFinEquiv_add_val",
+      "bitWordFinEquiv_add_val",
+      "OAI.Computability.VPVNP.Standalone.vp_ne_vnp"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

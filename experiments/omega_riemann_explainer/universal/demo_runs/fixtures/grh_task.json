@@ -1,0 +1,35 @@
+{
+  "id": "grh_landau_criterion_reconstruction",
+  "repo": "grh_lean",
+  "source_file": "src/New/Reduction/Zeros/Criterion.lean",
+  "original_decl": "New.LFunction_ne_zero_of_primeRemainder_le",
+  "branch": "H_analytic_exclusion",
+  "lean_check": {
+    "required_decl_name": "reconstructed_LFunction_ne_zero_of_primeRemainder_le",
+    "imports": [
+      "Lib.Analytic.Landau",
+      "Lib.Analytic.QuadraticTwist",
+      "New.Reduction.Zeros.PrimeError"
+    ],
+    "open_namespaces": [
+      "New",
+      "Complex",
+      "Filter",
+      "Nat",
+      "Real",
+      "Set",
+      "MeasureTheory",
+      "Topology"
+    ],
+    "blocked_identifiers": [
+      "New.LFunction_ne_zero_of_primeRemainder_le",
+      "LFunction_ne_zero_of_primeRemainder_le",
+      "New.grh"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

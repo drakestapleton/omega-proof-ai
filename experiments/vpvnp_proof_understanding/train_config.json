@@ -1,0 +1,87 @@
+{
+  "experiment": "vp_vnp_proof_understanding_specialist_v1",
+  "date": "2026-12-06",
+  "engine": {
+    "binary_mac": "/Users/drakestapleton/workspace/omega-helix/build/ollm-macos",
+    "binary_spark_vfio_shm": "/home/drakestapleton/work/vpvnp-proof-understanding/bin/ollm-gb10-shm",
+    "source_repo": "omega-helix (pure seeded OM-2, zero C/Python in training engine)",
+    "training_host": "Apple Silicon macOS ARM64 (chosen because Spark GB10 GPU was held by active external VFIO job gb10-1pflop-paperi-lat24-b1a and Spark CPUs were loaded at 136+ by parallel Lean builds)"
+  },
+  "base_checkpoint": {
+    "path_spark": "/home/drakestapleton/work/helix-mathphys/helix_mathphys_16L.ck",
+    "format": "OLLMCK02",
+    "vocab": 4096,
+    "context_len": 256,
+    "d_model": 384,
+    "n_heads": 12,
+    "d_ff": 1536,
+    "n_layers": 16,
+    "params": 29995392,
+    "sha256": "f17a1e1932c87980bb5bb7d8a393af433ec29b88d49f2d7f01bf0aea04dc8afe"
+  },
+  "tokenizer": {
+    "path_spark": "/home/drakestapleton/work/helix-mathphys/merges4096.bin",
+    "sha256": "6bce123e72c7a1538a704cb6ba14634107540d45cd8b7be878fd045103558ec0"
+  },
+  "trained_checkpoint": {
+    "path_spark": "/home/drakestapleton/work/vpvnp-proof-understanding/helix_mathphys_vpvnp_18L.ck",
+    "format": "OLLMCK02",
+    "n_layers": 18,
+    "frozen_core_layers": 16,
+    "trainable_specialist_layers": 2,
+    "params": 33535872,
+    "specialist_delta_params": 3540864,
+    "sha256": "fe84ec199b36a98e0b40d888c67615ea10d9ddc5de921c7ae0a21741b71b0535"
+  },
+  "specialist_adapter": {
+    "path_spark": "/home/drakestapleton/work/vpvnp-proof-understanding/vp_vnp_flat_branch.sp",
+    "format": "OLLMSP01",
+    "spext_verified_frozen_16L_bit_identical": true,
+    "spapp_roundtrip_val_nll_bit_exact": true,
+    "sha256": "196d73f1c5c1f2b12d498458ba03f66563cc792e0253b2e389dbbc049fe142da"
+  },
+  "training_branch": {
+    "taught_source": "Anthropic formal-math/vp-vnp (commit db8472ee0fe3ebea21765160a6e3a04f5eaba4c5, Lean 4.33.1) — Flat K / price / crossing-cut / alternation / FKL / grid-complete hc + perm / 4-vertex 2-tour worked example",
+    "held_out_eval_source": "OpenAI openai/math (commit 231fff3d84657fd4e36282e32c099d048bbe6b68, Lean 4.34.1) — shortening/replay diagonalization, Valiant.Project.Computes, Nov 24 strict hierarchy VF < VBP < VP < VNP, plus held-out Riemann and Navier-Stokes retention probes",
+    "overlap_audit_status": "CLEAN (0/19 forbidden OpenAI terms, 0 exact matches, 0 8-gram overlaps; see overlap_audit.md)"
+  },
+  "corpus": {
+    "train_records_total": 129,
+    "train_records_anthropic_flat": 97,
+    "train_records_arboris_rehearsal": 32,
+    "train_tokens": 24470,
+    "val_records": 7,
+    "val_tokens": 1511,
+    "fcache_windows": 16,
+    "dialogue_format": "User: Context: <ctx>\\nQuestion: <q>\\nAssistant: <a>"
+  },
+  "hyperparameters": {
+    "command_growpro": "ollm-macos growpro helix_mathphys_16L.ck helix_mathphys_vpvnp_18L.ck 18 200 1500",
+    "command_fcache": "ollm-macos fcache helix_mathphys_16L.ck train_vpvnp_1x.tok 16 train_vpvnp_16.hc",
+    "command_trainfc": "ollm-macos trainfc helix_mathphys_vpvnp_18L.ck train_vpvnp_16.hc 160 40 16 2",
+    "steps": 160,
+    "batch_size": 2,
+    "lr_schedule_peak": 0.0015,
+    "lr_schedule_total_steps": 200,
+    "freeze_layers": 16
+  },
+  "metrics": {
+    "train_loss_step_40_nats": 3.756804,
+    "train_loss_step_80_nats": 0.092926,
+    "train_loss_step_120_nats": 0.040719,
+    "train_loss_step_160_nats": 0.003683,
+    "val_vpvnp_baseline_nats": 6.582467,
+    "val_vpvnp_baseline_bpb": 3.434730,
+    "val_vpvnp_trained_nats": 2.540894,
+    "val_vpvnp_trained_bpb": 1.325838,
+    "val_vpvnp_spapp_roundtrip_nats": 2.540894,
+    "val_vpvnp_delta_nats": -4.041573,
+    "held_arxiv_baseline_nats": 2.945731,
+    "held_arxiv_baseline_bpb": 1.043844,
+    "held_arxiv_trained_18L_nats": 3.932173,
+    "held_arxiv_trained_18L_bpb": 1.393398,
+    "held_arxiv_delta_18L_nats": 0.986442,
+    "held_arxiv_delta_adapter_unmounted_nats": 0.0
+  },
+  "log_file": "experiments/vpvnp_proof_understanding/replay_logs/train_run.log"
+}

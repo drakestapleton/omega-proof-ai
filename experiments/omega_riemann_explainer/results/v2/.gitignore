@@ -1,0 +1,5 @@
+# Ignore large regenerable adapter weights and MLX data cache (exact SHA-256 pinned in training_manifest_v2.json)
+*.safetensors
+omega-riemann-v2-lora/*.safetensors
+omega-riemann-v2-lora-best/*.safetensors
+mlx_data_v2/

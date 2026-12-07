@@ -1,0 +1,47 @@
+{
+  "name": "navier_stokes",
+  "title": "Navier-Stokes and Euler Finite-Time Singularity (NavierStokesAndEuler)",
+  "repo_root": "~/work/ns-proof-replay/NavierStokesAndEuler",
+  "src_dirs": ["Euler", "NavierStokes", "ComparatorChallenges"],
+  "exclude_dirs": [".lake", ".git", "build"],
+  "expected_commit": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+  "expected_toolchain": "leanprover/lean4:v4.34.0-rc2",
+  "default_branch": "Lib_euler_analysis",
+  "heldout_branches": ["H_comparator_and_final_blowup"],
+  "forbidden_heldout_tokens": [
+    "NavierStokes/ComparatorSolution.lean",
+    "NavierStokes/PaperResults.lean",
+    "Euler/EulerSingularity.lean",
+    "ComparatorChallenges/"
+  ],
+  "branch_rules": [
+    {
+      "branch": "H_comparator_and_final_blowup",
+      "path_prefixes": ["ComparatorChallenges/"]
+    },
+    {
+      "branch": "H_comparator_and_final_blowup",
+      "exact_paths": [
+        "NavierStokes/ComparatorSolution.lean",
+        "NavierStokes/PaperResults.lean",
+        "Euler/EulerSingularity.lean"
+      ]
+    },
+    {
+      "branch": "T1_navier_stokes_r3_and_actual",
+      "path_prefixes": ["NavierStokes/R3/", "NavierStokes/Actual"]
+    },
+    {
+      "branch": "T2_navier_stokes_core",
+      "path_prefixes": ["NavierStokes/"]
+    },
+    {
+      "branch": "T3_euler_packet_dynamics",
+      "path_prefixes": ["Euler/Packet"]
+    },
+    {
+      "branch": "T4_euler_base_and_kernels",
+      "path_prefixes": ["Euler/Base", "Euler/WholeSpace", "Euler/Parameter"]
+    }
+  ]
+}

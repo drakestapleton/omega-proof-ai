@@ -1,0 +1,45 @@
+=== LORA TRAIN CMD === /Users/drakestapleton/.venvs/omega-riemann-mlx/bin/python -m mlx_lm lora --model mlx-community/Qwen2.5-3B-Instruct-4bit --train --data /Users/drakestapleton/workspace/omega-principia/experiments/omega_riemann_explainer/results/v2/mlx_data_v2 --adapter-path /Users/drakestapleton/workspace/omega-principia/experiments/omega_riemann_explainer/results/v2/omega-riemann-v2-lora --iters 100 --batch-size 1 --num-layers 8 --learning-rate 3e-05 --max-seq-length 2560 --mask-prompt --grad-checkpoint --seed 42 --val-batches 10 --steps-per-eval 25 --save-every 25 --steps-per-report 10
+Loading pretrained model
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Fetching 9 files:  11%|█         | 1/9 [00:00<00:01,  7.10it/s]
+Fetching 9 files:  67%|██████▋   | 6/9 [00:00<00:00, 25.78it/s]
+Fetching 9 files:  89%|████████▉ | 8/9 [00:20<00:00, 25.78it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:27<00:00,  3.86s/it]
+Fetching 9 files: 100%|██████████| 9/9 [00:27<00:00,  3.01s/it]
+Loading datasets
+Training
+╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           mlx-community/Qwen2.5-3B-Instruct-4bit                                                            │
+│    type            lora · 8 layers · rank 8                                                                          │
+│    dataset                                                                                                           │
+│  /Users/drakestapleton/workspace/omega-principia/experiments/omega_riemann_explainer/results/v2/mlx_data_v2          │
+│    optimizer       adam · lr 3.0e-05                                                                                 │
+│    batch · iters   1 · 100                                                                                           │
+│    max seq         2,560                                                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.108% (3.326M/3085.939M)
+  iter   train_loss     tok/s     tokens
+     1    val 1.812    68.75s
+    10    1.370 ▼       23      3.1k
+[WARNING] Some sequences are longer than 2560 tokens. The longest sentence 2738 will be truncated to 2560. Consider pre-splitting your data to save memory.
+    20    1.119 ▼       27      6.2k
+    25    val 0.772    59.81s
+  save  0000025_adapters.safetensors
+    30    0.995 ▼       33      9.8k
+[WARNING] Some sequences are longer than 2560 tokens. The longest sentence 2759 will be truncated to 2560. Consider pre-splitting your data to save memory.
+    40    0.557 ▼       24     12.2k
+[WARNING] Some sequences are longer than 2560 tokens. The longest sentence 2679 will be truncated to 2560. Consider pre-splitting your data to save memory.
+    50    val 0.613    110.65s
+    50    0.730 ▲       20     14.4k
+  save  0000050_adapters.safetensors
+[WARNING] Some sequences are longer than 2560 tokens. The longest sentence 3038 will be truncated to 2560. Consider pre-splitting your data to save memory.
+    60    0.584 ▼       18     17.3k
+    70    0.672 ▲       25     20.6k
+    75    val 0.299    82.31s
+  save  0000075_adapters.safetensors
+[WARNING] Some sequences are longer than 2560 tokens. The longest sentence 3104 will be truncated to 2560. Consider pre-splitting your data to save memory.
+[WARNING] Some sequences are longer than 2560 tokens. The longest sentence 2612 will be truncated to 2560. Consider pre-splitting your data to save memory.
+    80      nan ▲       22     23.7k
+    90      nan ▲       28     26.8k

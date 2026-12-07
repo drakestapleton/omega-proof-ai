@@ -1,0 +1,4 @@
+# Regenerable large artifacts (exact SHA-256 pinned in retrieval_index_summary.json & training_manifest.json)
+dataset/retrieval_index.json
+dataset/mlx_data/
+results/omega-riemann-mlx-lora-v1/*.safetensors

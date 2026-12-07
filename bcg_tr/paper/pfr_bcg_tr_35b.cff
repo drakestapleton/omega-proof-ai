@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Cite this Omega Principia paper as below."
+title: "Scaling Timeless Compiler- and Lean-4-Guided Decoding (BCG-TR) to Live 35B q36-35b on Blackwell GB10"
+type: article
+authors:
+  - family-names: "Stapleton"
+    given-names: "M. Drake"
+    orcid: "https://orcid.org/0009-0002-6890-7111"
+    affiliation: "AIEN"
+version: "1.0.0"
+date-released: "2026-12-02"
+license: "CC-BY-4.0"
+repository-code: "https://github.com/drakestapleton/omega-principia"

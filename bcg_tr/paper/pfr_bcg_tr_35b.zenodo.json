@@ -1,0 +1,16 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "title": "Scaling Timeless Compiler- and Lean-4-Guided Decoding (BCG-TR) to Live 35B q36-35b on Blackwell GB10",
+    "version": "1.0.0",
+    "publication_date": "2026-12-02",
+    "language": "eng",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "prereserve_doi": true,
+    "creators": [{"name": "Stapleton, M. Drake", "orcid": "0009-0002-6890-7111", "affiliation": "AIEN"}],
+    "keywords": ["Omega Principia", "BCG-TR", "Compiler-Guided Decoding", "Lean 4", "Lyapunov Descent", "q36-35b", "Blackwell GB10", "Pure Omega", "OM-2", "OMSC01"],
+    "description": "<p>Closing Paper #76 Stage B NOT_RUN and scaling Paper #80 to a live 35-billion-parameter model, I build, formally prove, and benchmark bcg-tr, a 54,936-byte (53.65 KiB) zero-dependency pure seeded OM-2 static ARM64 ELF CLI that couples any OpenAI-compatible /v1/chat/completions endpoint to live compiler (omc) and Lean 4.36.0 proof oracles via bidirectional whole-block constraint relaxation, an FNV-1a cycle guard, and a strict Lyapunov descent guard. On live 35B qwen3.6-35b-a3b-w4-mtp (q36-serve --mtp4, 40 layers, 34.7 GB weights, zero CUDA toolkit/libc over NVIDIA open kernel module nvidia.ko 580.173.02 + signed GSP firmware, FULL_WORKLOAD_GPU_PASS, XID_DELTA=0), BCG-TR improves verified passes from 2/64 (3.12%) to 6/64 (9.38%, 3.00x lift) on 64 strict OM-2 tasks (zero OM-2 pretraining in base 35B weights) and from 9/32 (28.12%) to 12/32 (37.50%, 1.33x lift) on 32 zero-sorry signature-bound Lean 4.36.0 tasks, for a combined lift from 11/96 (11.46%) to 18/96 (18.75%, 1.64x) with 122 cycles blocked, 109 regressions blocked, 0/96 Lyapunov regressions, and 0/96 AR wins (honest wall-time tradeoff: 1,484.69s BCG-TR vs 454.95s AR). Verified by 22/22 Lean 4.36.0 theorems (0 sorry, 0 native_decide, 6/6 broken-model refutations), omega-inspector --strict CLEAN, an attached 1.99 ms zero-dependency skeptic verifier, and a 3-node bit-exact 672-byte OMSC01 capsule (x0=0x2d160cb841cc1e4d, root=0x4942077eb6e6d5fa).</p>"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "pass": true,
+  "train_count": 1201,
+  "val_count": 79,
+  "heldout_count": 20,
+  "train_branches": [
+    "T1_main_inequality_cutoffs",
+    "T2_theoremA_short_forms",
+    "T3_theoremB_spanning",
+    "T4_theoremC_long_forms"
+  ],
+  "val_branches": [
+    "T2_theoremA_short_forms",
+    "T3_theoremB_spanning",
+    "T4_theoremC_long_forms"
+  ],
+  "heldout_branches": [
+    "H_analytic_exclusion"
+  ],
+  "train_task_counts": {
+    "reconstruct_missing_step": 369,
+    "detect_false_explanation": 222,
+    "explain_why_hypothesis_matters": 243,
+    "explain_branch": 225,
+    "admit_uncertainty": 142
+  },
+  "val_task_counts": {
+    "explain_branch": 14,
+    "explain_why_hypothesis_matters": 16,
+    "reconstruct_missing_step": 24,
+    "detect_false_explanation": 15,
+    "admit_uncertainty": 10
+  },
+  "train_branch_counts": {
+    "T3_theoremB_spanning": 397,
+    "T4_theoremC_long_forms": 395,
+    "T2_theoremA_short_forms": 374,
+    "T1_main_inequality_cutoffs": 35
+  },
+  "val_branch_counts": {
+    "T4_theoremC_long_forms": 32,
+    "T3_theoremB_spanning": 25,
+    "T2_theoremA_short_forms": 22
+  },
+  "forbidden_tokens_checked_core16": 16,
+  "forbidden_tokens_checked_total": 22,
+  "train_val_mined_file_disjoint": true,
+  "violations": []
+}

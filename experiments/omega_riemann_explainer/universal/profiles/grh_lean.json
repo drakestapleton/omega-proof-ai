@@ -1,0 +1,71 @@
+{
+  "name": "grh_lean",
+  "title": "Generalized Riemann Hypothesis (lsernau/grh-lean)",
+  "repo_root": "~/work/grh-lean-pinned/grh",
+  "src_dirs": ["src"],
+  "exclude_dirs": [".lake", ".git", "build"],
+  "expected_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "expected_toolchain": "leanprover/lean4:v4.35.0",
+  "default_branch": "Lib_background",
+  "heldout_branches": ["H_analytic_exclusion"],
+  "forbidden_heldout_tokens": [
+    "New.grh",
+    "LFunction_ne_zero_of_primeRemainder_le",
+    "Landau.lean",
+    "QuadraticTwist.lean",
+    "New/Reduction/Zeros/"
+  ],
+  "branch_rules": [
+    {
+      "branch": "H_analytic_exclusion",
+      "exact_paths": ["Main.lean", "Statements.lean", "New/Main.lean"]
+    },
+    {
+      "branch": "H_analytic_exclusion",
+      "path_prefixes": ["New/Reduction/Zeros/"]
+    },
+    {
+      "branch": "H_analytic_exclusion",
+      "exact_paths": ["Lib/Analytic/Landau.lean", "Lib/Analytic/QuadraticTwist.lean"]
+    },
+    {
+      "branch": "H_analytic_exclusion",
+      "exact_paths": ["New/Reduction/OneSidedBound.lean"],
+      "decl_names": ["grh", "New.grh"]
+    },
+    {
+      "branch": "T1_main_inequality_cutoffs",
+      "path_prefixes": ["New/Reduction/Lattices/"]
+    },
+    {
+      "branch": "T1_main_inequality_cutoffs",
+      "exact_paths": [
+        "New/Reduction/MainInequality.lean",
+        "New/Reduction/OneSidedBound.lean",
+        "New/Reduction/PrimeSums.lean",
+        "New/Reduction/IntegralTargetForms.lean"
+      ]
+    },
+    {
+      "branch": "T3_theoremB_spanning",
+      "exact_paths": ["New/Reduction/ShortAndEnough.lean"],
+      "decl_contains": ["enough_forms"]
+    },
+    {
+      "branch": "T2_theoremA_short_forms",
+      "exact_paths": ["New/Reduction/ShortAndEnough.lean"]
+    },
+    {
+      "branch": "T2_theoremA_short_forms",
+      "path_prefixes": ["New/Derivatives/", "New/UpperBound/"]
+    },
+    {
+      "branch": "T3_theoremB_spanning",
+      "path_prefixes": ["New/Spanning/"]
+    },
+    {
+      "branch": "T4_theoremC_long_forms",
+      "path_prefixes": ["New/Determinant/", "New/OneLift/", "New/Congruences/"]
+    }
+  ]
+}

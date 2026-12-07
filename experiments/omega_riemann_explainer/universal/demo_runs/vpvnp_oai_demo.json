@@ -1,0 +1,108 @@
+{
+  "repo": "vpvnp_oai",
+  "title": "VP vs VNP Separation (openai-math/lean OAI/Computability/VPVNP)",
+  "host": "spark",
+  "git_commit": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "lean_toolchain": "leanprover/lean4:v4.34.1",
+  "index": {
+    "profile_name": "vpvnp_oai",
+    "title": "VP vs VNP Separation (openai-math/lean OAI/Computability/VPVNP)",
+    "repo_root": "/home/drakestapleton/work/omsci-audit/openai-math/lean",
+    "src_dirs": [
+      "OAI/Computability/VPVNP"
+    ],
+    "git_commit": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+    "expected_commit": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+    "commit_matches_expected": true,
+    "lean_toolchain": "leanprover/lean4:v4.34.1",
+    "expected_toolchain": "leanprover/lean4:v4.34.1",
+    "toolchain_matches_expected": true,
+    "num_lean_files": 3146,
+    "num_declarations": 29562,
+    "heldout_branches": [
+      "H_class_separation"
+    ],
+    "train_decl_count": 29534,
+    "heldout_decl_count": 28,
+    "branch_counts": {
+      "H_class_separation": 28,
+      "Lib_vpvnp_support": 25719,
+      "T1_advice_and_ram": 3581,
+      "T2_affine_pinning": 103,
+      "T3_circuits_and_grammars": 107,
+      "T4_complexity_lib": 24
+    },
+    "kind_counts": {
+      "abbrev": 1519,
+      "class": 4,
+      "def": 9788,
+      "inductive": 398,
+      "instance": 88,
+      "lemma": 11,
+      "structure": 1039,
+      "theorem": 16715
+    },
+    "files_manifest_sha256": "9d8d671c207bbf59e6fbd868d9e46975c2a333cea29215e67f2b770ab69c4ad5",
+    "declarations_manifest_sha256": "c83643df7bef6c640f2c2e6ce138480a43ad6b81d93b6edfe23810d36f2832ef"
+  },
+  "verify_lean": {
+    "profile_name": "vpvnp_oai",
+    "repo_root": "/home/drakestapleton/work/omsci-audit/openai-math/lean",
+    "git_commit": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+    "lean_toolchain": "leanprover/lean4:v4.34.1",
+    "task_id": "vpvnp_bitslot_xor_reconstruction",
+    "positive_verification": {
+      "pass": true,
+      "reason": "lean_kernel_pass",
+      "required_decl_name": "reconstructed_bitWordFinEquiv_add_val",
+      "sandbox_sha256": "aafb0cff2eaf2478682863265744a45d48622a3445bda3621fc69b8ffcdcbe13",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "denylist_hits": [],
+      "elapsed_sec": 39.54,
+      "stdout": "'reconstructed_bitWordFinEquiv_add_val' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": "warning: belyi: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/genl' has local chang"
+    },
+    "negative_control": {
+      "candidate_file": "demo_runs/fixtures/vpvnp_candidate_broken.lean",
+      "rejected_as_expected": true,
+      "result": {
+        "pass": false,
+        "reason": "kernel_detected_sorry",
+        "required_decl_name": "reconstructed_bitWordFinEquiv_add_val",
+        "sandbox_sha256": "98d3386c6197bcaacf1c8a97ba035752f8386f793dc8601f1e6ca76e2714b428",
+        "sorry_count": 1,
+        "native_decide_count": 0,
+        "axioms": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "denylist_hits": [],
+        "elapsed_sec": 38.03,
+        "stdout": "/home/drakestapleton/work/omsci-audit/openai-math/lean/_omega_verify_69bvdfid.lean:8:2: error: Tactic `rfl` failed: The left-hand side\n  \u2191((bitWordFinEquiv j) (x + y))\nis not definitionally equal to the right-hand side\n  \u2191((bitWordFinEquiv j) x) ^^^ \u2191((bitWordFinEquiv j) y)\n\nj : \u2115\nx y : BitWord j\n\u22a2 \u2191((bitWordFinEquiv j) (x + y)) = \u2191((bitWordFinEquiv j) x) ^^^ \u2191((bitWordFinEquiv j) y)\n'reconstructed_bitWordFinEquiv_add_val' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+        "stderr": "warning: belyi: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/genl' has local chang"
+      }
+    },
+    "overall_pass": true
+  },
+  "audit_summary": {
+    "sorry_count": 0,
+    "native_decide_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positive_pass": true,
+    "negative_control_rejected": true,
+    "negative_control_reason": "kernel_detected_sorry",
+    "overall_pass": true
+  }
+}

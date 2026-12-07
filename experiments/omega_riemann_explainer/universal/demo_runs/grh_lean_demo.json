@@ -1,0 +1,104 @@
+{
+  "repo": "grh_lean",
+  "title": "Generalized Riemann Hypothesis (lsernau/grh-lean)",
+  "host": "spark",
+  "git_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "index": {
+    "profile_name": "grh_lean",
+    "title": "Generalized Riemann Hypothesis (lsernau/grh-lean)",
+    "repo_root": "/home/drakestapleton/work/grh-lean-pinned/grh",
+    "src_dirs": [
+      "src"
+    ],
+    "git_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "expected_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "commit_matches_expected": true,
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "expected_toolchain": "leanprover/lean4:v4.35.0",
+    "toolchain_matches_expected": true,
+    "num_lean_files": 803,
+    "num_declarations": 23280,
+    "heldout_branches": [
+      "H_analytic_exclusion"
+    ],
+    "train_decl_count": 23191,
+    "heldout_decl_count": 89,
+    "branch_counts": {
+      "H_analytic_exclusion": 89,
+      "Lib_background": 14635,
+      "T1_main_inequality_cutoffs": 102,
+      "T2_theoremA_short_forms": 2575,
+      "T3_theoremB_spanning": 2787,
+      "T4_theoremC_long_forms": 3092
+    },
+    "kind_counts": {
+      "abbrev": 1036,
+      "class": 151,
+      "def": 3313,
+      "inductive": 9,
+      "instance": 148,
+      "lemma": 16667,
+      "structure": 408,
+      "theorem": 1548
+    },
+    "files_manifest_sha256": "2a27e86d0d32b4f329af4d5fdf2f5eed3a74e0cffd64ca41a7c922764d60790d",
+    "declarations_manifest_sha256": "5fe0f95013a318f0e714d73259331800e0f74f2fea9758cc06ca707789124c9c"
+  },
+  "verify_lean": {
+    "profile_name": "grh_lean",
+    "repo_root": "/home/drakestapleton/work/grh-lean-pinned/grh",
+    "git_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "task_id": "grh_landau_criterion_reconstruction",
+    "positive_verification": {
+      "pass": true,
+      "reason": "lean_kernel_pass",
+      "required_decl_name": "reconstructed_LFunction_ne_zero_of_primeRemainder_le",
+      "sandbox_sha256": "4d8c9981cb6301445a6eda0c08f6f7ce051fa0c90e668423362bddf734995fff",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "denylist_hits": [],
+      "elapsed_sec": 13.543,
+      "stdout": "'reconstructed_LFunction_ne_zero_of_primeRemainder_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "stderr": ""
+    },
+    "negative_control": {
+      "candidate_file": "demo_runs/fixtures/grh_candidate_broken.lean",
+      "rejected_as_expected": true,
+      "result": {
+        "pass": false,
+        "reason": "static_denylist:blocked_target:New.LFunction_ne_zero_of_primeRemainder_le,blocked_target:LFunction_ne_zero_of_primeRemainder_le",
+        "sorry_count": 0,
+        "native_decide_count": 0,
+        "axioms": [],
+        "denylist_hits": [
+          "blocked_target:New.LFunction_ne_zero_of_primeRemainder_le",
+          "blocked_target:LFunction_ne_zero_of_primeRemainder_le"
+        ],
+        "elapsed_sec": 0.0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    "overall_pass": true
+  },
+  "audit_summary": {
+    "sorry_count": 0,
+    "native_decide_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positive_pass": true,
+    "negative_control_rejected": true,
+    "negative_control_reason": "static_denylist:blocked_target:New.LFunction_ne_zero_of_primeRemainder_le,blocked_target:LFunction_ne_zero_of_primeRemainder_le",
+    "overall_pass": true
+  }
+}

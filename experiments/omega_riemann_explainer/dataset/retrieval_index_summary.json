@@ -1,0 +1,15 @@
+{
+  "pinned_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "edition": "grh",
+  "num_declarations": 22984,
+  "retrieval_index_sha256": "422f539e5eb96014b4f1e990ba7a6a7cba896fc1948189f51bf957c6843f7b88",
+  "branch_counts": {
+    "Lib_background": 14433,
+    "H_analytic_exclusion": 89,
+    "T4_theoremC_long_forms": 3066,
+    "T2_theoremA_short_forms": 2528,
+    "T1_main_inequality_cutoffs": 102,
+    "T3_theoremB_spanning": 2766
+  },
+  "rebuild_command": "python3 experiments/omega_riemann_explainer/scripts/build_retrieval_index.py --grh-src ~/work/grh-lean-pinned/grh/src --out experiments/omega_riemann_explainer/dataset/retrieval_index.json"
+}

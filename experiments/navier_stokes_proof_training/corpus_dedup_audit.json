@@ -1,0 +1,54 @@
+{
+  "riemann": {
+    "domain": "riemann",
+    "train_count": 45,
+    "held_count": 18,
+    "train_branches": [
+      "RH-B1",
+      "RH-B2",
+      "RH-B3"
+    ],
+    "held_branches": [
+      "RH-HOLD-1",
+      "RH-HOLD-2"
+    ],
+    "branch_overlap": [],
+    "decl_overlap": [],
+    "max_cross_4gram_jaccard": 0.1667,
+    "jaccard_threshold": 0.35,
+    "cross_near_duplicates": [],
+    "direct_answer_aliases": [],
+    "intra_train_near_duplicates": [],
+    "max_char_len_train": 439,
+    "max_char_len_held": 449,
+    "PASS": true
+  },
+  "navier_stokes": {
+    "domain": "navier_stokes",
+    "train_count": 53,
+    "held_count": 24,
+    "train_branches": [
+      "NS-B1",
+      "NS-B2",
+      "NS-B3",
+      "NS-B4",
+      "NS-B5"
+    ],
+    "held_branches": [
+      "NS-HOLD-1",
+      "NS-HOLD-2",
+      "NS-HOLD-3"
+    ],
+    "branch_overlap": [],
+    "decl_overlap": [],
+    "max_cross_4gram_jaccard": 0.16,
+    "jaccard_threshold": 0.35,
+    "cross_near_duplicates": [],
+    "direct_answer_aliases": [],
+    "intra_train_near_duplicates": [],
+    "max_char_len_train": 607,
+    "max_char_len_held": 496,
+    "PASS": true
+  },
+  "ALL_PASS": true
+}

@@ -1,0 +1,314 @@
+# Compacted verbatim OpenAI Lean 4.34.1 replay log (15925 repetitive cache/progress/LEAN_PATH lines omitted; all verdicts, axioms, and error lines preserved)
+=== QuantitativeSeparation.lean ===
+import OAI.Computability.BorderVNP.DiagonalPaidColumns
+import OAI.Computability.VPVNP.ClassSeparation
+
+namespace OAI.Computability.VPVNP.Standalone
+
+universe u
+
+/-- Every exact arithmetic circuit for the signed path-count polynomial has at least
+`2 ^ (c * (log₂ n) ^ (5/4))` gates. The constant is absolute, and the threshold
+is uniform over all fields of a given characteristic. -/
+theorem pstar_circuit_lower_bound :
+    ∃ c : ℝ, 0 < c ∧ ∀ q : ℕ, ∃ N : ℕ, ∀ n ≥ N, ∀ (F : Type u) [Field F] [CharP F q],
+      ∀ s : ℕ, Valiant.Project.Computes s (MvPolynomial.map (Int.castRingHom F) (BorderVNP.Pstar n)) →
+        (2 : ℝ) ^ (c * (Real.logb 2 n) ^ (5 / 4 : ℝ)) ≤ (s : ℝ) := by
+  obtain ⟨c, hc, bound⟩ := BorderVNP.Rate.uniform_rate_of_border_stretch.{u}
+    BorderVNP.ProvedStretch.rational BorderVNP.ProvedStretch.prime
+  refine ⟨c, hc, fun q => ?_⟩
+  obtain ⟨N, hN⟩ := bound q
+  refine ⟨N, fun n hn F _ _ s computes => ?_⟩
+  obtain ⟨circuit, hpoly⟩ := Valiant.Project.computes_iff.mp computes
+  have size := circuitSize_le_of_circuit circuit
+  rw [hpoly] at size
+  exact (hN n hn F).trans (Nat.cast_le.mpr ((BorderVNP.borderSize_le_circuitSize n _).trans
+    size))
+
+end OAI.Computability.VPVNP.Standalone
+=== OPENAI LAKE CACHE & BUILD ===
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 8908 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+
+Decompressed 8908 file(s)
+Already decompressed 8908 file(s)
+✔ [9063/9323] Built OAI.Computability.VPVNP.SlotSeparation (26s)
+✔ [9309/9434] Built OAI.Computability.VPVNP.SpectralSeparation (17s)
+✖ [9329/9473] Running Mathlib.Order.Sum.Order
+error: no such file or directory (error code: 2)
+  file: /home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/mathlib/Mathlib/Order/Sum/Order.lean
+✖ [9330/9473] Running Lemmata.FockCircuits.FiniteIdentity
+error: Lemmata/FockCircuits/FiniteIdentity.lean: bad import 'Mathlib.Order.Sum.Order'
+✖ [9331/9473] Running Lemmata.FockCircuits.KernelCoevaluation
+error: Lemmata/FockCircuits/KernelCoevaluation.lean: bad import 'Lemmata.FockCircuits.FiniteIdentity'
+✖ [9332/9473] Running Lemmata.FockCircuits.KernelOperators
+error: Lemmata/FockCircuits/KernelOperators.lean: bad import 'Lemmata.FockCircuits.KernelCoevaluation'
+✖ [9333/9473] Running Lemmata.FockCircuits.KernelOrientation
+error: Lemmata/FockCircuits/KernelOrientation.lean: bad import 'Lemmata.FockCircuits.FiniteIdentity'
+✖ [9334/9473] Running Lemmata.FockCircuits.KernelRectangle
+error: Lemmata/FockCircuits/KernelRectangle.lean: bad import 'Lemmata.FockCircuits.KernelCoevaluation'
+✖ [9335/9473] Running Lemmata.FockCircuits.OperatorMatrix
+error: Lemmata/FockCircuits/OperatorMatrix.lean: bad import 'Lemmata.FockCircuits.KernelOperators'
+error: Lemmata/FockCircuits/OperatorMatrix.lean: bad import 'Lemmata.FockCircuits.KernelRectangle'
+✖ [9338/9478] Running Lemmata.FockCircuits.Duality
+error: Lemmata/FockCircuits/Duality.lean: bad import 'Lemmata.FockCircuits.KernelOperators'
+error: Lemmata/FockCircuits/Duality.lean: bad import 'Lemmata.FockCircuits.KernelOrientation'
+error: Lemmata/FockCircuits/Duality.lean: bad import 'Lemmata.FockCircuits.OperatorMatrix'
+✖ [9340/9478] Running OAI.Computability.VPVNP.VacuumPairing
+error: OAI/Computability/VPVNP/VacuumPairing.lean: bad import 'Lemmata.FockCircuits.Duality'
+✖ [9361/9482] Running Lemmata.FockCircuits.PartialCancellation
+error: Lemmata/FockCircuits/PartialCancellation.lean: bad import 'Lemmata.FockCircuits.FiniteIdentity'
+✖ [9362/9482] Running Lemmata.FockCircuits.LaurentExterior
+error: Lemmata/FockCircuits/LaurentExterior.lean: bad import 'Lemmata.FockCircuits.PartialCancellation'
+✖ [9363/9482] Running Lemmata.FockCircuits.KernelScaling
+error: Lemmata/FockCircuits/KernelScaling.lean: bad import 'Lemmata.FockCircuits.LaurentExterior'
+⚠ [9366/9482] Built Lemmata.FockCircuits.SparseCircuit (11s)
+warning: Lemmata/FockCircuits/SparseCircuit.lean:116:18: This simp argument is unused:
+  eq_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ite_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Lemmata/FockCircuits/SparseCircuit.lean:138:54: This simp argument is unused:
+  map_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ite_eq_right hji, ite_eq_left hit, map_zero, mul_one, mul_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Lemmata/FockCircuits/SparseCircuit.lean:139:10: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ite_eq_right hji, ite_eq_left hit, map_one, map_zero, mul_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✖ [9368/9493] Running Mathlib.LinearAlgebra.ExteriorAlgebra.BaseChange
+error: no such file or directory (error code: 2)
+  file: /home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/mathlib/Mathlib/LinearAlgebra/ExteriorAlgebra/BaseChange.lean
+✖ [9369/9493] Running Lemmata.FockCircuits.MatchingResidue
+error: Lemmata/FockCircuits/MatchingResidue.lean: bad import 'Mathlib.LinearAlgebra.ExteriorAlgebra.BaseChange'
+✖ [9370/9493] Running Lemmata.FockCircuits.SignedKernel
+error: Lemmata/FockCircuits/SignedKernel.lean: bad import 'Lemmata.FockCircuits.KernelScaling'
+error: Lemmata/FockCircuits/SignedKernel.lean: bad import 'Lemmata.FockCircuits.OperatorMatrix'
+error: Lemmata/FockCircuits/SignedKernel.lean: bad import 'Lemmata.FockCircuits.MatchingResidue'
+✖ [9371/9493] Running OAI.Computability.VPVNP.ShiftedResidue
+error: OAI/Computability/VPVNP/ShiftedResidue.lean: bad import 'Lemmata.FockCircuits.SignedKernel'
+✖ [9372/9493] Running OAI.Computability.VPVNP.ShiftedModeIdentity
+error: OAI/Computability/VPVNP/ShiftedModeIdentity.lean: bad import 'OAI.Computability.VPVNP.ShiftedResidue'
+✖ [9373/9493] Running OAI.Computability.VPVNP.ShiftedBlockCuts
+error: OAI/Computability/VPVNP/ShiftedBlockCuts.lean: bad import 'OAI.Computability.VPVNP.ShiftedModeIdentity'
+✖ [9374/9493] Running OAI.Computability.VPVNP.ShiftedBlocks
+error: OAI/Computability/VPVNP/ShiftedBlocks.lean: bad import 'OAI.Computability.VPVNP.VacuumPairing'
+error: OAI/Computability/VPVNP/ShiftedBlocks.lean: bad import 'OAI.Computability.VPVNP.ShiftedBlockCuts'
+✖ [9376/9504] Running OAI.Computability.VPVNP.CrossingCard
+error: OAI/Computability/VPVNP/CrossingCard.lean: bad import 'Lemmata.FockCircuits.FiniteIdentity'
+✖ [9377/9504] Running OAI.Computability.VPVNP.ShiftedCrossing
+error: OAI/Computability/VPVNP/ShiftedCrossing.lean: bad import 'OAI.Computability.VPVNP.ShiftedBlocks'
+error: OAI/Computability/VPVNP/ShiftedCrossing.lean: bad import 'OAI.Computability.VPVNP.CrossingCard'
+✖ [9378/9504] Running OAI.Computability.VPVNP.CrossingPlacement
+error: OAI/Computability/VPVNP/CrossingPlacement.lean: bad import 'OAI.Computability.VPVNP.ShiftedCrossing'
+✖ [9379/9504] Running OAI.Computability.VPVNP.CrossingSpectralBound
+error: OAI/Computability/VPVNP/CrossingSpectralBound.lean: bad import 'OAI.Computability.VPVNP.CrossingPlacement'
+✖ [9380/9504] Running OAI.Computability.VPVNP.NormRigidity
+error: OAI/Computability/VPVNP/NormRigidity.lean: bad import 'OAI.Computability.VPVNP.CrossingSpectralBound'
+✖ [9381/9504] Running OAI.Computability.VPVNP.SpectralSectorQuadratic
+error: OAI/Computability/VPVNP/SpectralSectorQuadratic.lean: bad import 'OAI.Computability.VPVNP.NormRigidity'
+✖ [9382/9504] Running OAI.Computability.VPVNP.SpectralSectorDistance
+error: OAI/Computability/VPVNP/SpectralSectorDistance.lean: bad import 'OAI.Computability.VPVNP.SpectralSectorQuadratic'
+... (39755 unpatched initial-run bad-import lines omitted) ...
+=== OPENAI PATCHED REBUILD ===
+⚠ [13858/17719] Replayed FixedPointTheorems.convex_homeos
+warning: FixedPointTheorems/convex_homeos.lean:75:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [14462/18401] Replayed OAI.LinearAlgebra.MatrixMultiplication.Model
+warning: OAI/LinearAlgebra/MatrixMultiplication/Model.lean:37:7: `eval.match_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+✖ [19031/28469] Building FixedPointTheorems.cubical_sperner_prep (40s)
+error: FixedPointTheorems/cubical_sperner_prep.lean:790:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'propDecidable', which is 'noncomputable'
+error: FixedPointTheorems/cubical_sperner_prep.lean:845:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'coord_change_count', which is 'noncomputable'
+error: FixedPointTheorems/cubical_sperner_prep.lean:874:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⟨?m.26, ?m.28⟩ = ⟨?m.27, ?m.29⟩
+in the target expression
+  ⟨{i | I 0 i ≠ I (Fin.last m) i}.card, ⋯⟩ = Fin.last SC.n ↔ ∀ (k : Fin SC.n), I 0 k ≠ I (Fin.last m) k
+
+SC : SpernerCube
+m : ℕ
+I : Fin (m + 1) → SC.G
+hs : simplex SC m I
+⊢ ⟨{i | I 0 i ≠ I (Fin.last m) i}.card, ⋯⟩ = Fin.last SC.n ↔ ∀ (k : Fin SC.n), I 0 k ≠ I (Fin.last m) k
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    I 0 i
+warning: FixedPointTheorems/cubical_sperner_prep.lean:1619:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✖ [26487/30405] Building OAI.Computability.VPVNP.Separation (2.2s)
+error: Lean exited with code 143
+✖ [26488/30405] Building OAI.Computability.BorderVNP.DiagonalCalendarNativeNext (1526s)
+error: Lean exited with code 143
+✖ [26489/30405] Building OAI.Computability.BorderVNP.DiagonalCalendarNormalizedIssuedDirectory (86s)
+error: Lean exited with code 143
+✖ [26490/30405] Building OAI.Computability.BorderVNP.DiagonalCalendarPrefixTeams (1434s)
+error: Lean exited with code 143
+✖ [26491/30405] Building OAI.Computability.BorderVNP.DiagonalCalendarPlannerFrameInputs (1361s)
+error: Lean exited with code 143
+✖ [26492/30405] Building OAI.Computability.BorderVNP.DiagonalFrozenCandidateReportsOnReplay (159s)
+error: Lean exited with code 143
+✖ [26493/30405] Building OAI.Computability.BorderVNP.DiagonalCalendarOriginalCableCapacity (143s)
+error: Lean exited with code 143
+✖ [26494/30405] Building OAI.Computability.BorderVNP.DiagonalCalendarIssuedRankInputs (17s)
+error: Lean exited with code 143
+✖ [26495/30405] Building OAI.Computability.BorderVNP.DiagonalCalendarReportMarkerRoom (28s)
+error: Lean exited with code 143
+✖ [26496/30405] Building OAI.Computability.BorderVNP.DiagonalCalendarIssuedApplication (331s)
+error: Lean exited with code 143
+✖ [26497/30405] Building OAI.Computability.BorderVNP.DiagonalCalendarFundedRoster (128s)
+error: Lean exited with code 143
+✖ [26498/30405] Building OAI.Computability.BorderVNP.DiagonalCalendarFundedPairCapacity (205s)
+error: Lean exited with code 143
+✖ [26499/30405] Building OAI.Computability.BorderVNP.DiagonalCalendarPreparedAtNext (130s)
+error: Lean exited with code 143
+✖ [26500/30405] Building OAI.Computability.BorderVNP.DiagonalDeployedFrozenPrefixWriter (107s)
+error: Lean exited with code 143
+✖ [26501/30405] Building OAI.Computability.BorderVNP.DiagonalCalendarReturnedOwner (114s)
+error: Lean exited with code 143
+✖ [26502/30405] Building OAI.Computability.BorderVNP.DiagonalCalendarIssuedRealization (344s)
+error: Lean exited with code 143
+✖ [26503/30405] Building OAI.Computability.BorderVNP.DiagonalCalendarIssuedGeometry (1525s)
+error: Lean exited with code 143
+✖ [26504/30405] Building OAI.Computability.BorderVNP.DiagonalCalendarSparsePlacementEvidence (84s)
+error: Lean exited with code 143
+✖ [26505/30405] Building OAI.Computability.BorderVNP.DiagonalCalendarPublishedPin (250s)
+error: Lean exited with code 143
+✖ [26506/30405] Building OAI.Computability.BorderVNP.DiagonalCalendarClockReceipts (111s)
+error: Lean exited with code 143
+✖ [26513/30405] Building OAI.Computability.BorderVNP.DiagonalWriterPostLayout (14s)
+error: Lean exited with code 143
+✖ [26514/30405] Building OAI.Computability.BorderVNP.DiagonalCalendarBootedIssuedMarkers (14s)
+error: Lean exited with code 143
+✖ [26515/30405] Building OAI.Computability.BorderVNP.DiagonalSelectedIssuedPrefix (14s)
+error: Lean exited with code 143
+✖ [26516/30405] Building OAI.Computability.BorderVNP.DiagonalSelectedHostReportReadout (3.8s)
+error: Lean exited with code 143
+✖ [26517/30405] Building OAI.Computability.BorderVNP.DiagonalReplayCandidateBanks (13s)
+error: Lean exited with code 143
+✖ [26518/30405] Building OAI.Computability.BorderVNP.DiagonalSelectedPrefixProtected (6.4s)
+error: Lean exited with code 143
+... (additional SIGTERM 143 DiagonalCalendar/Descent targets omitted for brevity) ...
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+Some required targets logged failures:
+- FixedPointTheorems.cubical_sperner_prep
+error: build failed
+AbsorptionCutoff: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/AbsorptionCutoff-lean4341.patch
+AINTLIB: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/AINTLIB-lean4341.patch
+belyi: already patched
+carleson: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/carleson-lean4341.patch
+ClassFieldTheory: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/ClassFieldTheory-lean4341.patch
+complexitylib: already patched
+cslib: already patched
+elliptic-curves: already patched
+fixed-point-theorems: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/fixed-point-theorems-lean4341.patch
+formal-schemes: already patched
+genl: already patched
+gromov: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/gromov-lean4341.patch
+heights: already patched
+HexBareiss: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/HexBareiss-lean4341.patch
+iut: already patched
+lemmata: already patched
+oka: already patched
+orbicurve-cores: already patched
+pi1: already patched
+PrimeNumberTheoremAnd: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/PrimeNumberTheoremAnd-lean4341.patch
+rellich-kondrachov: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/rellich-kondrachov-lean4341.patch
+schoenflies-lean: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/schoenflies-lean-lean4341.patch
+SphereEversion: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/SphereEversion-lean4341.patch
+StrongPNT: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/StrongPNT-lean4341.patch
+tate-curves-theta: already patched
+tempered-fundamental-groups: already patched
+Zeta3Irrational: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/Zeta3Irrational-lean4341.patch
+=== OPENAI CORE VPVNP BUILD (ClassSeparation + Separation) ===
+error: unknown short option '-j'
+=== OPENAI CORE VPVNP BUILD (ClassSeparation + Separation) ===
+✔ [12172/12173] Built OAI.Computability.VPVNP.Separation (3.4s)
+✔ [12173/12173] Built OAI.Computability.VPVNP.ClassSeparation (3.4s)
+Build completed successfully (12173 jobs).
+=== OPENAI CORE AXIOMS CHECK ===
+=== OPENAI HIERARCHY BUILD (OAI.Hierarchy.Strict) ===
+'OAI.Computability.VPVNP.Standalone.vp_ne_vnp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Computability.VPVNP.separation_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.Computability.VPVNP.corollary12' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== VP-1 LIVE LEAN 4.34.1 COMPILE CHECK ===
+--- VP-1 REFERENCE ---
+✔ [15040/15192] Built FixedPointTheorems.convex_homeos (4.3s)
+✔ [15042/15195] Built FixedPointTheorems.cubical_sperner_prep (6.2s)
+/tmp/check_vp1_ref.lean:4:5: error(lean.unknownIdentifier): Unknown identifier `Valiant.Project.IsVP`
+/tmp/check_vp1_ref.lean:5:4: error(lean.unknownIdentifier): Unknown identifier `Valiant.Project.IsVNP`
+/tmp/check_vp1_ref.lean:10:9: error(lean.unknownIdentifier): Unknown identifier `Valiant.Project.isVP_iff`
+VP1_REF_RC=1
+--- VP-1 BASELINE ---
+✔ [15044/15200] Built FixedPointTheorems.cubical_sperner (9.7s)
+/tmp/check_vp1_base.lean:4:5: error(lean.unknownIdentifier): Unknown identifier `Valiant.Project.IsVP`
+/tmp/check_vp1_base.lean:5:4: error(lean.unknownIdentifier): Unknown identifier `Valiant.Project.IsVNP`
+/tmp/check_vp1_base.lean:10:8: error(lean.unknownIdentifier): Unknown identifier `Act`
+/tmp/check_vp1_base.lean:10:11: error: Invalid field notation: Identifier or numeral expected
+VP1_BASE_RC=1
+--- VP-1 TRAINED ---
+/tmp/check_vp1_trnd.lean:4:5: error(lean.unknownIdentifier): Unknown identifier `Valiant.Project.IsVP`
+/tmp/check_vp1_trnd.lean:5:4: error(lean.unknownIdentifier): Unknown identifier `Valiant.Project.IsVNP`
+/tmp/check_vp1_trnd.lean:10:8: error(lean.unknownIdentifier): Unknown identifier `In`
+VP1_TRND_RC=1
+✔ [15050/15201] Built FixedPointTheorems.apply_cubical_sperner (18s)
+✔ [15053/15202] Built FixedPointTheorems.brouwer (25s)
+✔ [15066/15215] Built OAI.LinearAlgebra.MatrixMultiplication.AuxiliarySeparation.Convex.FixedPoint (16s)
+✔ [15068/15215] Built OAI.LinearAlgebra.MatrixMultiplication.AuxiliarySeparation.Spectrum.MultiplicativeStates (55s)
+error: Lean exited with code 143
+✖ [15213/15376] Building OAI.LinearAlgebra.SpectralBooks.FiniteIntervalExtension (12s)
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+error: Lean exited with code 143
+⚠ [15547/15644] Replayed OAI.LinearAlgebra.MatrixMultiplication.Model
+warning: OAI/LinearAlgebra/MatrixMultiplication/Model.lean:37:7: `eval.match_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+✔ [20329/23318] Built OAI.Hierarchy.ProtocolRAMCalendarDatedSeparation (8.3s)
+✔ [26743/30404] Built OAI.Hierarchy.ValiantSeparation (6.8s)
+Some required targets logged failures:
+error: build failed

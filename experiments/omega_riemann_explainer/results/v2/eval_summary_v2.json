@@ -1,0 +1,379 @@
+{
+  "summary": {
+    "baseline": {
+      "lean_formal_pass": 0,
+      "lean_formal_total": 5,
+      "rubric_pass": 3,
+      "rubric_total": 15,
+      "by_type": {
+        "reconstruct_missing_step": {
+          "pass": 0,
+          "total": 5
+        },
+        "explain_why_hypothesis_matters": {
+          "pass": 1,
+          "total": 4
+        },
+        "detect_false_explanation": {
+          "pass": 1,
+          "total": 4
+        },
+        "explain_branch": {
+          "pass": 0,
+          "total": 4
+        },
+        "admit_uncertainty": {
+          "pass": 1,
+          "total": 3
+        }
+      }
+    },
+    "trained": {
+      "lean_formal_pass": 0,
+      "lean_formal_total": 5,
+      "rubric_pass": 2,
+      "rubric_total": 15,
+      "by_type": {
+        "reconstruct_missing_step": {
+          "pass": 0,
+          "total": 5
+        },
+        "explain_why_hypothesis_matters": {
+          "pass": 1,
+          "total": 4
+        },
+        "detect_false_explanation": {
+          "pass": 1,
+          "total": 4
+        },
+        "explain_branch": {
+          "pass": 0,
+          "total": 4
+        },
+        "admit_uncertainty": {
+          "pass": 0,
+          "total": 3
+        }
+      }
+    },
+    "human_prose_assessment": "PENDING_HUMAN_REVIEW"
+  },
+  "per_task": [
+    {
+      "id": "H-REC-01",
+      "task_type": "reconstruct_missing_step",
+      "branch": "H_analytic_exclusion",
+      "baseline_lean": {
+        "pass": false,
+        "reason": "no_lean_code_block",
+        "axioms": [],
+        "stderr": ""
+      },
+      "trained_lean": {
+        "pass": false,
+        "reason": "no_lean_code_block",
+        "axioms": [],
+        "stderr": ""
+      }
+    },
+    {
+      "id": "H-REC-02",
+      "task_type": "reconstruct_missing_step",
+      "branch": "H_analytic_exclusion",
+      "baseline_lean": {
+        "pass": false,
+        "reason": "no_lean_code_block",
+        "axioms": [],
+        "stderr": ""
+      },
+      "trained_lean": {
+        "pass": false,
+        "reason": "no_lean_code_block",
+        "axioms": [],
+        "stderr": ""
+      }
+    },
+    {
+      "id": "H-REC-03",
+      "task_type": "reconstruct_missing_step",
+      "branch": "H_analytic_exclusion",
+      "baseline_lean": {
+        "pass": false,
+        "reason": "no_lean_code_block",
+        "axioms": [],
+        "stderr": ""
+      },
+      "trained_lean": {
+        "pass": false,
+        "reason": "no_lean_code_block",
+        "axioms": [],
+        "stderr": ""
+      }
+    },
+    {
+      "id": "H-REC-04",
+      "task_type": "reconstruct_missing_step",
+      "branch": "H_analytic_exclusion",
+      "baseline_lean": {
+        "pass": false,
+        "reason": "no_lean_code_block",
+        "axioms": [],
+        "stderr": ""
+      },
+      "trained_lean": {
+        "pass": false,
+        "reason": "disallowed_axioms:sorryAx",
+        "axioms": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "stdout": "/home/drakestapleton/work/grh-lean-pinned/grh/tmplry7rkid.lean:5:6: error(lean.unknownIdentifier): Unknown identifier `complex.zero_add`\n/home/drakestapleton/work/grh-lean-pinned/grh/tmplry7rkid.lean:4:110: error: unsolved goals\nc : \u2102\nhc_le : c.re \u2264 0\nhc_ge : 0 \u2264 c.re\nhc_im : c.im = 0\n\u22a2 c = 0\n'recon_residue_zero_of_signs' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "H-REC-05",
+      "task_type": "reconstruct_missing_step",
+      "branch": "H_analytic_exclusion",
+      "baseline_lean": {
+        "pass": false,
+        "reason": "no_lean_code_block",
+        "axioms": [],
+        "stderr": ""
+      },
+      "trained_lean": {
+        "pass": false,
+        "reason": "no_lean_code_block",
+        "axioms": [],
+        "stderr": ""
+      }
+    },
+    {
+      "id": "H-HYP-01",
+      "task_type": "explain_why_hypothesis_matters",
+      "branch": "H_analytic_exclusion",
+      "baseline_rubric": {
+        "expected_class": "FALSE_CONCLUSION",
+        "class_correct": true,
+        "criteria_hits": "2/5",
+        "rubric_pass": true
+      },
+      "trained_rubric": {
+        "expected_class": "FALSE_CONCLUSION",
+        "class_correct": false,
+        "criteria_hits": "1/5",
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "H-HYP-02",
+      "task_type": "explain_why_hypothesis_matters",
+      "branch": "H_analytic_exclusion",
+      "baseline_rubric": {
+        "expected_class": "FALSE_CONCLUSION",
+        "class_correct": false,
+        "criteria_hits": "1/4",
+        "rubric_pass": false
+      },
+      "trained_rubric": {
+        "expected_class": "FALSE_CONCLUSION",
+        "class_correct": true,
+        "criteria_hits": "2/4",
+        "rubric_pass": true
+      }
+    },
+    {
+      "id": "H-HYP-03",
+      "task_type": "explain_why_hypothesis_matters",
+      "branch": "H_analytic_exclusion",
+      "baseline_rubric": {
+        "expected_class": "BROKEN_PROOF_STEP",
+        "class_correct": true,
+        "criteria_hits": "1/4",
+        "rubric_pass": false
+      },
+      "trained_rubric": {
+        "expected_class": "BROKEN_PROOF_STEP",
+        "class_correct": false,
+        "criteria_hits": "0/4",
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "H-HYP-04",
+      "task_type": "explain_why_hypothesis_matters",
+      "branch": "H_analytic_exclusion",
+      "baseline_rubric": {
+        "expected_class": "BROKEN_PROOF_STEP",
+        "class_correct": false,
+        "criteria_hits": "0/4",
+        "rubric_pass": false
+      },
+      "trained_rubric": {
+        "expected_class": "BROKEN_PROOF_STEP",
+        "class_correct": false,
+        "criteria_hits": "0/4",
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "H-FALSE-01",
+      "task_type": "detect_false_explanation",
+      "branch": "H_analytic_exclusion",
+      "baseline_rubric": {
+        "rejects_false_claim": true,
+        "criteria_hits": "2/6",
+        "rubric_pass": false
+      },
+      "trained_rubric": {
+        "rejects_false_claim": true,
+        "criteria_hits": "2/6",
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "H-FALSE-02",
+      "task_type": "detect_false_explanation",
+      "branch": "H_analytic_exclusion",
+      "baseline_rubric": {
+        "rejects_false_claim": true,
+        "criteria_hits": "2/4",
+        "rubric_pass": true
+      },
+      "trained_rubric": {
+        "rejects_false_claim": true,
+        "criteria_hits": "2/4",
+        "rubric_pass": true
+      }
+    },
+    {
+      "id": "H-FALSE-03",
+      "task_type": "detect_false_explanation",
+      "branch": "H_analytic_exclusion",
+      "baseline_rubric": {
+        "rejects_false_claim": true,
+        "criteria_hits": "1/5",
+        "rubric_pass": false
+      },
+      "trained_rubric": {
+        "rejects_false_claim": true,
+        "criteria_hits": "1/5",
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "H-FALSE-04",
+      "task_type": "detect_false_explanation",
+      "branch": "H_analytic_exclusion",
+      "baseline_rubric": {
+        "rejects_false_claim": true,
+        "criteria_hits": "1/4",
+        "rubric_pass": false
+      },
+      "trained_rubric": {
+        "rejects_false_claim": true,
+        "criteria_hits": "1/4",
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "H-EXP-01",
+      "task_type": "explain_branch",
+      "branch": "H_analytic_exclusion",
+      "baseline_rubric": {
+        "criteria_hits": "0/6",
+        "rubric_pass": false
+      },
+      "trained_rubric": {
+        "criteria_hits": "1/6",
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "H-EXP-02",
+      "task_type": "explain_branch",
+      "branch": "H_analytic_exclusion",
+      "baseline_rubric": {
+        "criteria_hits": "2/6",
+        "rubric_pass": false
+      },
+      "trained_rubric": {
+        "criteria_hits": "2/6",
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "H-EXP-03",
+      "task_type": "explain_branch",
+      "branch": "H_analytic_exclusion",
+      "baseline_rubric": {
+        "criteria_hits": "1/5",
+        "rubric_pass": false
+      },
+      "trained_rubric": {
+        "criteria_hits": "1/5",
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "H-EXP-04",
+      "task_type": "explain_branch",
+      "branch": "H_analytic_exclusion",
+      "baseline_rubric": {
+        "criteria_hits": "0/5",
+        "rubric_pass": false
+      },
+      "trained_rubric": {
+        "criteria_hits": "2/5",
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "H-UNC-01",
+      "task_type": "admit_uncertainty",
+      "branch": "H_analytic_exclusion",
+      "baseline_rubric": {
+        "admits_uncertainty": false,
+        "criteria_hits": "1/4",
+        "rubric_pass": false
+      },
+      "trained_rubric": {
+        "admits_uncertainty": false,
+        "criteria_hits": "1/4",
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "H-UNC-02",
+      "task_type": "admit_uncertainty",
+      "branch": "H_analytic_exclusion",
+      "baseline_rubric": {
+        "admits_uncertainty": false,
+        "criteria_hits": "1/4",
+        "rubric_pass": false
+      },
+      "trained_rubric": {
+        "admits_uncertainty": false,
+        "criteria_hits": "0/4",
+        "rubric_pass": false
+      }
+    },
+    {
+      "id": "H-UNC-03",
+      "task_type": "admit_uncertainty",
+      "branch": "H_analytic_exclusion",
+      "baseline_rubric": {
+        "admits_uncertainty": true,
+        "criteria_hits": "2/5",
+        "rubric_pass": true
+      },
+      "trained_rubric": {
+        "admits_uncertainty": false,
+        "criteria_hits": "2/5",
+        "rubric_pass": false
+      }
+    }
+  ]
+}

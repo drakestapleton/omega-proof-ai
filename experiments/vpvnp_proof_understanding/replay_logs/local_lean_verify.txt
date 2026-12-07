@@ -1,0 +1,14 @@
+'VpVnpProofUnderstandingLaw.tour1_is_ham_tour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VpVnpProofUnderstandingLaw.tour2_is_ham_tour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VpVnpProofUnderstandingLaw.tour1_ne_tour2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VpVnpProofUnderstandingLaw.G4_exact_two_tours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VpVnpProofUnderstandingLaw.hcG4_eval_ones_Int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VpVnpProofUnderstandingLaw.hcG4_eval_ones_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VpVnpProofUnderstandingLaw.hcG4_eval_isolate_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VpVnpProofUnderstandingLaw.hcG4_ne_zero_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VpVnpProofUnderstandingLaw.perm2_eq_det2_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VpVnpProofUnderstandingLaw.neg_ctrl_broken_edge30_no_tour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VpVnpProofUnderstandingLaw.neg_ctrl_eval_ones_F2_cannot_decide_tour' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'VpVnpProofUnderstandingLaw.neg_ctrl_perm2_ne_det2_Int' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,11 @@
+build/
+.DS_Store
+*.tmp
+__pycache__/
+*.pyc
+*.safetensors
+*.ck
+experiments/omega_riemann_explainer/dataset/retrieval_index.json
+experiments/omega_riemann_explainer/dataset/mlx_data/
+experiments/omega_riemann_explainer/results/v2/mlx_data_v2/
+experiments/navier_stokes_proof_training/artifacts/mlx_ns_data/

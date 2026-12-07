@@ -1,0 +1,43 @@
+{
+  "name": "vpvnp_oai",
+  "title": "VP vs VNP Separation (openai-math/lean OAI/Computability/VPVNP)",
+  "repo_root": "~/work/omsci-audit/openai-math/lean",
+  "src_dirs": ["OAI/Computability/VPVNP"],
+  "exclude_dirs": [".lake", ".git", "build"],
+  "expected_commit": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "expected_toolchain": "leanprover/lean4:v4.34.1",
+  "default_branch": "Lib_vpvnp_support",
+  "heldout_branches": ["H_class_separation"],
+  "forbidden_heldout_tokens": [
+    "OAI.Computability.VPVNP.Standalone.vp_ne_vnp",
+    "ClassSeparation.lean",
+    "OAI/Computability/VPVNP/Separation.lean",
+    "OAI/Computability/VPVNP/Valiant/"
+  ],
+  "branch_rules": [
+    {
+      "branch": "H_class_separation",
+      "exact_paths": ["ClassSeparation.lean", "Separation.lean"]
+    },
+    {
+      "branch": "H_class_separation",
+      "path_prefixes": ["Valiant/"]
+    },
+    {
+      "branch": "T4_complexity_lib",
+      "path_prefixes": ["ComplexityLib/"]
+    },
+    {
+      "branch": "T1_advice_and_ram",
+      "path_prefixes": ["Advice", "BitSlot", "RAM", "BurstRAM"]
+    },
+    {
+      "branch": "T2_affine_pinning",
+      "path_prefixes": ["Affine"]
+    },
+    {
+      "branch": "T3_circuits_and_grammars",
+      "path_prefixes": ["Balanced", "Circuit"]
+    }
+  ]
+}

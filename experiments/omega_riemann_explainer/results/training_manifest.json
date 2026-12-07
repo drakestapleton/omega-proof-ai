@@ -1,0 +1,44 @@
+{
+  "model_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "upstream_base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "base_model_release_date": "2024-09 (guaranteed pre-Nov-2026 zero proof contamination)",
+  "adapter_dir": "results/omega-riemann-mlx-lora-v1",
+  "adapter_safetensors_sha256": "10b45f4cd63c53f9a6837bb7dd005825f9a7acf8264254c706ec7735de0167bd",
+  "adapter_safetensors_bytes": 10563208,
+  "adapter_config_sha256": "15dc32068c5118e9eeb0500dfd1d17e80dfc55c8853523f2d84136075e407554",
+  "dataset_hashes": {
+    "train.jsonl": "40bcaf922483aa1521e3a2a5c31cb30a89e3e38b637aaa1d7daf56a521802526",
+    "val.jsonl": "91f582c08d4c37d7db6bb371751abd6470f9fd46342c5d854e2b0fc4ec83ab95",
+    "heldout_eval.jsonl": "0eb5636e878601d8a4b2354e9afffc27dc57cd1db325b59964eb9ad4b1fe2898"
+  },
+  "train_examples": 68,
+  "val_examples": 3,
+  "heldout_examples": 20,
+  "config": {
+    "framework": "mlx-lm",
+    "method": "4-bit QLoRA (--mask-prompt, --grad-checkpoint)",
+    "iters": 100,
+    "batch_size": 1,
+    "num_layers": 8,
+    "learning_rate": 5e-05,
+    "max_seq_length": 2560,
+    "seed": 42,
+    "eval_decoding": "greedy (temp=0.0)"
+  },
+  "metrics": {
+    "val_loss_before": null,
+    "val_loss_after": null,
+    "val_loss_delta": null,
+    "val_losses": [],
+    "train_losses": []
+  },
+  "hardware": {
+    "hostname": "Mac.home.local",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "accelerator": "Apple M2 Metal GPU (8 GB unified memory)"
+  },
+  "runtime_seconds": 1271.41,
+  "replay_command": "~/.venvs/omega-riemann-mlx/bin/python experiments/omega_riemann_explainer/scripts/run_mlx_pilot.py --base-dir experiments/omega_riemann_explainer --model mlx-community/Qwen2.5-1.5B-Instruct-4bit --iters 100 --lr 5e-05 --num-layers 8 --max-seq-len 2560 --max-tokens 384 --seed 42",
+  "raw_lora_command": "/Users/drakestapleton/.venvs/omega-riemann-mlx/bin/python -m mlx_lm lora --model mlx-community/Qwen2.5-1.5B-Instruct-4bit --train --data /Users/drakestapleton/workspace/omega-principia/experiments/omega_riemann_explainer/dataset/mlx_data --adapter-path /Users/drakestapleton/workspace/omega-principia/experiments/omega_riemann_explainer/results/omega-riemann-mlx-lora-v1 --iters 100 --batch-size 1 --num-layers 8 --learning-rate 5e-05 --max-seq-length 2560 --mask-prompt --grad-checkpoint --seed 42 --val-batches 3 --steps-per-eval 25 --steps-per-report 10"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ns_periodize_lattice_cover_reconstruction",
+  "repo": "navier_stokes",
+  "source_file": "NavierStokes/PeriodizeLatticeCover.lean",
+  "original_decl": "NavierStokes.PeriodicLocalization.exists_lattice_near",
+  "branch": "T2_navier_stokes_core",
+  "lean_check": {
+    "required_decl_name": "reconstructed_exists_lattice_near",
+    "imports": [
+      "NavierStokes.PeriodicLocalization",
+      "Mathlib.Algebra.Order.Floor.Ring"
+    ],
+    "open_namespaces": [
+      "NavierStokes.PeriodicLocalization",
+      "NavierStokes.ProblemStatement"
+    ],
+    "prelude": "noncomputable section",
+    "blocked_identifiers": [
+      "NavierStokes.PeriodicLocalization.exists_lattice_near",
+      "exists_lattice_near"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
