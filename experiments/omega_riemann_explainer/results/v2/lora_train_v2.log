@@ -1,4 +1,4 @@
-=== LORA TRAIN CMD === /Users/drakestapleton/.venvs/omega-riemann-mlx/bin/python -m mlx_lm lora --model mlx-community/Qwen2.5-3B-Instruct-4bit --train --data /Users/drakestapleton/workspace/omega-principia/experiments/omega_riemann_explainer/results/v2/mlx_data_v2 --adapter-path /Users/drakestapleton/workspace/omega-principia/experiments/omega_riemann_explainer/results/v2/omega-riemann-v2-lora --iters 100 --batch-size 1 --num-layers 8 --learning-rate 3e-05 --max-seq-length 2560 --mask-prompt --grad-checkpoint --seed 42 --val-batches 10 --steps-per-eval 25 --save-every 25 --steps-per-report 10
+=== LORA TRAIN CMD === <LOCAL_HOME>/.venvs/omega-riemann-mlx/bin/python -m mlx_lm lora --model mlx-community/Qwen2.5-3B-Instruct-4bit --train --data <LOCAL_HOME>/workspace/omega-principia/experiments/omega_riemann_explainer/results/v2/mlx_data_v2 --adapter-path <LOCAL_HOME>/workspace/omega-principia/experiments/omega_riemann_explainer/results/v2/omega-riemann-v2-lora --iters 100 --batch-size 1 --num-layers 8 --learning-rate 3e-05 --max-seq-length 2560 --mask-prompt --grad-checkpoint --seed 42 --val-batches 10 --steps-per-eval 25 --save-every 25 --steps-per-report 10
 Loading pretrained model
 
 Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
@@ -14,7 +14,7 @@ Training
 │    model           mlx-community/Qwen2.5-3B-Instruct-4bit                                                            │
 │    type            lora · 8 layers · rank 8                                                                          │
 │    dataset                                                                                                           │
-│  /Users/drakestapleton/workspace/omega-principia/experiments/omega_riemann_explainer/results/v2/mlx_data_v2          │
+│  <LOCAL_HOME>/workspace/omega-principia/experiments/omega_riemann_explainer/results/v2/mlx_data_v2          │
 │    optimizer       adam · lr 3.0e-05                                                                                 │
 │    batch · iters   1 · 100                                                                                           │
 │    max seq         2,560                                                                                             │

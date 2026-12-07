@@ -2,13 +2,13 @@
   "experiment": "vp_vnp_proof_understanding_specialist_v1",
   "date": "2026-12-06",
   "engine": {
-    "binary_mac": "/Users/drakestapleton/workspace/omega-helix/build/ollm-macos",
-    "binary_spark_vfio_shm": "/home/drakestapleton/work/vpvnp-proof-understanding/bin/ollm-gb10-shm",
+    "binary_mac": "<LOCAL_HOME>/workspace/omega-helix/build/ollm-macos",
+    "binary_spark_vfio_shm": "<SPARK_HOME>/work/vpvnp-proof-understanding/bin/ollm-gb10-shm",
     "source_repo": "omega-helix (pure seeded OM-2, zero C/Python in training engine)",
     "training_host": "Apple Silicon macOS ARM64 (chosen because Spark GB10 GPU was held by active external VFIO job gb10-1pflop-paperi-lat24-b1a and Spark CPUs were loaded at 136+ by parallel Lean builds)"
   },
   "base_checkpoint": {
-    "path_spark": "/home/drakestapleton/work/helix-mathphys/helix_mathphys_16L.ck",
+    "path_spark": "<SPARK_HOME>/work/helix-mathphys/helix_mathphys_16L.ck",
     "format": "OLLMCK02",
     "vocab": 4096,
     "context_len": 256,
@@ -20,11 +20,11 @@
     "sha256": "f17a1e1932c87980bb5bb7d8a393af433ec29b88d49f2d7f01bf0aea04dc8afe"
   },
   "tokenizer": {
-    "path_spark": "/home/drakestapleton/work/helix-mathphys/merges4096.bin",
+    "path_spark": "<SPARK_HOME>/work/helix-mathphys/merges4096.bin",
     "sha256": "6bce123e72c7a1538a704cb6ba14634107540d45cd8b7be878fd045103558ec0"
   },
   "trained_checkpoint": {
-    "path_spark": "/home/drakestapleton/work/vpvnp-proof-understanding/helix_mathphys_vpvnp_18L.ck",
+    "path_spark": "<SPARK_HOME>/work/vpvnp-proof-understanding/helix_mathphys_vpvnp_18L.ck",
     "format": "OLLMCK02",
     "n_layers": 18,
     "frozen_core_layers": 16,
@@ -34,7 +34,7 @@
     "sha256": "fe84ec199b36a98e0b40d888c67615ea10d9ddc5de921c7ae0a21741b71b0535"
   },
   "specialist_adapter": {
-    "path_spark": "/home/drakestapleton/work/vpvnp-proof-understanding/vp_vnp_flat_branch.sp",
+    "path_spark": "<SPARK_HOME>/work/vpvnp-proof-understanding/vp_vnp_flat_branch.sp",
     "format": "OLLMSP01",
     "spext_verified_frozen_16L_bit_identical": true,
     "spapp_roundtrip_val_nll_bit_exact": true,

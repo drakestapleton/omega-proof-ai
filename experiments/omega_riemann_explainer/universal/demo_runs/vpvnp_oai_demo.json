@@ -7,7 +7,7 @@
   "index": {
     "profile_name": "vpvnp_oai",
     "title": "VP vs VNP Separation (openai-math/lean OAI/Computability/VPVNP)",
-    "repo_root": "/home/drakestapleton/work/omsci-audit/openai-math/lean",
+    "repo_root": "<SPARK_HOME>/work/omsci-audit/openai-math/lean",
     "src_dirs": [
       "OAI/Computability/VPVNP"
     ],
@@ -47,7 +47,7 @@
   },
   "verify_lean": {
     "profile_name": "vpvnp_oai",
-    "repo_root": "/home/drakestapleton/work/omsci-audit/openai-math/lean",
+    "repo_root": "<SPARK_HOME>/work/omsci-audit/openai-math/lean",
     "git_commit": "231fff3d84657fd4e36282e32c099d048bbe6b68",
     "lean_toolchain": "leanprover/lean4:v4.34.1",
     "task_id": "vpvnp_bitslot_xor_reconstruction",
@@ -66,7 +66,7 @@
       "denylist_hits": [],
       "elapsed_sec": 39.54,
       "stdout": "'reconstructed_bitWordFinEquiv_add_val' depends on axioms: [propext, Classical.choice, Quot.sound]",
-      "stderr": "warning: belyi: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/genl' has local chang"
+      "stderr": "warning: belyi: repository '<SPARK_HOME>/work/omsci-audit/openai-math/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<SPARK_HOME>/work/omsci-audit/openai-math/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<SPARK_HOME>/work/omsci-audit/openai-math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<SPARK_HOME>/work/omsci-audit/openai-math/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<SPARK_HOME>/work/omsci-audit/openai-math/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<SPARK_HOME>/work/omsci-audit/openai-math/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<SPARK_HOME>/work/omsci-audit/openai-math/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<SPARK_HOME>/work/omsci-audit/openai-math/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<SPARK_HOME>/work/omsci-audit/openai-math/lean/.lake/packages/genl' has local chang"
     },
     "negative_control": {
       "candidate_file": "demo_runs/fixtures/vpvnp_candidate_broken.lean",
@@ -86,8 +86,8 @@
         ],
         "denylist_hits": [],
         "elapsed_sec": 38.03,
-        "stdout": "/home/drakestapleton/work/omsci-audit/openai-math/lean/_omega_verify_69bvdfid.lean:8:2: error: Tactic `rfl` failed: The left-hand side\n  \u2191((bitWordFinEquiv j) (x + y))\nis not definitionally equal to the right-hand side\n  \u2191((bitWordFinEquiv j) x) ^^^ \u2191((bitWordFinEquiv j) y)\n\nj : \u2115\nx y : BitWord j\n\u22a2 \u2191((bitWordFinEquiv j) (x + y)) = \u2191((bitWordFinEquiv j) x) ^^^ \u2191((bitWordFinEquiv j) y)\n'reconstructed_bitWordFinEquiv_add_val' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
-        "stderr": "warning: belyi: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '/home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/genl' has local chang"
+        "stdout": "<SPARK_HOME>/work/omsci-audit/openai-math/lean/_omega_verify_69bvdfid.lean:8:2: error: Tactic `rfl` failed: The left-hand side\n  \u2191((bitWordFinEquiv j) (x + y))\nis not definitionally equal to the right-hand side\n  \u2191((bitWordFinEquiv j) x) ^^^ \u2191((bitWordFinEquiv j) y)\n\nj : \u2115\nx y : BitWord j\n\u22a2 \u2191((bitWordFinEquiv j) (x + y)) = \u2191((bitWordFinEquiv j) x) ^^^ \u2191((bitWordFinEquiv j) y)\n'reconstructed_bitWordFinEquiv_add_val' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+        "stderr": "warning: belyi: repository '<SPARK_HOME>/work/omsci-audit/openai-math/lean/.lake/packages/belyi' has local changes\nwarning: formal-schemes: repository '<SPARK_HOME>/work/omsci-audit/openai-math/lean/.lake/packages/formal-schemes' has local changes\nwarning: elliptic-curves: repository '<SPARK_HOME>/work/omsci-audit/openai-math/lean/.lake/packages/elliptic-curves' has local changes\nwarning: tempered-fundamental-groups: repository '<SPARK_HOME>/work/omsci-audit/openai-math/lean/.lake/packages/tempered-fundamental-groups' has local changes\nwarning: oka: repository '<SPARK_HOME>/work/omsci-audit/openai-math/lean/.lake/packages/oka' has local changes\nwarning: orbicurve-cores: repository '<SPARK_HOME>/work/omsci-audit/openai-math/lean/.lake/packages/orbicurve-cores' has local changes\nwarning: pi1: repository '<SPARK_HOME>/work/omsci-audit/openai-math/lean/.lake/packages/pi1' has local changes\nwarning: heights: repository '<SPARK_HOME>/work/omsci-audit/openai-math/lean/.lake/packages/heights' has local changes\nwarning: genl: repository '<SPARK_HOME>/work/omsci-audit/openai-math/lean/.lake/packages/genl' has local chang"
       }
     },
     "overall_pass": true

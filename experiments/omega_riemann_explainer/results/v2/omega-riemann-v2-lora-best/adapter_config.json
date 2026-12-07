@@ -1,9 +1,9 @@
 {
-    "adapter_path": "/Users/drakestapleton/workspace/omega-principia/experiments/omega_riemann_explainer/results/v2/omega-riemann-v2-lora",
+    "adapter_path": "<LOCAL_HOME>/workspace/omega-principia/experiments/omega_riemann_explainer/results/v2/omega-riemann-v2-lora",
     "batch_size": 1,
     "clear_cache_threshold": 0,
     "config": null,
-    "data": "/Users/drakestapleton/workspace/omega-principia/experiments/omega_riemann_explainer/results/v2/mlx_data_v2",
+    "data": "<LOCAL_HOME>/workspace/omega-principia/experiments/omega_riemann_explainer/results/v2/mlx_data_v2",
     "fine_tune_type": "lora",
     "grad_accumulation_steps": 1,
     "grad_checkpoint": true,

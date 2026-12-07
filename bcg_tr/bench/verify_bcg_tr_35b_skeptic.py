@@ -68,9 +68,7 @@ def parse_suite(tsv_path: Path, expected_n: int):
 
 def main() -> int:
     t0 = time.perf_counter()
-    root = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(
-        "/Users/drakestapleton/workspace/omega-principia/experiments/impact_bcg_tr_35b"
-    )
+    root = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
     om2 = parse_suite(root / "receipts" / "live_om2_h2h.tsv", 64)
     lean = parse_suite(root / "receipts" / "live_lean_h2h.tsv", 32)
 

@@ -3,7 +3,7 @@ name, driver_version, temperature.gpu, pstate
 NVIDIA GB10, 580.173.02, 43, P8
 XID_BEFORE=0
 spark-window: note, other lanes also want the chip (uxl-brief/SparkPaired L679 L332 L424 L401 L400 L386 L312 L354 L355 L356 L314 L313 L352 L369 L371 L375 L376 L788). Courtesy rule (Drake 2026-10-24): post what you run and for how long on ~/handoffs/BOARD.md, let anyone mid-measurement finish, step aside if asked.
-spark-window: window 20261202T152228Z-82baab open, chip lock exclusive, quiet lock exclusive (waited 3 s); box state in /home/drakestapleton/yardsticks/windows/20261202T152228Z-82baab/open.json
+spark-window: window 20261202T152228Z-82baab open, chip lock exclusive, quiet lock exclusive (waited 3 s); box state in <SPARK_HOME>/yardsticks/windows/20261202T152228Z-82baab/open.json
 SPARK_WINDOW_ID=20261202T152228Z-82baab
 Q36_PID=328334 waiting for /health (up to 150s)...
 Q36_READY=1 COLD_LOAD_SEC=56

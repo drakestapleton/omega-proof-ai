@@ -7,7 +7,7 @@
   "index": {
     "profile_name": "grh_lean",
     "title": "Generalized Riemann Hypothesis (lsernau/grh-lean)",
-    "repo_root": "/home/drakestapleton/work/grh-lean-pinned/grh",
+    "repo_root": "<SPARK_HOME>/work/grh-lean-pinned/grh",
     "src_dirs": [
       "src"
     ],
@@ -47,7 +47,7 @@
   },
   "verify_lean": {
     "profile_name": "grh_lean",
-    "repo_root": "/home/drakestapleton/work/grh-lean-pinned/grh",
+    "repo_root": "<SPARK_HOME>/work/grh-lean-pinned/grh",
     "git_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
     "lean_toolchain": "leanprover/lean4:v4.35.0",
     "task_id": "grh_landau_criterion_reconstruction",

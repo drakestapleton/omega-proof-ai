@@ -129,7 +129,7 @@
           "Classical.choice",
           "Quot.sound"
         ],
-        "stdout": "/home/drakestapleton/work/grh-lean-pinned/grh/tmplry7rkid.lean:5:6: error(lean.unknownIdentifier): Unknown identifier `complex.zero_add`\n/home/drakestapleton/work/grh-lean-pinned/grh/tmplry7rkid.lean:4:110: error: unsolved goals\nc : \u2102\nhc_le : c.re \u2264 0\nhc_ge : 0 \u2264 c.re\nhc_im : c.im = 0\n\u22a2 c = 0\n'recon_residue_zero_of_signs' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+        "stdout": "<SPARK_HOME>/work/grh-lean-pinned/grh/tmplry7rkid.lean:5:6: error(lean.unknownIdentifier): Unknown identifier `complex.zero_add`\n<SPARK_HOME>/work/grh-lean-pinned/grh/tmplry7rkid.lean:4:110: error: unsolved goals\nc : \u2102\nhc_le : c.re \u2264 0\nhc_ge : 0 \u2264 c.re\nhc_im : c.im = 0\n\u22a2 c = 0\n'recon_residue_zero_of_signs' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
         "stderr": ""
       }
     },

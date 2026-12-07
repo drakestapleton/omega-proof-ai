@@ -109,12 +109,13 @@ echo "=== [5/8] Running BCG-TR benchmark & independent skeptic verifiers ==="
 python3 "$ROOT/bcg_tr/bench/verify_bcg_tr.py" --root "$ROOT/bcg_tr" --require-live
 python3 "$ROOT/bcg_tr/bench/verify_bcg_tr_35b_skeptic.py" "$ROOT/bcg_tr"
 
-echo "=== [6/8] Verifying standalone Lean 4 laws (BcgTr35bLaw.lean & MechanismOracle.lean) ==="
+echo "=== [6/8] Verifying standalone Lean 4 laws (BcgTr35bLaw, MechanismOracle, NonVacuousAmendments) ==="
 if [ -x "$LEAN_BIN" ]; then
   "$LEAN_BIN" --version
   "$LEAN_BIN" "$ROOT/bcg_tr/lean/BcgTr35bLaw.lean"
   "$LEAN_BIN" "$ROOT/experiments/navier_stokes_proof_training/lean/MechanismOracle.lean"
-  echo "  lean4_laws PASS (BcgTr35bLaw.lean 22 thms / 6 NC + MechanismOracle.lean 22 thms / 5 NC; 0 sorry, 0 native_decide)"
+  "$LEAN_BIN" -DwarningAsError=true "$ROOT/proofs/NonVacuousAmendments.lean"
+  echo "  lean4_laws PASS (52 substantive standalone thms + 13 neg_ctrl_* across 3 files; 2 archived h->h stubs superseded by NonVacuousAmendments.lean; 0 sorry, 0 native_decide)"
 else
   echo "  lean4_laws SKIPPED (lean binary not found)"
 fi

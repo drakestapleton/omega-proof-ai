@@ -5,7 +5,7 @@ Every OM-2 expected exit code is computed programmatically (zero hand-calc error
 import math
 from pathlib import Path
 
-OUT_DIR = Path("/Users/drakestapleton/workspace/omega-principia/experiments/impact_bcg_tr_35b/bench")
+OUT_DIR = Path(__file__).resolve().parent
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 

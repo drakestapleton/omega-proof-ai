@@ -267,8 +267,8 @@ def main():
     n_rehearsal = max(1, len(train_vp_rep) // 3)  # ~25% of total corpus
 
     rehearsal_paths = [
-        "/home/drakestapleton/work/helix-mathphys/corpora_v2/strand_bridge_v4.bin",
-        "/home/drakestapleton/work/helix-mathphys/corpora_v2/strand_dialogue_v2.bin",
+        str(Path.home() / "work/helix-mathphys/corpora_v2/strand_bridge_v4.bin"),
+        str(Path.home() / "work/helix-mathphys/corpora_v2/strand_dialogue_v2.bin"),
     ]
     rehearsal = load_rehearsal_records(rehearsal_paths, n_rehearsal)
 

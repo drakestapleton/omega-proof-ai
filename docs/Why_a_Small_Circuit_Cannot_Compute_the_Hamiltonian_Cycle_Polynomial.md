@@ -101,10 +101,10 @@ Full JSON record: [train_config.json](../experiments/vpvnp_proof_understanding/t
 - **Taught vs. Held-Out Split:** Trained on **Anthropic's `Flat K` branch** + grid reductions + worked 4-vertex example (`97` Anthropic records + `32` Arboris rehearsal records = `129` records, `24,470` BPE tokens). Held out **OpenAI's shortening/replay + Nov 24 strict hierarchy** (`VP-1`, `VP-3`, `VP-7`), unseen Anthropic Lean (`VP-2`), false-proof/monomial/char-2/core-reuse probes (`VP-4..VP-8`), and **Riemann (`RH-1`, `RH-2`) + Navier–Stokes (`NS-1`, `NS-2`)** retention probes.
 - **Frozen-Core Specialist Schedule:** `growpro` `L=16 → 18` (`33,535,872` params; `16` frozen core layers, `2` trainable specialist layers = `3,540,864` delta params), `fcache W=16`, `trainfc 160` steps (`batch=2`, `lr=1500e-6`, `total=200`).
 - **Artifacts (mirrored & SHA-256 verified on Spark):**
-  - Base checkpoint: `/home/drakestapleton/work/helix-mathphys/helix_mathphys_16L.ck` (`SHA-256: f17a1e1932c87980bb5bb7d8a393af433ec29b88d49f2d7f01bf0aea04dc8afe`)
-  - Tokenizer: `/home/drakestapleton/work/helix-mathphys/merges4096.bin` (`SHA-256: 6bce123e72c7a1538a704cb6ba14634107540d45cd8b7be878fd045103558ec0`)
-  - Trained checkpoint: `/home/drakestapleton/work/vpvnp-proof-understanding/helix_mathphys_vpvnp_18L.ck` (`SHA-256: fe84ec199b36a98e0b40d888c67615ea10d9ddc5de921c7ae0a21741b71b0535`)
-  - Specialist adapter (`OLLMSP01`, `spext` verified 16L frozen core bit-identical, `spapp` roundtrip bit-exact): `/home/drakestapleton/work/vpvnp-proof-understanding/vp_vnp_flat_branch.sp` (`SHA-256: 196d73f1c5c1f2b12d498458ba03f66563cc792e0253b2e389dbbc049fe142da`)
+  - Base checkpoint: `<SPARK_HOME>/work/helix-mathphys/helix_mathphys_16L.ck` (`SHA-256: f17a1e1932c87980bb5bb7d8a393af433ec29b88d49f2d7f01bf0aea04dc8afe`)
+  - Tokenizer: `<SPARK_HOME>/work/helix-mathphys/merges4096.bin` (`SHA-256: 6bce123e72c7a1538a704cb6ba14634107540d45cd8b7be878fd045103558ec0`)
+  - Trained checkpoint: `<SPARK_HOME>/work/vpvnp-proof-understanding/helix_mathphys_vpvnp_18L.ck` (`SHA-256: fe84ec199b36a98e0b40d888c67615ea10d9ddc5de921c7ae0a21741b71b0535`)
+  - Specialist adapter (`OLLMSP01`, `spext` verified 16L frozen core bit-identical, `spapp` roundtrip bit-exact): `<SPARK_HOME>/work/vpvnp-proof-understanding/vp_vnp_flat_branch.sp` (`SHA-256: 196d73f1c5c1f2b12d498458ba03f66563cc792e0253b2e389dbbc049fe142da`)
 - **Loss & Retention Metrics:**
   - `val_vpvnp.tok` (`W=5`): **`6.582467 → 2.540894 nats`** (`3.435 → 1.326 bpb`, **`-4.042 nats` / `-61.4%`**; `spapp` roundtrip bit-exact `2.540894 nats`).
   - `held.tok` arXiv retention (`W=4`): `2.945731 → 3.932173 nats` (`+0.986 nats` with 18L adapter active; **`0.000 nats` delta** when `vp_vnp_flat_branch.sp` is unmounted because the 16L core is bit-identical).

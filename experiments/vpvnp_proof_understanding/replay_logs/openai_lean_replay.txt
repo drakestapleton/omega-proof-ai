@@ -37,7 +37,7 @@ Already decompressed 8908 file(s)
 ✔ [9309/9434] Built OAI.Computability.VPVNP.SpectralSeparation (17s)
 ✖ [9329/9473] Running Mathlib.Order.Sum.Order
 error: no such file or directory (error code: 2)
-  file: /home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/mathlib/Mathlib/Order/Sum/Order.lean
+  file: <SPARK_HOME>/work/omsci-audit/openai-math/lean/.lake/packages/mathlib/Mathlib/Order/Sum/Order.lean
 ✖ [9330/9473] Running Lemmata.FockCircuits.FiniteIdentity
 error: Lemmata/FockCircuits/FiniteIdentity.lean: bad import 'Mathlib.Order.Sum.Order'
 ✖ [9331/9473] Running Lemmata.FockCircuits.KernelCoevaluation
@@ -87,7 +87,7 @@ Hint: Omit it from the simp argument list.
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ✖ [9368/9493] Running Mathlib.LinearAlgebra.ExteriorAlgebra.BaseChange
 error: no such file or directory (error code: 2)
-  file: /home/drakestapleton/work/omsci-audit/openai-math/lean/.lake/packages/mathlib/Mathlib/LinearAlgebra/ExteriorAlgebra/BaseChange.lean
+  file: <SPARK_HOME>/work/omsci-audit/openai-math/lean/.lake/packages/mathlib/Mathlib/LinearAlgebra/ExteriorAlgebra/BaseChange.lean
 ✖ [9369/9493] Running Lemmata.FockCircuits.MatchingResidue
 error: Lemmata/FockCircuits/MatchingResidue.lean: bad import 'Mathlib.LinearAlgebra.ExteriorAlgebra.BaseChange'
 ✖ [9370/9493] Running Lemmata.FockCircuits.SignedKernel
@@ -221,33 +221,33 @@ error: Lean exited with code 143
 Some required targets logged failures:
 - FixedPointTheorems.cubical_sperner_prep
 error: build failed
-AbsorptionCutoff: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/AbsorptionCutoff-lean4341.patch
-AINTLIB: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/AINTLIB-lean4341.patch
+AbsorptionCutoff: applying <SPARK_HOME>/work/omsci-audit/openai-math/lean/patches/AbsorptionCutoff-lean4341.patch
+AINTLIB: applying <SPARK_HOME>/work/omsci-audit/openai-math/lean/patches/AINTLIB-lean4341.patch
 belyi: already patched
-carleson: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/carleson-lean4341.patch
-ClassFieldTheory: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/ClassFieldTheory-lean4341.patch
+carleson: applying <SPARK_HOME>/work/omsci-audit/openai-math/lean/patches/carleson-lean4341.patch
+ClassFieldTheory: applying <SPARK_HOME>/work/omsci-audit/openai-math/lean/patches/ClassFieldTheory-lean4341.patch
 complexitylib: already patched
 cslib: already patched
 elliptic-curves: already patched
-fixed-point-theorems: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/fixed-point-theorems-lean4341.patch
+fixed-point-theorems: applying <SPARK_HOME>/work/omsci-audit/openai-math/lean/patches/fixed-point-theorems-lean4341.patch
 formal-schemes: already patched
 genl: already patched
-gromov: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/gromov-lean4341.patch
+gromov: applying <SPARK_HOME>/work/omsci-audit/openai-math/lean/patches/gromov-lean4341.patch
 heights: already patched
-HexBareiss: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/HexBareiss-lean4341.patch
+HexBareiss: applying <SPARK_HOME>/work/omsci-audit/openai-math/lean/patches/HexBareiss-lean4341.patch
 iut: already patched
 lemmata: already patched
 oka: already patched
 orbicurve-cores: already patched
 pi1: already patched
-PrimeNumberTheoremAnd: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/PrimeNumberTheoremAnd-lean4341.patch
-rellich-kondrachov: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/rellich-kondrachov-lean4341.patch
-schoenflies-lean: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/schoenflies-lean-lean4341.patch
-SphereEversion: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/SphereEversion-lean4341.patch
-StrongPNT: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/StrongPNT-lean4341.patch
+PrimeNumberTheoremAnd: applying <SPARK_HOME>/work/omsci-audit/openai-math/lean/patches/PrimeNumberTheoremAnd-lean4341.patch
+rellich-kondrachov: applying <SPARK_HOME>/work/omsci-audit/openai-math/lean/patches/rellich-kondrachov-lean4341.patch
+schoenflies-lean: applying <SPARK_HOME>/work/omsci-audit/openai-math/lean/patches/schoenflies-lean-lean4341.patch
+SphereEversion: applying <SPARK_HOME>/work/omsci-audit/openai-math/lean/patches/SphereEversion-lean4341.patch
+StrongPNT: applying <SPARK_HOME>/work/omsci-audit/openai-math/lean/patches/StrongPNT-lean4341.patch
 tate-curves-theta: already patched
 tempered-fundamental-groups: already patched
-Zeta3Irrational: applying /home/drakestapleton/work/omsci-audit/openai-math/lean/patches/Zeta3Irrational-lean4341.patch
+Zeta3Irrational: applying <SPARK_HOME>/work/omsci-audit/openai-math/lean/patches/Zeta3Irrational-lean4341.patch
 === OPENAI CORE VPVNP BUILD (ClassSeparation + Separation) ===
 error: unknown short option '-j'
 === OPENAI CORE VPVNP BUILD (ClassSeparation + Separation) ===

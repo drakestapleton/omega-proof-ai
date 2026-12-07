@@ -7,7 +7,7 @@
   "index": {
     "profile_name": "navier_stokes",
     "title": "Navier-Stokes and Euler Finite-Time Singularity (NavierStokesAndEuler)",
-    "repo_root": "/home/drakestapleton/work/ns-proof-replay/NavierStokesAndEuler",
+    "repo_root": "<SPARK_HOME>/work/ns-proof-replay/NavierStokesAndEuler",
     "src_dirs": [
       "Euler",
       "NavierStokes",
@@ -49,7 +49,7 @@
   },
   "verify_lean": {
     "profile_name": "navier_stokes",
-    "repo_root": "/home/drakestapleton/work/ns-proof-replay/NavierStokesAndEuler",
+    "repo_root": "<SPARK_HOME>/work/ns-proof-replay/NavierStokesAndEuler",
     "git_commit": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
     "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
     "task_id": "ns_periodize_lattice_cover_reconstruction",
@@ -88,7 +88,7 @@
         ],
         "denylist_hits": [],
         "elapsed_sec": 9.048,
-        "stdout": "/home/drakestapleton/work/ns-proof-replay/NavierStokesAndEuler/_omega_verify_glboa7pk.lean:11:2: error: 'change' tactic failed, pattern\n  |x.ofLp i - 0| \u2264 1 / 2\nis not definitionally equal to target\n  |(x - lattice fun x => 0).ofLp i| \u2264 1 / 2\n'reconstructed_exists_lattice_near' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+        "stdout": "<SPARK_HOME>/work/ns-proof-replay/NavierStokesAndEuler/_omega_verify_glboa7pk.lean:11:2: error: 'change' tactic failed, pattern\n  |x.ofLp i - 0| \u2264 1 / 2\nis not definitionally equal to target\n  |(x - lattice fun x => 0).ofLp i| \u2264 1 / 2\n'reconstructed_exists_lattice_near' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
         "stderr": ""
       }
     },

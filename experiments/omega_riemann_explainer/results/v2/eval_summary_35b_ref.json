@@ -112,7 +112,7 @@
           "Classical.choice",
           "Quot.sound"
         ],
-        "stdout": "/home/drakestapleton/work/grh-lean-pinned/grh/tmpwzwut10h.lean:15:45: error: Application type mismatch: The argument\n  le_refl ?m.121\nhas type\n  ?m.121 \u2264 ?m.121\nbut is expected to have type\n  0 \u2264 phi\nin the application\n  div_nonneg ?m.118 (le_refl ?m.121)\n'recon_real_residue_nonneg' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+        "stdout": "<SPARK_HOME>/work/grh-lean-pinned/grh/tmpwzwut10h.lean:15:45: error: Application type mismatch: The argument\n  le_refl ?m.121\nhas type\n  ?m.121 \u2264 ?m.121\nbut is expected to have type\n  0 \u2264 phi\nin the application\n  div_nonneg ?m.118 (le_refl ?m.121)\n'recon_real_residue_nonneg' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
         "stderr": ""
       }
     },
@@ -130,7 +130,7 @@
         "pass": false,
         "reason": "lean_rc_1",
         "axioms": [],
-        "stdout": "/home/drakestapleton/work/grh-lean-pinned/grh/tmpo_xvw860.lean:4:55: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  c\nhas type `u2102` which does not have the necessary form.\n/home/drakestapleton/work/grh-lean-pinned/grh/tmpo_xvw860.lean:5:14: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  c\nhas type `u2102` which does not have the necessary form.\n/home/drakestapleton/work/grh-lean-pinned/grh/tmpo_xvw",
+        "stdout": "<SPARK_HOME>/work/grh-lean-pinned/grh/tmpo_xvw860.lean:4:55: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  c\nhas type `u2102` which does not have the necessary form.\n<SPARK_HOME>/work/grh-lean-pinned/grh/tmpo_xvw860.lean:5:14: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  c\nhas type `u2102` which does not have the necessary form.\n<SPARK_HOME>/work/grh-lean-pinned/grh/tmpo_xvw",
         "stderr": ""
       }
     },
