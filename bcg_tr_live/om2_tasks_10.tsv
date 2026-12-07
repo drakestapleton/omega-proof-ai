@@ -1,0 +1,11 @@
+# task_id	expect_exit	req_sig	prompt
+live_om2_01_gcd	21	-	Write a pure OM-2 program (line 1: om2) with fn main to int that computes gcd(462, 1071) using a bounded Euclidean while loop and returns the result as the exit code.
+live_om2_02_isqrt	51	-	Write a pure OM-2 program (line 1: om2) with fn main to int that computes floor(sqrt(2601)) using a bounded while loop and returns the result as the exit code.
+live_om2_03_fib15_mod	108	-	Write a pure OM-2 program (line 1: om2) with fn main to int that computes Fibonacci F(15) mod 251 (with F(0)=0, F(1)=1) using a loop and returns F(15) mod 251.
+live_om2_04_popcount	13	-	Write a pure OM-2 program (line 1: om2) with fn main to int that computes the popcount (number of 1 bits) of ulong 0x5a3cf1 using a bounded loop and returns the count.
+live_om2_05_gray	47	-	Write a pure OM-2 program (line 1: om2) with fn main to int that computes the binary Gray code of 53 (n xor (n >> 1)) and returns it.
+live_om2_06_nextpow2	128	-	Write a pure OM-2 program (line 1: om2) with fn main to int that finds the smallest power of two >= 65 using a bounded while loop and returns it.
+live_om2_07_tri12	78	-	Write a pure OM-2 program (line 1: om2) with fn main to int that computes the 12th triangular number 12*13/2 and returns it.
+live_om2_08_sum_sq8	204	-	Write a pure OM-2 program (line 1: om2) with fn main to int that computes sum_{k=1}^{8} k*k using a loop and returns it.
+live_om2_09_div_cnt72	12	-	Write a pure OM-2 program (line 1: om2) with fn main to int that counts the positive divisors of 72 using a loop and returns the count.
+live_om2_10_collatz19	20	-	Write a pure OM-2 program (line 1: om2) with fn main to int that counts the number of Collatz steps from n=19 until n==1 (if even n=n/2 else n=3*n+1) in a bounded while loop (bound 200) and returns the step count.
