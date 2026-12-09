@@ -1,0 +1,258 @@
+om2
+note SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+note principia1_leak_audit.om -- Pure Seeded OM-2 Zero-Leakage Train/Heldout Split Auditor
+note Usage: principia1_leak_audit <train_file> <held_file>
+note Hashes every non-trivial line (>= 24 bytes) in train into a 16384-slot FNV-1a table,
+note then verifies 0 exact line collisions in held. Exits 0 on CLEAN, 12 on LEAK_DETECTED.
+
+const FILE_CAP ulong 262144
+const PATH_CAP ulong 512
+const HTAB_CAP ulong 16384
+const HTAB_MASK ulong 16383
+const MIN_LINE ulong 24
+const FNV_OFF ulong 0xcbf29ce484222325
+const FNV_PRI ulong 0x100000001b3
+
+global pbuf    uchar 512
+global tr_buf  uchar 262144
+global he_buf  uchar 262144
+global htab    ulong 16384
+global obuf    uchar 64
+
+text t_usage "LEAK_AUDIT_FAIL reason=usage\n"
+text t_open  "LEAK_AUDIT_FAIL reason=open\n"
+text t_p1    "LEAK_AUDIT train_lines="
+text t_p2    " held_lines="
+text t_p3    " collisions="
+text t_clean " status=CLEAN\n"
+text t_leak  " status=LEAK_DETECTED\n"
+
+fn write_str s view uchar * to void
+  w = write 1 s 0 len s
+  if lt w 0
+    exit 2
+  end
+  ret
+end
+
+fn write_u64 v ulong to void
+  if eq v 0
+    put obuf 0 uchar 48
+    w = write 1 obuf 0 1
+    if lt w 0
+      exit 2
+    end
+    ret
+  end
+  n = ulong 0
+  x = v
+  while gt x 0 bound 24
+    d = rem x 10
+    put obuf n uchar add d 48
+    n = add n 1
+    x = div x 10
+  end
+  i = ulong 0
+  half = div n 2
+  while lt i half bound 12
+    j = sub sub n 1 i
+    a = get obuf i
+    b = get obuf j
+    put obuf i b
+    put obuf j a
+    i = add i 1
+  end
+  w = write 1 obuf 0 n
+  if lt w 0
+    exit 2
+  end
+  ret
+end
+
+fn htab_insert h ulong to void
+  hv = h
+  if eq hv 0
+    hv = ulong 1
+  end
+  slot = and hv HTAB_MASK
+  i = ulong 0
+  while lt i HTAB_CAP bound 16384
+    cur = get htab slot
+    if eq cur 0
+      put htab slot hv
+      ret
+    end
+    if eq cur hv
+      ret
+    end
+    slot = and add slot 1 HTAB_MASK
+    i = add i 1
+  end
+  ret
+end
+
+fn htab_has h ulong to ulong
+  hv = h
+  if eq hv 0
+    hv = ulong 1
+  end
+  slot = and hv HTAB_MASK
+  i = ulong 0
+  while lt i HTAB_CAP bound 16384
+    cur = get htab slot
+    if eq cur 0
+      ret 0
+    end
+    if eq cur hv
+      ret 1
+    end
+    slot = and add slot 1 HTAB_MASK
+    i = add i 1
+  end
+  ret 0
+end
+
+fn hash_tr_line s ulong e ulong to ulong
+  h = FNV_OFF
+  p = s
+  while lt p e bound 4096
+    b = ulong get tr_buf p
+    h = mul xor h b FNV_PRI
+    p = add p 1
+  end
+  ret h
+end
+
+fn hash_he_line s ulong e ulong to ulong
+  h = FNV_OFF
+  p = s
+  while lt p e bound 4096
+    b = ulong get he_buf p
+    h = mul xor h b FNV_PRI
+    p = add p 1
+  end
+  ret h
+end
+
+fn load_tr argi ulong to ulong
+  plen = argread argi pbuf 0 PATH_CAP
+  if le plen 0
+    ret 0
+  end
+  fd = fopen pbuf 0 ulong plen 0 0
+  if lt fd 0
+    ret 0
+  end
+  tot = ulong 0
+  while lt tot FILE_CAP bound 64
+    remb = sub FILE_CAP tot
+    k = read int fd tr_buf tot remb
+    if le k 0
+      break
+    end
+    tot = add tot ulong k
+  end
+  cl = fclose int fd
+  if lt cl 0
+    ret 0
+  end
+  ret tot
+end
+
+fn load_he argi ulong to ulong
+  plen = argread argi pbuf 0 PATH_CAP
+  if le plen 0
+    ret 0
+  end
+  fd = fopen pbuf 0 ulong plen 0 0
+  if lt fd 0
+    ret 0
+  end
+  tot = ulong 0
+  while lt tot FILE_CAP bound 64
+    remb = sub FILE_CAP tot
+    k = read int fd he_buf tot remb
+    if le k 0
+      break
+    end
+    tot = add tot ulong k
+  end
+  cl = fclose int fd
+  if lt cl 0
+    ret 0
+  end
+  ret tot
+end
+
+fn main to int
+  ac = argcnt
+  if lt ac 3
+    write_str t_usage
+    ret 1
+  end
+  tr_len = load_tr 1
+  he_len = load_he 2
+  if eq tr_len 0
+    write_str t_open
+    ret 2
+  end
+  if eq he_len 0
+    write_str t_open
+    ret 2
+  end
+
+  tr_lines = ulong 0
+  p = ulong 0
+  while lt p tr_len bound 16384
+    e = p
+    while lt e tr_len bound 4096
+      if eq get tr_buf e uchar 10
+        break
+      end
+      e = add e 1
+    end
+    llen = sub e p
+    if ge llen MIN_LINE
+      h = hash_tr_line p e
+      htab_insert h
+      tr_lines = add tr_lines 1
+    end
+    p = add e 1
+  end
+
+  he_lines = ulong 0
+  colls = ulong 0
+  p = ulong 0
+  while lt p he_len bound 16384
+    e = p
+    while lt e he_len bound 4096
+      if eq get he_buf e uchar 10
+        break
+      end
+      e = add e 1
+    end
+    llen = sub e p
+    if ge llen MIN_LINE
+      h = hash_he_line p e
+      hit = htab_has h
+      if eq hit 1
+        colls = add colls 1
+      end
+      he_lines = add he_lines 1
+    end
+    p = add e 1
+  end
+
+  write_str t_p1
+  write_u64 tr_lines
+  write_str t_p2
+  write_u64 he_lines
+  write_str t_p3
+  write_u64 colls
+  if eq colls 0
+    write_str t_clean
+    ret 0
+  end
+  write_str t_leak
+  ret 12
+end

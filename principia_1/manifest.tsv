@@ -1,0 +1,8 @@
+# id	name	decls	om_files	lean_files	sp_bytes	sp2_bytes	train_tok_B	held_tok_B	split_disjoint
+1	strand-rh-grh	23280	0	11543	14165040	33872	15226	5926	1
+2	strand-ns-euler	51107	0	1	14165040	33872	21000	8576	1
+3	strand-vpvnp	29562	1	1	28326960	33872	9460	6320	1
+4	strand-yang-mills	52	37	115	0	33872	45454	13978	1
+5	strand-fmm-qecc-comb	355	500	355	0	33872	67800	5456	1
+6	strand-cern-lhc-collider	1126	2451	1126	0	33872	55402	19232	1
+7	strand-om2-sm121	42	3324	42	0	33872	16032	7464	1
