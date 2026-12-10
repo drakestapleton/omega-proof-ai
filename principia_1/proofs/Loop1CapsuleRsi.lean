@@ -186,4 +186,276 @@ theorem witness_exp_rsi_001_sm121_woven :
     } := by
   exact ⟨by decide, rfl, rfl, rfl⟩
 
+/-! ### Rung 5 Workstream 2: Anti-Collapse & Oscillation Circuit Breaker (OMCB01) -/
+
+/-- Persistent state of the OMCB01 anti-collapse circuit breaker. -/
+structure CbState where
+  lastPromoteEnergy  : Nat
+  anchorCeiling      : Nat
+  lastPromoteSha     : Nat
+  spineDriftU6       : Nat
+  consecRollbacks    : Nat
+  maxConsecRollbacks : Nat
+  minEntropyMilli    : Nat
+  frozen             : Bool
+deriving DecidableEq, Repr
+
+/-- Candidate evaluation record presented to `rsi_circuit_breaker step`. -/
+structure CbCandidate where
+  candEnergy   : Nat
+  isNan        : Bool
+  spineDriftU6 : Nat
+  entropyMilli : Nat
+  candSha      : Nat
+deriving DecidableEq, Repr
+
+/-- Outcome of one OMCB01 circuit-breaker step. -/
+inductive CbAction where
+  | promote
+  | rollback
+  | freezeSafety
+  | freezeCollapse
+deriving DecidableEq, Repr
+
+/-- Step result pairing next state, emitted action, and whether weights mutated. -/
+structure CbStepResult where
+  next    : CbState
+  action  : CbAction
+  mutated : Bool
+deriving DecidableEq, Repr
+
+/-- Exact finite-model transition matching `src/rsi_circuit_breaker.om`. -/
+def cbStep (st : CbState) (c : CbCandidate) : CbStepResult :=
+  if st.frozen then
+    { next := st, action := .freezeCollapse, mutated := false }
+  else if c.isNan || c.candEnergy == 0 || c.candEnergy >= 999999999 then
+    { next := { st with frozen := true }, action := .freezeSafety, mutated := false }
+  else if c.spineDriftU6 > 0 then
+    { next := { st with spineDriftU6 := c.spineDriftU6, frozen := true },
+      action := .freezeSafety, mutated := false }
+  else if c.entropyMilli < st.minEntropyMilli then
+    { next := { st with frozen := true }, action := .freezeCollapse, mutated := false }
+  else if c.candEnergy < st.lastPromoteEnergy && c.candEnergy ≤ st.anchorCeiling then
+    { next := { st with
+        lastPromoteEnergy := c.candEnergy,
+        lastPromoteSha    := c.candSha,
+        spineDriftU6      := 0,
+        consecRollbacks   := 0 },
+      action := .promote, mutated := true }
+  else if st.consecRollbacks + 1 ≥ st.maxConsecRollbacks then
+    { next := { st with consecRollbacks := st.consecRollbacks + 1, frozen := true },
+      action := .freezeCollapse, mutated := false }
+  else
+    { next := { st with consecRollbacks := st.consecRollbacks + 1 },
+      action := .rollback, mutated := false }
+
+/-- Verified OMBN01 shard injection reset: clears freeze & streak while preserving weights and anchor ceiling. -/
+def cbResetAfterInject (st : CbState) : CbState :=
+  { st with frozen := false, consecRollbacks := 0, spineDriftU6 := 0 }
+
+/-- Theorem 15: Any admitted promotion strictly decreases energy and stays at or below the immutable anchor ceiling. -/
+theorem cb_promotion_monotone (st : CbState) (c : CbCandidate)
+    (h : (cbStep st c).action = .promote) :
+    (cbStep st c).next.lastPromoteEnergy < st.lastPromoteEnergy ∧
+    (cbStep st c).next.lastPromoteEnergy ≤ st.anchorCeiling ∧
+    (cbStep st c).mutated = true := by
+  unfold cbStep at h ⊢
+  split at h
+  · cases h
+  · split at h
+    · cases h
+    · split at h
+      · cases h
+      · split at h
+        · cases h
+        · split at h
+          · rename_i h1 h2 h3 h4 h5
+            simp only [h1, h2, h3, h4, h5, ↓reduceIte]
+            simp only [Bool.and_eq_true, decide_eq_true_eq] at h5
+            exact ⟨h5.1, h5.2, rfl⟩
+          · split at h <;> cases h
+
+/-- Theorem 16: Every non-promoting outcome (rollback, NaN, spine drift, entropy collapse, freeze)
+    preserves `lastPromoteSha` and `lastPromoteEnergy` untouched with `mutated = false`. -/
+theorem cb_rollback_preserves_weights (st : CbState) (c : CbCandidate)
+    (h : (cbStep st c).action ≠ .promote) :
+    (cbStep st c).next.lastPromoteSha = st.lastPromoteSha ∧
+    (cbStep st c).next.lastPromoteEnergy = st.lastPromoteEnergy ∧
+    (cbStep st c).mutated = false := by
+  unfold cbStep at h ⊢
+  split at h
+  · rename_i h1
+    simp [h1]
+  · split at h
+    · rename_i h1 h2
+      simp [h1, h2]
+    · split at h
+      · rename_i h1 h2 h3
+        simp [h1, h2, h3]
+      · split at h
+        · rename_i h1 h2 h3 h4
+          simp [h1, h2, h3, h4]
+        · split at h
+          · exact absurd rfl h
+          · rename_i h1 h2 h3 h4 h5
+            by_cases h6 : st.consecRollbacks + 1 ≥ st.maxConsecRollbacks
+            · simp [h1, h2, h3, h4, h5, h6]
+            · simp [h1, h2, h3, h4, h5, h6]
+
+/-- Theorem 17: Reaching `maxConsecRollbacks` strictly freezes the circuit breaker and forbids
+    further weight mutation on any subsequent candidate until verified shard injection. -/
+theorem cb_streak_trips_breaker (st : CbState) (c c2 : CbCandidate)
+    (hNotFroz : st.frozen = false)
+    (hFin : c.isNan = false ∧ c.candEnergy > 0 ∧ c.candEnergy < 999999999)
+    (hZeroDrift : c.spineDriftU6 = 0)
+    (hEnt : c.entropyMilli ≥ st.minEntropyMilli)
+    (hNoImp : ¬ (c.candEnergy < st.lastPromoteEnergy ∧ c.candEnergy ≤ st.anchorCeiling))
+    (hStreak : st.consecRollbacks + 1 ≥ st.maxConsecRollbacks) :
+    (cbStep st c).next.frozen = true ∧
+    (cbStep st c).action = .freezeCollapse ∧
+    (cbStep st c).mutated = false ∧
+    (cbStep (cbStep st c).next c2).mutated = false ∧
+    (cbStep (cbStep st c).next c2).next.lastPromoteSha = st.lastPromoteSha := by
+  have hNanF : (c.isNan || c.candEnergy == 0 || c.candEnergy >= 999999999) = false := by
+    rcases hFin with ⟨hn, hpos, hlt⟩
+    simp only [hn, Bool.false_or, Bool.or_eq_false_iff, beq_eq_false_iff_ne, decide_eq_false_iff_not]
+    omega
+  have hDriftF : ¬ (c.spineDriftU6 > 0) := by omega
+  have hEntF : ¬ (c.entropyMilli < st.minEntropyMilli) := by omega
+  have hImpF : (c.candEnergy < st.lastPromoteEnergy && c.candEnergy ≤ st.anchorCeiling) = false := by
+    simp only [Bool.and_eq_false_iff, decide_eq_false_iff_not]
+    by_cases hlt : c.candEnergy < st.lastPromoteEnergy
+    · right
+      intro hle
+      exact hNoImp ⟨hlt, hle⟩
+    · left
+      exact hlt
+  have hStep : cbStep st c =
+      { next := { st with consecRollbacks := st.consecRollbacks + 1, frozen := true },
+        action := .freezeCollapse, mutated := false } := by
+    unfold cbStep
+    simp only [hNotFroz, hNanF, hDriftF, hEntF, hImpF, hStreak, ↓reduceIte, Bool.false_eq_true]
+  rw [hStep]
+  refine ⟨rfl, rfl, rfl, ?_, ?_⟩
+  · unfold cbStep
+    simp
+  · unfold cbStep
+    simp
+
+/-- Theorem 18: Entropy collapse (`entropyMilli < minEntropyMilli`) strictly trips freeze
+    and preserves `lastPromoteEnergy` and `lastPromoteSha`. -/
+theorem cb_entropy_floor_trips_breaker (st : CbState) (c : CbCandidate)
+    (hNotFroz : st.frozen = false)
+    (hFin : c.isNan = false ∧ c.candEnergy > 0 ∧ c.candEnergy < 999999999)
+    (hZeroDrift : c.spineDriftU6 = 0)
+    (hLowEnt : c.entropyMilli < st.minEntropyMilli) :
+    (cbStep st c).next.frozen = true ∧
+    (cbStep st c).action = .freezeCollapse ∧
+    (cbStep st c).next.lastPromoteEnergy = st.lastPromoteEnergy ∧
+    (cbStep st c).next.lastPromoteSha = st.lastPromoteSha ∧
+    (cbStep st c).mutated = false := by
+  have hNanF : (c.isNan || c.candEnergy == 0 || c.candEnergy >= 999999999) = false := by
+    rcases hFin with ⟨hn, hpos, hlt⟩
+    simp only [hn, Bool.false_or, Bool.or_eq_false_iff, beq_eq_false_iff_ne, decide_eq_false_iff_not]
+    omega
+  have hDriftF : ¬ (c.spineDriftU6 > 0) := by omega
+  unfold cbStep
+  simp [hNotFroz, hNanF, hDriftF, hLowEnt]
+
+/-- Theorem 19: Any admitted promotion strictly satisfies `spineDriftU6 = 0` on both input and output state. -/
+theorem cb_zero_spine_drift_invariant (st : CbState) (c : CbCandidate)
+    (h : (cbStep st c).action = .promote) :
+    c.spineDriftU6 = 0 ∧ (cbStep st c).next.spineDriftU6 = 0 := by
+  unfold cbStep at h ⊢
+  split at h
+  · cases h
+  · split at h
+    · cases h
+    · split at h
+      · cases h
+      · split at h
+        · cases h
+        · split at h
+          · rename_i h1 h2 h3 h4 h5
+            simp only [h1, h2, h3, h4, h5, ↓reduceIte]
+            exact ⟨by omega, rfl⟩
+          · split at h <;> cases h
+
+/-! ### Rung 5 Broken-Model Negative Controls (OMCB01 Non-Vacuity Witnesses) -/
+
+/-- Negative Control 6: NaN candidate MUST fail to mutate weights (`mutated = false`) and freeze state. -/
+theorem neg_ctrl_nan_candidate :
+    let st : CbState := {
+      lastPromoteEnergy := 4600000, anchorCeiling := 5000000, lastPromoteSha := 1002,
+      spineDriftU6 := 0, consecRollbacks := 0, maxConsecRollbacks := 4,
+      minEntropyMilli := 1500, frozen := false
+    }
+    let c : CbCandidate := {
+      candEnergy := 4200000, isNan := true, spineDriftU6 := 0,
+      entropyMilli := 2000, candSha := 9999
+    }
+    (cbStep st c).mutated = false ∧
+    (cbStep st c).action = .freezeSafety ∧
+    (cbStep st c).next.frozen = true ∧
+    (cbStep st c).next.lastPromoteSha = 1002 ∧
+    (cbStep st c).next.lastPromoteEnergy = 4600000 := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+/-- Negative Control 7: Non-zero spine drift (`spineDriftU6 = 12`) MUST fail to mutate weights and freeze state. -/
+theorem neg_ctrl_spine_drift :
+    let st : CbState := {
+      lastPromoteEnergy := 4600000, anchorCeiling := 5000000, lastPromoteSha := 1002,
+      spineDriftU6 := 0, consecRollbacks := 0, maxConsecRollbacks := 4,
+      minEntropyMilli := 1500, frozen := false
+    }
+    let c : CbCandidate := {
+      candEnergy := 4200000, isNan := false, spineDriftU6 := 12,
+      entropyMilli := 2000, candSha := 9999
+    }
+    (cbStep st c).mutated = false ∧
+    (cbStep st c).action = .freezeSafety ∧
+    (cbStep st c).next.frozen = true ∧
+    (cbStep st c).next.lastPromoteSha = 1002 ∧
+    (cbStep st c).next.lastPromoteEnergy = 4600000 := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+/-- Negative Control 8: Entropy collapse (`entropyMilli = 1499 < 1500`) MUST fail to mutate weights and freeze state. -/
+theorem neg_ctrl_entropy_collapse :
+    let st : CbState := {
+      lastPromoteEnergy := 4600000, anchorCeiling := 5000000, lastPromoteSha := 1002,
+      spineDriftU6 := 0, consecRollbacks := 0, maxConsecRollbacks := 4,
+      minEntropyMilli := 1500, frozen := false
+    }
+    let c : CbCandidate := {
+      candEnergy := 4200000, isNan := false, spineDriftU6 := 0,
+      entropyMilli := 1499, candSha := 9999
+    }
+    (cbStep st c).mutated = false ∧
+    (cbStep st c).action = .freezeCollapse ∧
+    (cbStep st c).next.frozen = true ∧
+    (cbStep st c).next.lastPromoteSha = 1002 ∧
+    (cbStep st c).next.lastPromoteEnergy = 4600000 := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+/-- Negative Control 9: 4th consecutive rollback MUST trip freeze and block subsequent spin mutations. -/
+theorem neg_ctrl_rollback_streak_spin :
+    let st : CbState := {
+      lastPromoteEnergy := 4600000, anchorCeiling := 5000000, lastPromoteSha := 1002,
+      spineDriftU6 := 0, consecRollbacks := 3, maxConsecRollbacks := 4,
+      minEntropyMilli := 1500, frozen := false
+    }
+    let c4 : CbCandidate := {
+      candEnergy := 4700000, isNan := false, spineDriftU6 := 0,
+      entropyMilli := 2000, candSha := 8888
+    }
+    let cNext : CbCandidate := {
+      candEnergy := 4100000, isNan := false, spineDriftU6 := 0,
+      entropyMilli := 2000, candSha := 7777
+    }
+    let r4 := cbStep st c4
+    let r5 := cbStep r4.next cNext
+    r4.mutated = false ∧ r4.action = .freezeCollapse ∧ r4.next.frozen = true ∧
+    r5.mutated = false ∧ r5.action = .freezeCollapse ∧ r5.next.lastPromoteSha = 1002 := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
 end OmegaPrincipia1.Loop1

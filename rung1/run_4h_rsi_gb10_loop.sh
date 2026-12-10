@@ -11,6 +11,17 @@
 #      XID_DELTA=0, and NVIDIA_MODS=0; emits scope=ABORTED_EARLY or scope=FAIL otherwise.
 set -eu
 
+HERE=$(cd "$(dirname "$0")" && pwd)
+REPO_ROOT=$(cd "$HERE/.." && pwd)
+OS=$(uname -s)
+if [ "$OS" = "Darwin" ]; then
+  RSI_CB="${RSI_CB:-$REPO_ROOT/build/rsi_circuit_breaker-a64macos}"
+else
+  RSI_CB="${RSI_CB:-$REPO_ROOT/build/rsi_circuit_breaker-a64linux}"
+fi
+CB_MIN_ENTROPY_MILLI="${CB_MIN_ENTROPY_MILLI:-1500}"
+CB_MAX_CONSEC_RB="${CB_MAX_CONSEC_RB:-4}"
+
 DURATION_SEC="${DURATION_SEC:-14400}"
 WORK="${WORK:-$HOME/work/omega_principia_1}"
 GB10="${GB10:-$HOME/workspace/omega-helix/build/ollm-gb10}"
@@ -21,11 +32,20 @@ RUN_DIR="$WORK/rung1/run4h_v2"
 LOG_DIR="$RUN_DIR/logs"
 CK_DIR="$RUN_DIR/ck"
 SP_DIR="$RUN_DIR/strands"
+CB_DIR="$RUN_DIR/cb_state"
 TSV="$LOG_DIR/rsi_4h_v2.tsv"
 FINAL_REPORT="$LOG_DIR/final_sealed_test.txt"
 
-mkdir -p "$LOG_DIR" "$CK_DIR" "$SP_DIR"
+mkdir -p "$LOG_DIR" "$CK_DIR" "$SP_DIR" "$CB_DIR"
 export OLLM_DRIVER=vfio
+
+sha256_file() {
+  if command -v sha256sum >/dev/null 2>&1; then
+    sha256sum "$1" | awk '{print $1}'
+  else
+    shasum -a 256 "$1" | awk '{print $1}'
+  fi
+}
 
 PID_PRE=$(ps -eo pid=,comm= | awk '$2 ~ /^omega-vfio-comp/ {print $1; exit}')
 PID_PRE=${PID_PRE:-0}
@@ -49,6 +69,7 @@ ROUNDS_DONE=0
 PROMOTES=0
 ROLLBACKS=0
 LR_HALVINGS=0
+CB_TRIPS=0
 
 on_sig() {
   ABORT_REASON="signal_terminated"
@@ -124,7 +145,11 @@ for s in $STRANDS; do
   echo "0"   > "$CK_DIR/${s}.shuf"
   echo "0"   > "$CK_DIR/${s}.done"
   "$GB10" growpro "$BASE" "$CK_DIR/${s}_best.ck" 10 200000 500 >/dev/null
-  echo "  INIT strand=$s val_W=$VA_W test_W=$TE_W base_val=$bv base_sealed_test=$bt"
+  init_sha=$(sha256_file "$CK_DIR/${s}_best.ck")
+  if [ -x "$RSI_CB" ]; then
+    "$RSI_CB" init "$CB_DIR/${s}.omcb" "$bv" "$CB_MIN_ENTROPY_MILLI" "$CB_MAX_CONSEC_RB" "$init_sha" >/dev/null
+  fi
+  echo "  INIT strand=$s val_W=$VA_W test_W=$TE_W base_val=$bv base_sealed_test=$bt init_sha=${init_sha}"
 done
 
 echo "=== 2. STARTING ADAPTIVE 4-HOUR LIVE GB10 VFIO LOOP (UNTIL epoch=$END_TS) ==="
@@ -160,11 +185,41 @@ while [ "$(date +%s)" -lt "$END_TS" ]; do
       exit 99
     fi
 
-    delta=$((best_v - cand_v))
+    cand_is_nan=0
+    cand_v_num=0
+    case "$cand_v" in
+      ''|*[!0-9]*) cand_is_nan=1; cand_v_num=0 ;;
+      *)
+        cand_v_num="$cand_v"
+        if [ "$cand_v_num" -eq 0 ] || [ "$cand_v_num" -ge 999999999 ]; then
+          cand_is_nan=1
+        fi
+        ;;
+    esac
+    cand_sha=$(sha256_file "$CK_DIR/${s}_cand.ck")
+    ent_milli=$((cand_v_num / 1000))
+    cb_rc=0
+    cb_out=""
+    if [ -x "$RSI_CB" ]; then
+      set +e
+      cb_out=$("$RSI_CB" step "$CB_DIR/${s}.omcb" "$cand_v_num" "$cand_is_nan" 0 "$ent_milli" "$cand_sha")
+      cb_rc=$?
+      set -e
+    else
+      if [ "$cand_is_nan" -ne 0 ]; then
+        cb_rc=71
+      elif [ "$cand_v_num" -lt "$best_v" ]; then
+        cb_rc=0
+      else
+        cb_rc=10
+      fi
+    fi
+
+    delta=$((best_v - cand_v_num))
     sp_fnv="none"
-    if [ "$cand_v" -lt "$best_v" ]; then
+    if [ "$cb_rc" -eq 0 ]; then
       mv -f "$CK_DIR/${s}_cand.ck" "$CK_DIR/${s}_best.ck"
-      echo "$cand_v" > "$CK_DIR/${s}.best_val"
+      echo "$cand_v_num" > "$CK_DIR/${s}.best_val"
       echo "$nxt_s"  > "$CK_DIR/${s}.step"
       "$GB10" spext "$BASE" "$CK_DIR/${s}_best.ck" "$SP_DIR/${s}.sp.tmp" >/dev/null
       mv -f "$SP_DIR/${s}.sp.tmp" "$SP_DIR/${s}.sp"
@@ -174,6 +229,12 @@ while [ "$(date +%s)" -lt "$END_TS" ]; do
       PROMOTES=$((PROMOTES + 1))
       # Rotate training shuffle for next epoch
       echo "$(( (shuf + 1) % 4 ))" > "$CK_DIR/${s}.shuf"
+    elif [ "$cb_rc" -eq 71 ] || [ "$cb_rc" -eq 72 ]; then
+      rm -f "$CK_DIR/${s}_cand.ck"
+      CB_TRIPS=$((CB_TRIPS + 1))
+      decision="CIRCUIT_BREAKER_FREEZE_RC${cb_rc}"
+      echo "1" > "$CK_DIR/${s}.done"
+      [ -n "$cb_out" ] && echo "$cb_out"
     else
       rm -f "$CK_DIR/${s}_cand.ck"
       ROLLBACKS=$((ROLLBACKS + 1))
@@ -211,6 +272,14 @@ while [ "$(date +%s)" -lt "$END_TS" ]; do
     unm=$(eval_micro "$BASE" "$CK_DIR/om2_systems_val.tok" "$(cat "$CK_DIR/om2_systems.val_w")")
     b0=$(cat "$CK_DIR/om2_systems.base_val")
     if [ "$unm" != "$b0" ]; then
+      if [ "$unm" -gt "$b0" ]; then
+        drift_u6=$((unm - b0))
+      else
+        drift_u6=$((b0 - unm))
+      fi
+      if [ -x "$RSI_CB" ] && [ -f "$CB_DIR/om2_systems.omcb" ]; then
+        "$RSI_CB" step "$CB_DIR/om2_systems.omcb" "$b0" 0 "$drift_u6" 2000 "spine_drift_abort" || true
+      fi
       echo "ABORT: BASE SPINE DRIFT ($unm != $b0)" >&2
       ABORT_REASON="spine_drift"
       exit 97
@@ -233,6 +302,9 @@ echo "=== 3. ONE-SHOT UNCONTAMINATED SEALED-TEST EVALUATION (NEVER TOUCHED DURIN
     fnv="none"
     if [ -f "$SP_DIR/${s}.sp" ]; then
       fnv=$("$WORK/bin/principia1_compose" "$SP_DIR/${s}.sp" | sed -n 's/.*fnv64=\(0x[0-9a-f]*\).*/\1/p')
+    fi
+    if [ -x "$RSI_CB" ] && [ -f "$CB_DIR/${s}.omcb" ]; then
+      "$RSI_CB" check-anchor "$CB_DIR/${s}.omcb" "$pt" || true
     fi
     printf "%s\t%s\t%s\t%s\t%d\t%s\t%d\t%s\n" "$s" "$(cat "$CK_DIR/${s}.step")" "$bt" "$pt" "$dt" "$ut" "$dr" "$fnv"
   done
