@@ -1,0 +1,34 @@
+# Gen-3 Sovereign Spine Scaling Receipt — `155.5M` Physical / `256.2M` Effective `OLLMCK03` Under `P2` + `OMCB01`
+
+- **Date (UTC):** `2026-12-10`
+- **Repository:** `omega-proof-ai` (coupled to `omega-helix` `ollm-gb10`, `omega-drv` `c5a72f9` `omdrv_lease_broker` + `omap_wire_bridge`, `omega-droid-net` `8068629`)
+- **Spine Architecture (`OLLMCK03` Looped-Core Transformer):**
+  - Geometry: `V=4096`, `T=256`, `D=1024`, `H=16`, `F=4096`, `L=12`, `B=32` (`R = B·T = 8,192` tokens/step), `G=4` (4:1 GQA), `LP=2`, `LC=8`, `NP=2` (`20` effective layers).
+  - Parameter count: **`155,476,992`** (`155.5M`) physical / **`256,156,672`** (`256.2M`) effective looped parameters (`3.5 GiB` `f64` checkpoint on disk, `base.ck` SHA-256 `e666fb03b1be7f9a78c93fd04408faa34de71a2d0bc82cca4955f95cc4afc0e6`).
+  - Geometry note: `T=512, D=1024` exceeded `omega-helix/native/model.om:451` static `OAC=16,777,216` by `2,048` floats (`exit 12`); `T=256, B=32, D=1024` preserves `R = 8,192` with zero edits to the verified `ollm-gb10` binary.
+- **Stage 1 Corpus Assembly & Leak Audit (`0%` Holdout Contamination):**
+  - Consistent BPE tokenizer: `merges4096.bin` (`V=4096`) aligned with the `72 MiB` `math/mathlib` corpus.
+  - Disjoint `epoch=601..605` tasks (`20` OM-2 + `20` Lean 4.36.0) generated via `rotating_holdout_gen-a64linux`. Honest note: the bounded `P1` `qwen3.6-35b-a3b-w4-mtp` (`:18090`) Lean harvest script missed one positional CLI argument to `lean-holdout-grade-a64linux` (`lean_q36=0/12`; `q36-serve` `PID 502735` stopped cleanly afterward with `PID_PRE=PID_POST=254889`, `NVIDIA_MODS=0`, `XID_DELTA=0`), so Stage 1 assembled all `40/40` verified `epoch=601..605` Lean 4.36.0 + OM-2 reference solutions plus `46` filtered pure-OM-2/Lean files (`10` overlapping files dropped, `1,133,394 B` / `666,814` tokens) + `8 MiB` `math/mathlib` -> `gen3_train.tok` (`14 MiB`), `gen3_val.tok` (`77 KiB`, `39,386` toks), `gen3_sealed_test.tok` (`75 KiB`, `38,165` toks).
+  - **Pairwise `principia1_leak_audit` (`3/3 CLEAN`):** `collisions=0 status=CLEAN` against all `24` `EXP-RSI-002` sealed holdout files (`355` lines), `gen3_val.txt` (`1,251` lines), and `gen3_sealed_test.txt` (`1,088` lines).
+- **Lean 4 Governance Proofs (`Lean 4.36.0 -DwarningAsError=true`):** `sorry_count: 0`, `native_decide_count: 0`, `#print axioms: [propext, Classical.choice, Quot.sound]`, `broken_model_controls`: `neg_ctrl_nan_candidate`, `neg_ctrl_spine_drift`, `neg_ctrl_entropy_collapse`, `neg_ctrl_rollback_streak_spin`, `neg_ctrl_forged_token_renew`, `neg_ctrl_uncached_watermark`, `neg_ctrl_thermal_redline` (`21/21` broken-model negative controls refuted across `Loop1CapsuleRsi.lean` `23/23` + `OmegaLeaseBroker.lean` `24/24`).
+- **Hardware Scope:**
+  - **Stage 2 Live GB10 BF16 Qualification (`steps 0 -> 250`):** **`FULL_WORKLOAD_GPU_PASS`** (`workload_kind=training`, `layers=12`, `tokens=8192`, `payload_bytes=3731447808`, `model=155M-OLLMCK03-NP2`; LIVE 48-SM Blackwell GB10 VFIO `OLLM_DRIVER=vfio`, `PID_PRE=PID_POST=254889`, `NVIDIA_MODS=0`, `XID_DELTA=0`, `DMESG_BASE=1556`).
+  - **Mid-Training Live `P0` Preemption Proof:** **`MICROKERNEL_SASS_PASS`** (`payload_bytes=64`, `workload_kind=vfio_reflex_doorbell`; `1,500` live continental frames, `1,426` GB10 doorbells, `74` attacks blocked inline, `p50=6.0 µs`, **`p99=9.5 µs`**, `max=55.8 µs`, **`misses_100us=0`**, **`unsafe_gpu_doorbells=0`**, `XID_DELTA=0`).
+  - **Continuous Gen-3 `P2` Training Daemon (`PID 997554`) & 72h Soak (`PID 1795721`) & Post-Convergence `EXP-RSI-003`:** **`OPEN`** (in-flight on DGX Spark; `run_gen3_spine_scale_gb10.sh` `PID 997554` actively stepping `250 -> 10,000` with `07:45–08:20 UTC` Wave-3 pre-yield; `PID 1795721` at `1h 16m`, `ticks=16`, `down=0/6`, `temp=59.5 °C`, `gov_rc=0`).
+
+## 1. Live 48-SM Blackwell GB10 VFIO Qualification Trajectory (`OMCB01` Promoted)
+
+| Milestone | Step | `val_select` (`micro-nats`) | `val` `bpb_micro` | `sealed_test` (`micro-nats`) | Round Wall Time | `OMCB01` Decision | Checkpoint SHA-256 |
+|---|---:|---:|---:|---:|---:|---|---|
+| **Cold Base (`base.ck`)** | `0` | `8,408,451` | `4,666,844` | `8,361,354` | `4.23 s` (`geval`) | `INIT` (`anchor=8408451`) | `e666fb03...afc0e6` |
+| **Qual Round 1 (`gtrainb`)** | `50` | `4,794,155` (`-43.0%`) | `2,660,843` | — | `55.4 s` | `RSI_CB_PROMOTE` | `eff7f9cc...71b508` |
+| **Mid-Train `P0` Preempt** | `50` | — | — | — | `1,500` frames | `P2 -> YIELD_REQUIRED` | `OMAP_CHAIN_VERIFY_OK` (`p99=9.5 µs`) |
+| **Qual Round 2 (`gtrainb`)** | `100` | `4,171,989` (`-50.4%`) | `2,315,530` | — | `55.1 s` | `RSI_CB_PROMOTE` | `48ca0d02...05b24d` |
+| **Qual Round 3 (`gtrainb`)** | `200` | `3,479,671` (`-58.6%`) | `1,931,281` | **`4,369,147`** (`-47.7%`) | `92.2 s` (`100` steps) | `RSI_CB_PROMOTE` | `881064ee...70bee3` |
+| **Daemon Round 1 (`PID 997554`)** | `250` | **`3,199,934`** (**`-61.9%`**) | `1,776,022` | — (`OPEN`) | `66.5 s` | `RSI_CB_PROMOTE` | `6c9bf56d...ce2cff7` |
+
+## 2. Zero-Drift `OLLMSP02` Crystallization on `155.5M` `OLLMCK03` (`D=1024`)
+
+- **Command:** `ollm-gb10 spcryst best.ck domain_code_lean.tok gen3_156m_om2_v1.sp2 64 100 256 1 4`
+- **Result:** `SPCRYST 12 1024 64 1 4 256 4894735 4575199 49152 114168` (`49,152 B` crystal, SHA-256 `aa4603a40cfd18741af7084452a714b6005579c093f92665ff14542cc9d4f164`, frozen-spine `drift=0.000000`).
+- **Evaluation & Tamper Control:** `SPWEVAL 1 1 1 3319068 3339661 4818112`; 1-bit flip at byte 64 rejected with **`SP2_TAMPER_RC=61`**.
