@@ -27,8 +27,16 @@ MAX_ROUNDS="${MAX_ROUNDS:-0}" # 0 = unlimited until TOTAL_STEPS
 
 CK_ACT="$GEN3/ck/active.ck"
 CK_BEST="$GEN3/ck/best.ck"
-TRAIN_TOK="$GEN3/tok/gen3_train.tok"
+if [ -z "${TRAIN_TOK:-}" ]; then
+  if [ -f "$GEN3/tok/gen3_train_s2.tok" ]; then
+    TRAIN_TOK="$GEN3/tok/gen3_train_s2.tok"
+  else
+    TRAIN_TOK="$GEN3/tok/gen3_train.tok"
+  fi
+fi
 VAL_TOK="$GEN3/tok/gen3_val.tok"
+VAL_OM2_TOK="$GEN3/tok/val_om2.tok"
+VAL_LEAN_TOK="$GEN3/tok/val_lean.tok"
 DOM_TOK="$GEN3/tok/domain_code_lean.tok"
 CB_STATE="$GEN3/cb_state/gen3.omcb"
 TSV="$GEN3/logs/gen3_156m.tsv"
@@ -38,7 +46,7 @@ mkdir -p "$GEN3/logs" "$GEN3/sp2" "$GEN3/cb_state"
 export OLLM_DRIVER=vfio
 
 if [ ! -f "$TSV" ]; then
-  printf "utc\tround\tstep\tlr_micro\tval_u6\tbpb_u6\tcb_rc\tduration_ms\txid_delta\tnvidia_mods\tpid\n" > "$TSV"
+  printf "utc\tround\tstep\tlr_micro\tval_u6\tbpb_u6\tval_om2_u6\tval_lean_u6\tcb_rc\tduration_ms\txid_delta\tnvidia_mods\tpid\n" > "$TSV"
 fi
 
 board_is_busy() {
@@ -57,6 +65,20 @@ get_ckpt_step() {
   local s
   s="$(od -An -j72 -N8 -tu8 "$1" 2>/dev/null | tr -d ' \n' || true)"
   printf '%s\n' "${s:-200}"
+}
+
+wait_thermal_cooldown() {
+  local tmc
+  tmc="$(cat /sys/class/thermal/thermal_zone0/temp 2>/dev/null || echo 46000)"
+  if [ "$tmc" -ge 78000 ]; then
+    echo "$(date -u +%FT%TZ) YIELD_THERMAL_COOLDOWN temp_mc=$tmc (>=78000) waiting until <76000"
+    while [ "$tmc" -ge 76000 ]; do
+      echo "YIELD_THERMAL temp_mc=$tmc cur_step=$CUR_STEP" > "$STATUS"
+      sleep 20
+      tmc="$(cat /sys/class/thermal/thermal_zone0/temp 2>/dev/null || echo 46000)"
+    done
+    echo "$(date -u +%FT%TZ) THERMAL_COOLDOWN_CLEAR temp_mc=$tmc"
+  fi
 }
 
 parse_e() { echo "$1" | awk '/^E / {print $4; exit}'; }
@@ -98,6 +120,9 @@ while [ "$CUR_STEP" -lt "$TOTAL_STEPS" ]; do
     continue
   fi
 
+  # 2b. Soft thermal cooldown (< 76 C if >= 78 C) BEFORE acquiring VFIO lease
+  wait_thermal_cooldown
+
   # 3. Acquire P2 lease via omdrv_lease_broker (--live-sysfs thermal & VRAM guard; 120s TTL covers 55-67s round)
   NOW_MS="$(( $(date +%s) * 1000 ))"
   set +e
@@ -125,6 +150,14 @@ while [ "$CUR_STEP" -lt "$TOTAL_STEPS" ]; do
   TRC=$?
   VAL_OUT="$("$OLLM" geval "$CK_ACT" "$VAL_TOK" 16 "$MERGES" 2>&1)"
   VRC=$?
+  VAL_OM2_OUT=""
+  VAL_LEAN_OUT=""
+  if [ "$VRC" -eq 0 ] && [ -f "$VAL_OM2_TOK" ]; then
+    VAL_OM2_OUT="$("$OLLM" geval "$CK_ACT" "$VAL_OM2_TOK" 8 "$MERGES" 2>&1 || true)"
+  fi
+  if [ "$VRC" -eq 0 ] && [ -f "$VAL_LEAN_TOK" ]; then
+    VAL_LEAN_OUT="$("$OLLM" geval "$CK_ACT" "$VAL_LEAN_TOK" 8 "$MERGES" 2>&1 || true)"
+  fi
   set -e
   T1="$(date +%s%3N)"
   DUR_MS=$((T1 - T0))
@@ -162,6 +195,10 @@ while [ "$CUR_STEP" -lt "$TOTAL_STEPS" ]; do
 
   E_VAL="$(parse_e "$VAL_OUT")"
   BPB_VAL="$(parse_bpb "$VAL_OUT")"
+  E_VAL_OM2="$(parse_e "$VAL_OM2_OUT")"
+  E_VAL_LEAN="$(parse_e "$VAL_LEAN_OUT")"
+  E_VAL_OM2="${E_VAL_OM2:-0}"
+  E_VAL_LEAN="${E_VAL_LEAN:-0}"
   CAND_SHA="$(sha256sum "$CK_ACT" | awk '{print $1}')"
   IS_NAN=0
   [ -z "$E_VAL" ] && { E_VAL=0; IS_NAN=1; }
@@ -171,9 +208,9 @@ while [ "$CUR_STEP" -lt "$TOTAL_STEPS" ]; do
   CB_RC=$?
   set -e
 
-  printf "%s\t%d\t%d\t%d\t%s\t%s\t%d\t%d\t%d\t%d\t%d\n" \
-    "$(date -u +%FT%TZ)" "$ROUND" "$NEXT_STEP" "$LR_MICRO" "$E_VAL" "${BPB_VAL:-0}" "$CB_RC" "$DUR_MS" "$XID_DELTA" "$NV_POST" "$PID_POST" >> "$TSV"
-  echo "$(date -u +%FT%TZ) round=$ROUND step=$NEXT_STEP val=$E_VAL bpb=${BPB_VAL:-0} dur=${DUR_MS}ms cb_rc=$CB_RC :: $CB_OUT"
+  printf "%s\t%d\t%d\t%d\t%s\t%s\t%s\t%s\t%d\t%d\t%d\t%d\t%d\n" \
+    "$(date -u +%FT%TZ)" "$ROUND" "$NEXT_STEP" "$LR_MICRO" "$E_VAL" "${BPB_VAL:-0}" "$E_VAL_OM2" "$E_VAL_LEAN" "$CB_RC" "$DUR_MS" "$XID_DELTA" "$NV_POST" "$PID_POST" >> "$TSV"
+  echo "$(date -u +%FT%TZ) round=$ROUND step=$NEXT_STEP val=$E_VAL val_om2=$E_VAL_OM2 val_lean=$E_VAL_LEAN bpb=${BPB_VAL:-0} dur=${DUR_MS}ms cb_rc=$CB_RC :: $CB_OUT"
 
   if [ "$CB_RC" -eq 0 ]; then
     cp "$CK_ACT" "$CK_BEST"
@@ -182,8 +219,11 @@ while [ "$CUR_STEP" -lt "$TOTAL_STEPS" ]; do
     cp "$CK_BEST" "$CK_ACT"
     LR_MICRO=$((LR_MICRO / 2))
     [ "$LR_MICRO" -lt 15 ] && LR_MICRO=15
-    "$OLLM" tune "$CK_ACT" "$TOTAL_STEPS" "$LR_MICRO" >/dev/null 2>&1 || true
-    echo "$(date -u +%FT%TZ) ROLLBACK_HALVE_LR new_lr_micro=$LR_MICRO"
+    if "$OLLM" tune "$CK_ACT" "$CK_ACT.tuned" "$TOTAL_STEPS" "$LR_MICRO" >/dev/null 2>&1; then
+      mv -f "$CK_ACT.tuned" "$CK_ACT"
+      CUR_STEP="$(get_ckpt_step "$CK_ACT")"
+    fi
+    echo "$(date -u +%FT%TZ) ROLLBACK_HALVE_LR new_lr_micro=$LR_MICRO cur_step=$CUR_STEP"
   else
     cp "$CK_BEST" "$CK_ACT"
     echo "$(date -u +%FT%TZ) RSI_CIRCUIT_BREAKER_TRIP cb_rc=$CB_RC freezing at best.ck"
@@ -191,8 +231,8 @@ while [ "$CUR_STEP" -lt "$TOTAL_STEPS" ]; do
     exit 0
   fi
 
-  printf "RUNNING round=%d step=%d/%d val=%s lr=%d xid=0 nv=0\n" \
-    "$ROUND" "$CUR_STEP" "$TOTAL_STEPS" "$E_VAL" "$LR_MICRO" > "$STATUS"
+  printf "RUNNING round=%d step=%d/%d val=%s val_om2=%s val_lean=%s lr=%d xid=0 nv=0\n" \
+    "$ROUND" "$CUR_STEP" "$TOTAL_STEPS" "$E_VAL" "$E_VAL_OM2" "$E_VAL_LEAN" "$LR_MICRO" > "$STATUS"
 
   # Every 10 rounds (500 steps), refresh zero-drift OLLMSP02 crystal on CPU
   if [ $((ROUND % 10)) -eq 0 ]; then

@@ -32,3 +32,27 @@
 - **Command:** `ollm-gb10 spcryst best.ck domain_code_lean.tok gen3_156m_om2_v1.sp2 64 100 256 1 4`
 - **Result:** `SPCRYST 12 1024 64 1 4 256 4894735 4575199 49152 114168` (`49,152 B` crystal, SHA-256 `aa4603a40cfd18741af7084452a714b6005579c093f92665ff14542cc9d4f164`, frozen-spine `drift=0.000000`).
 - **Evaluation & Tamper Control:** `SPWEVAL 1 1 1 3319068 3339661 4818112`; 1-bit flip at byte 64 rejected with **`SP2_TAMPER_RC=61`**.
+
+## 3. Epoch-1 `step=900` Evaluation (`EXP-RSI-003`) & 50/50 Balanced Shard 2 Resume
+
+- **Epoch-1 Saturation & `OMCB01` Circuit Breaker Proof (`steps 250 -> 900 -> 950`):**
+  - `14` consecutive promoted rounds drove `gen3_val` from `8,408,451 -> 1,971,852` (`-76.6%`, `1.094 bpb`) and refreshed `gen3_156m_om2_v1.sp2` at round `10` (`step=700`).
+  - At `step=900` (`7.37M` tokens = `1.05` epochs of `14 MiB` Shard 1), `OMCB01` caught 4 consecutive rollbacks (`LR 300 -> 150 -> 75 -> 37`), fired `RSI_CIRCUIT_BREAKER_TRIP reason=CONSEC_ROLLBACK_STALL rc=72`, froze `best.ck` at the exact `step=900` optimum (`SHA 0049974a112ad7cbe1272273c0e1ccbc61fe12ecdfb5df035137e76a8dd26cc2`, hardlinked to `ck/best_step900_epoch1.ck`), and released `BOARD.md`.
+- **Guard 1 — `step=900` `sealed_test`, `val_om2`/`val_lean`, and Sealed 24-Task `EXP-RSI-003` Baseline (Scored Before Touching Weights):**
+  - Live GB10 `geval` on `best.ck` (`PID 254889`, `NVIDIA_MODS=0`, `XID_DELTA=0`):
+    - `gen3_sealed_test.tok` (`16` win): **`3,221,687`** micro-nats (`1.810 bpb`, **`-61.5%`** vs. cold `8,361,354`).
+    - `val_om2.tok` (`8` win, `158 KiB` disjoint Pure-OM-2): **`2,284,249`** micro-nats (`1.967 bpb`).
+    - `val_lean.tok` (`8` win, `190 KiB` disjoint Lean 4): **`4,628,897`** micro-nats (`3.505 bpb`).
+  - Sealed 24-task `MANIFEST_SHA256.txt` (`26/26 OK`, `63` OM-2 vectors + `12` Lean 4.36.0 proofs, `8` Grace CPU `ollm-gb10 serve` workers, `622.0 s`):
+    - **`step900_cold`:** `om2_compile=0/12`, `om2_vectors=0/63`, `om2_pass=0/12`, `lean_pass=0/12`.
+    - **`step900_bcg_tr` (3-iter):** `om2_compile=0/12`, `om2_vectors=0/63`, `om2_pass=0/12`, `lean_pass=0/12`.
+- **Guard 2 — 50/50 Balanced Shard 2 (`32 MiB`) & `5/5` Pairwise Leak Audit (`collisions=0 CLEAN`):**
+  - Sliced remaining `64 MiB` of `math/mathlib` into four `16 MiB` shards (`math_shard2..5.tok`).
+  - Harvested `9,625` raw `.om` + `1,839` raw `.lean` files across all local/Spark repos (`omega-mv`, `omega-drv`, `omega-droid-net`, `omega-kernel-forge`, `omega-helix`, `omega-principia`, `yang`) + `100` fresh programmatic epochs (`701..800`, `400` OM-2 + `400` Lean 4.36.0; `ep_701` verified **`4/4` OM-2 + `4/4` Lean** via fixed `lean-holdout-grade-a64linux <tid> <cand.lean> <req_sig> <lean_path>`).
+  - Curated & deduplicated `2,024` `.om` (`8.49 MB`) + `515` `.lean` (`5.85 MB`) -> `18,321,238 B` (`9,160,619` unique tokens, zero upsampling needed), paired 1:1 in `128 KiB` alternating chunks with `16,777,216 B` `math_shard2.tok` -> **`33,554,432 B` (`32 MiB`, exact `50.0% / 50.0%`)** `gen3_train_s2.tok`.
+  - **5/5 Pairwise `principia1_leak_audit`:** `collisions=0 status=CLEAN` against `EXP-RSI-002/003` (`355` lines), `gen3_val` (`1,251` lines), `gen3_sealed_test` (`1,088` lines), `val_om2` (`1,410` lines), and `val_lean` (`2,131` lines).
+- **Guard 3 & Guard 4 — Hardened `run_gen3_spine_scale_gb10.sh` & Live Shard 2 Resume (`PID 774192`, `OPEN`):**
+  - Patched `run_gen3_spine_scale_gb10.sh`: pure POSIX `od -An -j72 -N8 -tu8` step reader, `78 °C -> < 76 °C` soft thermal cooldown before `acquire`, `120,000 ms` lease TTL, fixed `ollm-gb10 tune CK OUT TOTAL LR`, and per-round `val_om2`/`val_lean` logging.
+  - Tuned `best_step900_epoch1.ck -> active.ck` (`LR_MICRO=200`, `U 155476992`), reset `OMCB01` (`RSI_CB_RESET_INJECT shard=2 frozen=0`), and launched Shard 2 `P2` daemon (`PID 774192`):
+    - **Shard 2 Round 1 (`s2_step=50` / cumulative `950`, `88.8 s`, `FULL_WORKLOAD_GPU_PASS`, `XID_DELTA=0`, `NVIDIA_MODS=0`, `PID 254889`):** `gen3_val = 1,965,023` (`1.091 bpb`, **`RSI_CB_PROMOTE` past `step=900` plateau**), **`val_lean = 4,276,591`** (**`-352,306` / `-7.6%` drop in 50 steps**), `val_om2 = 2,336,323` (`SHA 4417cc48...624f`).
+  - **72-Hour Continuous Soak (`PID 1795721`, `OPEN`):** Verified at `3h 51m` (`elapsed=13872s`, `ticks=47`, `down=0/6`, `52.7 °C`, `nv=0`, `xid=0`, **`OMTM01_VERIFY_OK records=47 alerts=0`**).
