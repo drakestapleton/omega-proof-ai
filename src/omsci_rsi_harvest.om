@@ -1,30 +1,35 @@
 om2
 note SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
-note omsci_rsi_harvest.om -- Pure Seeded OM-2 Rung-1 Contrastive Capsule-to-RLVR Harvester
-note Usage: omsci_rsi_harvest <manifest.tsv> <train_out.txt> <held_out.txt>
-note Input manifest columns (5 tab-separated fields, '#' comments ignored):
-note   <strand>\t<label:POS_E0|NEG_E1>\t<kind>\t<omp_path>\t<src_path>
-note Pass 0: Verifies every 672-byte OMSC01 (.omp) capsule (exact size=672 + OMSC01/10CSMO magic),
-note         computes FNV-1a, emits held-out bucket (src_fnv % 5 == 0) verbatim, and indexes all
-note         held-out lines (>= 24 B) in a 32768-slot FNV-1a leak filter table.
-note Pass 1: Emits train bucket with NUL (\x00) EOS delimiters, pruning any colliding line >= 24 B.
-note Fails closed with rc=15 on any invalid/corrupted .omp capsule, rc=16 on bad label, rc=2 on I/O.
+note omsci_rsi_harvest.om -- Pure Seeded OM-2 3-Way Zero-Leakage Contrastive Harvester (v3)
+note Usage: omsci_rsi_harvest <manifest.tsv> <train_out.txt> <val_out.txt> <test_out.txt>
+note Strict 3-way file-level deterministic split (eliminates selection-set overfitting):
+note   bucket = src_fnv % 10:
+note     bucket == 0 -> sealed_test (10%, NEVER touched during training/selection)
+note     bucket == 1 -> val_select  (10%, checkpoint promotion / rollback selection)
+note     bucket >= 2 -> train       (80%, gradient updates)
+note Three-pass fail-closed leak filter (HTAB_CAP=262144, rc=13 at 75% load):
+note   Pass 0: Emit sealed_test verbatim, index all >= 24 B lines into htab.
+note   Pass 1: Emit val_select pruning any line in sealed_test, index emitted >= 24 B lines into htab.
+note   Pass 2: Emit train pruning any line in sealed_test U val_select.
+note Guarantees collisions=0 across ALL THREE pairs (train/val, train/test, val/test).
+note Fails closed: rc=15 bad .omp, rc=16 bad label, rc=13 htab_full, rc=2 I/O.
 
-const IDX_CAP   ulong 524288
+const IDX_CAP   ulong 1048576
 const OMP_CAP   ulong 700
 const OMP_SIZE  ulong 672
-const SRC_CAP   ulong 1024
+const SRC_CAP   ulong 8192
 const PATH_CAP  ulong 512
-const HTAB_CAP  ulong 32768
-const HTAB_MASK ulong 32767
+const HTAB_CAP  ulong 262144
+const HTAB_MASK ulong 262143
+const HTAB_MAX  ulong 196608
 const MIN_LINE  ulong 24
 const FNV_OFF   ulong 0xcbf29ce484222325
 const FNV_PRI   ulong 0x100000001b3
 
-global idx_buf  uchar 524288
+global idx_buf  uchar 1048576
 global omp_buf  uchar 700
-global src_buf  uchar 1024
-global htab     ulong 32768
+global src_buf  uchar 8192
+global htab     ulong 262144
 global omptab   ulong 4096
 global pbuf     uchar 512
 global f_strand uchar 64
@@ -35,7 +40,7 @@ global f_src    uchar 512
 global obuf     uchar 64
 global nul_b    uchar 2
 global st_len   ulong 8
-global stats    ulong 12
+global stats    ulong 16
 
 text m_omp1 "OMSC01"
 text m_omp2 "10CSMO"
@@ -45,6 +50,7 @@ text t_use  "OMSCI_HARVEST_FAIL reason=usage\n"
 text t_opn  "OMSCI_HARVEST_FAIL reason=open\n"
 text t_bad  "OMSCI_HARVEST_FAIL reason=bad_omp\n"
 text t_lbl  "OMSCI_HARVEST_FAIL reason=bad_label\n"
+text t_full "OMSCI_HARVEST_FAIL reason=htab_full\n"
 text t_hdr1 "=== OMSC01_RSI strand="
 text t_hdr2 " label="
 text t_hdr3 " kind="
@@ -56,11 +62,13 @@ text t_s2   " pos_e0="
 text t_s3   " neg_e1="
 text t_s4   " unique_omp="
 text t_s5   " train="
-text t_s6   " held="
-text t_s7   " pruned="
-text t_s8   " train_bytes="
-text t_s9   " held_bytes="
-text t_s10  " manifest_fnv=0x"
+text t_s6   " val="
+text t_s7   " test="
+text t_s8   " pruned="
+text t_s9   " train_B="
+text t_s10  " val_B="
+text t_s11  " test_B="
+text t_s12  " manifest_fnv=0x"
 text t_ok   " status=OK\n"
 
 fn wr_fd fd int s view uchar * to void
@@ -122,7 +130,7 @@ fn wr_u64 fd int v ulong to void
 end
 
 fn wr_hex64 fd int v ulong to void
-  for i ulong 16
+  for i ulong 16 bound 16
     sh = mul sub 15 i 4
     nib = and shr v sh 15
     if lt nib 10
@@ -142,10 +150,15 @@ fn htab_insert h ulong to void
   end
   slot = and hv HTAB_MASK
   i = ulong 0
-  while lt i HTAB_CAP bound 32768
+  while lt i HTAB_CAP bound 262144
     cur = get htab slot
     if eq cur 0
+      if ge get stats 10 HTAB_MAX
+        wr_fd 1 t_full
+        exit 13
+      end
       put htab slot hv
+      put stats 10 add get stats 10 1
       ret
     end
     if eq cur hv
@@ -154,7 +167,8 @@ fn htab_insert h ulong to void
     slot = and add slot 1 HTAB_MASK
     i = add i 1
   end
-  ret
+  wr_fd 1 t_full
+  exit 13
 end
 
 fn htab_has h ulong to ulong
@@ -164,7 +178,7 @@ fn htab_has h ulong to ulong
   end
   slot = and hv HTAB_MASK
   i = ulong 0
-  while lt i HTAB_CAP bound 32768
+  while lt i HTAB_CAP bound 262144
     cur = get htab slot
     if eq cur 0
       ret 0
@@ -214,21 +228,23 @@ end
 fn fnv_src_range s ulong e ulong to ulong
   h = FNV_OFF
   p = s
-  while lt p e bound 1024
-    b = ulong get src_buf p
-    h = mul xor h b FNV_PRI
+  while lt p e bound 8192
+    b = get src_buf p
+    if and ne b 13 ne b 0
+      h = mul xor h ulong b FNV_PRI
+    end
     p = add p 1
   end
   ret h
 end
 
 fn check_omp_magic to ulong
-  for i ulong 6
+  for i ulong 6 bound 6
     if ne get omp_buf i get m_omp1 i
       ret 0
     end
   end
-  for j ulong 6
+  for j ulong 6 bound 6
     if ne get omp_buf add 42 j get m_omp2 j
       ret 0
     end
@@ -237,12 +253,11 @@ fn check_omp_magic to ulong
 end
 
 fn check_label to ulong
-  ln = get st_len 1
-  if ne ln 6
+  if ne get st_len 1 6
     ret 0
   end
   is_pos = ulong 1
-  for i ulong 6
+  for i ulong 6 bound 6
     if ne get f_label i get m_pos i
       is_pos = ulong 0
     end
@@ -251,7 +266,7 @@ fn check_label to ulong
     ret 1
   end
   is_neg = ulong 1
-  for j ulong 6
+  for j ulong 6 bound 6
     if ne get f_label j get m_neg j
       is_neg = ulong 0
     end
@@ -299,7 +314,7 @@ fn read_src slen ulong to ulong
     exit 2
   end
   tot = ulong 0
-  while lt tot SRC_CAP bound 8
+  while lt tot SRC_CAP bound 16
     remb = sub SRC_CAP tot
     k = read int fd src_buf tot remb
     if le k 0
@@ -314,10 +329,10 @@ fn read_src slen ulong to ulong
   ret tot
 end
 
-fn index_held_lines src_n ulong to void
+fn index_lines src_n ulong to void
   ls = ulong 0
   p = ulong 0
-  while lt p src_n bound 1024
+  while lt p src_n bound 8192
     if eq get src_buf p 10
       lend = p
       if gt lend ls
@@ -376,11 +391,11 @@ fn emit_eos fd int to ulong
   ret 2
 end
 
-fn emit_train_filtered fd int src_n ulong to ulong
+fn emit_filtered fd int src_n ulong also_index ulong to ulong
   tot = ulong 0
   ls = ulong 0
   p = ulong 0
-  while lt p src_n bound 1024
+  while lt p src_n bound 8192
     if eq get src_buf p 10
       lend = p
       if gt lend ls
@@ -389,8 +404,10 @@ fn emit_train_filtered fd int src_n ulong to ulong
         end
       end
       skip = ulong 0
+      lh = ulong 0
       if ge sub lend ls MIN_LINE
-        if eq htab_has fnv_src_range ls lend 1
+        lh = fnv_src_range ls lend
+        if eq htab_has lh 1
           skip = ulong 1
           put stats 6 add get stats 6 1
         end
@@ -399,6 +416,9 @@ fn emit_train_filtered fd int src_n ulong to ulong
         ln = add sub p ls 1
         wr_slice fd ls ln
         tot = add tot ln
+        if and eq also_index 1 ge sub lend ls MIN_LINE
+          htab_insert lh
+        end
       end
       ls = add p 1
     end
@@ -406,8 +426,10 @@ fn emit_train_filtered fd int src_n ulong to ulong
   end
   if lt ls src_n
     skip2 = ulong 0
+    lh2 = ulong 0
     if ge sub src_n ls MIN_LINE
-      if eq htab_has fnv_src_range ls src_n 1
+      lh2 = fnv_src_range ls src_n
+      if eq htab_has lh2 1
         skip2 = ulong 1
         put stats 6 add get stats 6 1
       end
@@ -416,6 +438,9 @@ fn emit_train_filtered fd int src_n ulong to ulong
       ln2 = sub src_n ls
       wr_slice fd ls ln2
       tot = add tot ln2
+      if and eq also_index 1 ge sub src_n ls MIN_LINE
+        htab_insert lh2
+      end
     end
   end
   ret tot
@@ -526,12 +551,23 @@ fn record_meta omp_h ulong src_h ulong lkind ulong to void
   ret
 end
 
-fn emit_held_rec fd_out int omp_h ulong src_h ulong src_n ulong to void
-  index_held_lines src_n
+fn emit_test_rec fd_out int omp_h ulong src_h ulong src_n ulong to void
+  index_lines src_n
   hb = emit_hdr fd_out omp_h src_h
   wr_slice fd_out 0 src_n
   eb = emit_eos fd_out
   tot = add hb src_n
+  tot = add tot eb
+  put stats 11 add get stats 11 1
+  put stats 12 add get stats 12 tot
+  ret
+end
+
+fn emit_val_rec fd_out int omp_h ulong src_h ulong src_n ulong to void
+  hb = emit_hdr fd_out omp_h src_h
+  vb = emit_filtered fd_out src_n 1
+  eb = emit_eos fd_out
+  tot = add hb vb
   tot = add tot eb
   put stats 2 add get stats 2 1
   put stats 4 add get stats 4 tot
@@ -540,7 +576,7 @@ end
 
 fn emit_train_rec fd_out int omp_h ulong src_h ulong src_n ulong to void
   hb = emit_hdr fd_out omp_h src_h
-  tb = emit_train_filtered fd_out src_n
+  tb = emit_filtered fd_out src_n 0
   eb = emit_eos fd_out
   tot = add hb tb
   tot = add tot eb
@@ -567,15 +603,21 @@ fn process_line pass ulong ls ulong lend ulong fd_out int to void
   omp_h = verify_omp get st_len 3
   src_n = read_src get st_len 4
   src_h = fnv_src_range 0 src_n
-  is_held = eq rem src_h 5 0
+  bkt = rem src_h 10
   if eq pass 0
     record_meta omp_h src_h lk
-    if is_held
-      emit_held_rec fd_out omp_h src_h src_n
+    if eq bkt 0
+      emit_test_rec fd_out omp_h src_h src_n
     end
     ret
   end
-  if eq is_held false
+  if eq pass 1
+    if eq bkt 1
+      emit_val_rec fd_out omp_h src_h src_n
+    end
+    ret
+  end
+  if ge bkt 2
     emit_train_rec fd_out omp_h src_h src_n
   end
   ret
@@ -584,7 +626,7 @@ end
 fn run_pass pass ulong idx_n ulong fd_out int to void
   ls = ulong 0
   p = ulong 0
-  while lt p idx_n bound 524288
+  while lt p idx_n bound 1048576
     if eq get idx_buf p 10
       lend = p
       if gt lend ls
@@ -615,7 +657,7 @@ fn load_index argi ulong to ulong
     exit 2
   end
   tot = ulong 0
-  while lt tot IDX_CAP bound 256
+  while lt tot IDX_CAP bound 512
     remb = sub IDX_CAP tot
     k = read int fd idx_buf tot remb
     if le k 0
@@ -658,36 +700,43 @@ fn print_summary to void
   wr_fd 1 t_s6
   wr_u64 1 get stats 2
   wr_fd 1 t_s7
-  wr_u64 1 get stats 6
+  wr_u64 1 get stats 11
   wr_fd 1 t_s8
-  wr_u64 1 get stats 3
+  wr_u64 1 get stats 6
   wr_fd 1 t_s9
-  wr_u64 1 get stats 4
+  wr_u64 1 get stats 3
   wr_fd 1 t_s10
+  wr_u64 1 get stats 4
+  wr_fd 1 t_s11
+  wr_u64 1 get stats 12
+  wr_fd 1 t_s12
   wr_hex64 1 get stats 5
   wr_fd 1 t_ok
   ret
 end
 
 fn main to int
-  if lt argcnt 4
+  if lt argcnt 5
     wr_fd 1 t_use
     ret 1
   end
   idx_n = load_index 1
   fd_tr = open_out 2
-  fd_he = open_out 3
-  for i ulong 10
+  fd_va = open_out 3
+  fd_te = open_out 4
+  for i ulong 14 bound 14
     put stats i ulong 0
   end
   put stats 5 FNV_OFF
 
-  run_pass 0 idx_n fd_he
-  run_pass 1 idx_n fd_tr
+  run_pass 0 idx_n fd_te
+  run_pass 1 idx_n fd_va
+  run_pass 2 idx_n fd_tr
 
   cl1 = fclose fd_tr
-  cl2 = fclose fd_he
-  if or lt cl1 0 lt cl2 0
+  cl2 = fclose fd_va
+  cl3 = fclose fd_te
+  if or lt cl1 0 or lt cl2 0 lt cl3 0
     ret 2
   end
 
