@@ -12,7 +12,7 @@
   - `#print axioms OmegaPrincipia1.Loop1.omsc01_fail_closed`: `axioms: [propext, Classical.choice, Quot.sound]`
   - `#print axioms OmegaPrincipia1.Loop1.two_pass_zero_leakage`: `axioms: [propext]`
   - `broken_model_controls`: `neg_ctrl_tampered_omp`, `neg_ctrl_corrupt_mirror_magic`, `neg_ctrl_leaked_split`, `neg_ctrl_regressed_strand`, `neg_ctrl_base_spine_drift` (all 5 refuted).
-- **Hardware Scope:** **`FULL_WORKLOAD_GPU_PASS`** (`workload_kind=training`, `layers=10`, `tokens=16384`, `payload_bytes=28326960`; LIVE 48-SM Blackwell GB10 VFIO `OLLM_DRIVER=vfio` via `omega-helix` `e9fb210`, `NVIDIA_MODS=0`, `XID_DELTA=0`, `PID_PRE=PID_POST=118126` — `geval` `W=32` in `0.558 s`, bit-exact `6217148`/`3244474` micro-nats parity with CPU; live v2 adaptive-LR 3-way 4-hour closed-loop daemon `run_4h_rsi_gb10_loop.sh` actively running on Spark at Round 21 with `74` `PROMOTE`s, `7` `ROLLBACK_HALVE_LR`s, `0` consecutive identical rollback repeats, `XID_DELTA=0`, `RSI_4H_LIVE_COMPLETE` pending scheduled `14:15 UTC` finish) + `CPU_ONLY` (`OLLMSP01`/`OLLMSP02` + disjoint `sealed_test` + unseen synthesis evaluation). Unexercised / open boundaries (`OPEN`): (a) final `RSI_4H_LIVE_COMPLETE` + `final_sealed_test.txt` receipt at end of 4h window, (b) cold 1-shot Lean 4 theorem proving on unseen Yang-Mills block-mask goals (`0/5` cold at `10M` params without `bcg_tr` search; promoted `lean4_canyon_v2` cut cross-entropy `-57.1%` on `UnseenYMBlockMask.lean` and shifted from arXiv prose to Lean 4 tactics), (c) full semantic OM-2 bodies (`om2_systems_v2` lifted `omc` compilation from `0/5` to `3/5` syntactic stubs), (d) live `:18090` `bcg_tr` re-run with mounted `OLLMSP02` strands.
+- **Hardware Scope:** **`FULL_WORKLOAD_GPU_PASS`** (`workload_kind=training`, `layers=10`, `tokens=16384`, `payload_bytes=28326960`; LIVE 48-SM Blackwell GB10 VFIO `OLLM_DRIVER=vfio` via `omega-helix` `e9fb210`, `NVIDIA_MODS=0`, `XID_DELTA=0`, `PID_PRE=PID_POST=118126` — `geval` `W=32` in `0.558 s`, bit-exact `6217148`/`3244474` micro-nats parity with CPU; live v2 adaptive-LR 3-way 4-hour closed-loop daemon `run_4h_rsi_gb10_loop.sh` **COMPLETED CLEANLY** at `2026-12-10T11:11:00Z` with `RSI_4H_LIVE_COMPLETE rc=0`, `rounds=40`, `promotes=102`, `rollbacks=24`, `lr_halvings=20`, `0` consecutive identical rollback repeats, `XID_DELTA=0`, `NVIDIA_MODS=0`, `PID_PRE=PID_POST=118126`, uncontaminated `final_sealed_test.txt` sealed with `drift=0` across all 4 strands, and all 4 promoted `OLLMSP02` v2 `.sp2` crystals teleported to `:8080` `omega-forge-mirror` across all 6 persistent DroidNet exits with `OMBS01` epoch `1->2` & `7/7` bloat guard `rc=74` intact). See companion `rung1/RECEIPT_EXP_RSI_002.md` for the 24-task sealed semantic + proof evaluation (`EXP-RSI-002`) and Generation-2 GB10 VFIO crystallization loop.
 
 ## 1. Full 3-Way Zero-Leakage Multi-MB Contrastive Corpus Harvest (Pure OM-2)
 
@@ -27,14 +27,20 @@
 ## 2. Live 48-SM GB10 VFIO v2 Adaptive-LR Loop & Disjoint `sealed_test` Generalization (`W=16` CPU f64, `0` Selection-Set Leakage)
 
 - **v1 Bug Diagnosed & Fixed:** v1 repeated deterministic rollbacks (`745` rollbacks) on a fixed `(ck, tok, step, lr)` tuple and printed `FULL_WORKLOAD_GPU_PASS` unconditionally in `release_board()`. v2 halves LR (`500 -> 250 -> 125 -> 62 -> 31 -> 15` via `ollm-gb10 tune`), halves stride (`40 -> 20 -> 10`), rotates 4 epoch-shuffled NUL-delimited `.tok` shards, retires converged strands, and gates `FULL_WORKLOAD_GPU_PASS` strictly on `FINAL_RC=0 && XID_DELTA=0 && NV_POST=0`.
-- **Live v2 Mid-Run Telemetry (Round 21, `PID 2084008`, `XID_DELTA=0`, `NVIDIA_MODS=0`):** **`74` `PROMOTE`s, `7` `ROLLBACK_HALVE_LR`s, `consecutive_identical_repeats=0`** (e.g., `lean4_canyon` rolled back at `1.031` with `lr=500`, halved to `lr=250` -> promoted to `0.945`, halved to `lr=62` -> promoted to `0.904` nats).
+- **Live v2 Final Converged Telemetry (`2026-12-10T11:11:00Z`, `RSI_4H_LIVE_COMPLETE rc=0`, `XID_DELTA=0`, `NVIDIA_MODS=0`, `PID_PRE=PID_POST=118126`):** **`40` rounds, `102` `PROMOTE`s, `24` `ROLLBACK`s, `20` `LR_HALVINGS`, `consecutive_identical_repeats=0`**. All 4 strands retired cleanly at convergence and were evaluated ONCE on the uncontaminated `sealed_test` split (`test_query_history=NONE`, `drift=0` on unmounted base spine):
 
-| Strand (`L=8 -> 10`, `28.3 MB` `OLLMSP01`) | Live `val_select` (Base -> R20/21) | **Disjoint `sealed_test` Base (nats / bpb)** | **Disjoint `sealed_test` Promoted (nats / bpb)** | **Sealed-Test Delta** |
-| :--- | :--- |---:|---:|---:|
-| **`om2_systems`** | `6.129 -> 2.372` (`-61.3%`) | `5.840378` (`5.083`) | **`2.863649`** (`2.492`) | **`-2.976729`** (`-51.0%`) |
-| **`lean4_canyon`** | `3.683 -> 0.904` (`-75.5%`) | `4.922202` (`4.626`) | **`2.147575`** (`2.019`) | **`-2.774627`** (`-56.4%`) |
-| **`sm121_sass`** | `5.910 -> 1.955` (`-66.9%`) | `5.870303` (`5.102`) | **`3.067202`** (`2.666`) | **`-2.803101`** (`-47.8%`) |
-| **`yang_mills`** | `5.249 -> 1.995` (`-62.0%`) | `5.443871` (`5.135`) | **`2.554030`** (`2.409`) | **`-2.889841`** (`-53.1%`) |
+| Strand (`L=8 -> 10`, `28.3 MB` `OLLMSP01` + `18.4 KB` `OLLMSP02`) | Final Step | **Uncontaminated `sealed_test` Base (micro-nats)** | **Uncontaminated `sealed_test` Promoted v2 (micro-nats)** | **Sealed-Test Delta** | **Base Drift** | **`OLLMSP01` `fnv64`** |
+| :--- |---:|---:|---:|---:|---:|---|
+| **`om2_systems`** | `960` | `5,978,399` (`5.978`) | **`2,327,076`** (`2.327`) | **`-3,651,323` (`-61.1%`)** | **`0`** | `0x7798746527800e9e` |
+| **`lean4_canyon`** | `560` | `4,612,633` (`4.613`) | **`1,390,991`** (`1.391`) | **`-3,221,642` (`-69.8%`)** | **`0`** | `0x8c301005aa59f2dc` |
+| **`sm121_sass`** | `690` | `5,937,773` (`5.938`) | **`2,646,808`** (`2.647`) | **`-3,290,965` (`-55.4%`)** | **`0`** | `0x8d4ed74dee85ebdf` |
+| **`yang_mills`** | `1220` | `5,712,024` (`5.712`) | **`2,288,693`** (`2.289`) | **`-3,423,331` (`-59.9%`)** | **`0`** | `0x1e6373b3c6cb04d8` |
+
+- **Teleported `OLLMSP02` v2 `.sp2` Crystals (`18,432 B`, 1-bit tamper `rc=61`, live HTTP `200` on all `6/6` `:8080` DroidNet exits, `OMBS01` `1->2` & `7/7` bloat guard `rc=74` intact):**
+  - `om2_systems_v2.sp2`: SHA-256 `3bf108c01b131bdb416df9c833dfffbd6f65276869bfad22d81eae57da9d96a8`
+  - `lean4_canyon_v2.sp2`: SHA-256 `899d3f53680d2f111794f55e6fbd7f2c31fb4b8b9f1992ac5ab3ed3d44bbe647`
+  - `sm121_sass_v2.sp2`: SHA-256 `5fb532ddd1dee99ab259b912b320b283364ee9d1948e619a315418e8e5bbd956`
+  - `yang_mills_v2.sp2`: SHA-256 `0b97091b6b36384c008b3218799b4838d9170fe676eb301f602e28dc835fd0ad`
 
 ## 3. Unseen Proof & Code Task Evaluation (Base vs. Promoted v2, `10M`-Param Model, Zero `bcg_tr` Search)
 

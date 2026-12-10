@@ -1,0 +1,6 @@
+# mode	args	stdin_hex	expect_exit	expect_stdout
+stdin	-	-	0	0
+stdin	-	00	0	0
+stdin	-	01	0	7
+stdin	-	313233343536373839	0	244
+stdin	-	deadbeef	0	202

@@ -1,0 +1,6 @@
+# mode	args	stdin_hex	expect_exit	expect_stdout
+args	5 0 1	-	0	0
+args	5 0 13	-	0	1
+args	2 10 1000	-	0	24
+args	7 128 1000000007	-	0	692745742
+args	123456789 987654321 1000000007	-	0	652541198

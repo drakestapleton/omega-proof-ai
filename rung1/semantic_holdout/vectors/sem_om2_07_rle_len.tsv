@@ -1,0 +1,6 @@
+# mode	args	stdin_hex	expect_exit	expect_stdout
+stdin	-	-	0	0
+stdin	-	61	0	1
+stdin	-	61616161	0	1
+stdin	-	61616162626363636364	0	4
+stdin	-	00ff00ff00	0	5
