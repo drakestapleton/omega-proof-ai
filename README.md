@@ -2,15 +2,17 @@
 
 # omega-proof-ai
 
-**Proof-Grounded Math & Code AI — Live Compiler- & Lean-4-Guided Decoding (`BCG-TR`) + Universal 3-Repo Lean 4 Proof-Understanding Suite**
+**Loop 1: Closed-Loop Verifiable-Reward RSI & Compiler/Prover-Guided Decoding (`BCG-TR`) + Universal 3-Repo Lean 4 Proof-Understanding Suite**
 
-> **Zero-Ask Open Source:** Nothing for sale. No login, no account, no telemetry, no cookies, no C/GCC, and no CUDA toolkit. Every verifier, proof law, pure seeded Omega (`OM-2`) binary, and zero-leakage audit runs offline on your own machine.
+> **Machine-Native Habitat, Zero-Ask Open Source:** Nothing for sale. No SaaS APIs, no academic preprint-waiting, no login, no telemetry, no cookies, no C/GCC, and no CUDA toolkit. Every verifier, proof law, pure seeded Omega (`OM-2`) binary, and zero-leakage audit runs offline on your own silicon.
 
 ## What This Unlocks for You
 
 Ordinary AI coding and math assistants generate one token at a time from left to right and hope for the best. If they make a bad type choice on line 3 or slip a `sorry` into a Lean 4 proof, they keep plowing forward until the whole file collapses — like a builder pouring a roof before checking whether the foundation is square.
 
-**`omega-proof-ai`** replaces blind single-pass guessing with a **compiler- and theorem-prover-in-the-loop engine** paired with an honest **3-repository Lean 4 proof-understanding suite**:
+**`omega-proof-ai`** is the **closed-loop verifiable-reward RSI engine** for an AlphaZero-style deterministic self-play habitat on bare silicon. It turns verified `(spec/contract -> .om -> binary/SASS telemetry -> Lean 4 -> killed neg_ctrl_* mutants)` tuples from [`omega-principia`](https://interplane.io/drakestapleton/omega-principia) into **compounding local Spark capability** — pairing compiler- and theorem-prover-in-the-loop decoding with an honest **3-repository Lean 4 proof-understanding suite**:
+
+- **Non-Negotiable Epistemic Floor:** `0 sorry`, `0 native_decide`, `-DwarningAsError=true`, standard core axioms (`[propext, Classical.choice, Quot.sound]`), mandatory load-bearing `neg_ctrl_*` broken-model negative controls & mutation kills, multi-node bit-exact parity, `XID_DELTA=0` on live GB10 silicon, and explicit `OPEN` / `NOT_RUN` / `NOT_QUALIFIED` boundaries.
 
 1. **BCG-TR Live Compiler- & Lean-4-Guided Decoding** — [DOI 10.5281/zenodo.24755073](https://zenodo.org/records/24755073): A standalone `54,936-byte` static Linux AArch64 pure seeded `OM-2` CLI (`bcg_tr/src/bcg_tr.om`) that talks to any OpenAI-compatible `/v1/chat/completions` server, compiles every candidate through live `omc` or Lean 4, runs compiled binaries to check actual runtime behavior, blocks repeated dead ends with an FNV-1a cycle guard, and enforces a 3-tier monotone Lyapunov energy guard so candidate quality can never move backward. On live 35B `q36-35b` (`FULL_WORKLOAD_GPU_PASS`, `workload_kind=transformer`, `layers=40`, `payload_bytes=34700000000`, `XID_DELTA=0`), `BCG-TR` lifted verified passes **`3.00×`** on strict `OM-2` (`2/64 -> 6/64`), **`1.33×`** on Lean 4 (`9/32 -> 12/32`), and **`1.64×`** overall (`11/96 -> 18/96`) with **`0/96` Lyapunov regressions** and **`0/96` autoregressive wins**.
 2. **Universal 3-Repository Lean 4 Proof-Understanding Suite:** One zero-dependency proof-indexing, branch-disjoint leakage-audit, and Lean 4 kernel verification harness (`omega_proof_explainer.py`) plus reproducible corpora, proof maps, pure-`OM-2` worked examples, and honest evaluation reports across three frontier formal-mathematics repositories (`6,606` `.lean` files and `103,949` declarations indexed on DGX Spark):

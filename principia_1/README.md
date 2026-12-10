@@ -1,8 +1,10 @@
-# Omega-Principia-1: Unified 7-Strand Zero-Forgetting Proof & Physics Pipeline
+# Omega-Principia-1: Unified 7-Strand Zero-Forgetting Closed-Loop RSI & Proof Pipeline
 
 ## What This Unlocks for You
 
-Instead of training separate, brittle AI models that overwrite earlier knowledge every time you add a new theorem library or collider dataset, **Omega-Principia-1** freezes one base spine (`q36-35b` / `OLLMCK03` base) and mounts **7 orthogonal, hot-swappable `OLLMSP01`/`OLLMSP02` strands** behind a deterministic pure seeded Omega (`OM-2`) **MR-MoE router** and **BCG-TR live compiler/Lean monotone Lyapunov gate**. Unmounting a strand restores the base spine with **`0.000000` nats retention delta** (`0` micro-nats drift), while weaving all 7 strands simultaneously improves held-out loss across mathematics, physics, and pure-OM-2/SM121 engineering.
+Instead of training brittle monolithic models that overwrite earlier proofs every time a new theorem library or collider dataset lands — or waiting on external APIs and academic publication queues — **Omega-Principia-1** turns verified `(spec/contract -> .om -> binary/SASS telemetry -> Lean 4 -> killed neg_ctrl_* mutants)` tuples into **compounding local Spark capability**. It freezes one base spine (`q36-35b` / `OLLMCK03` base) and mounts **7 orthogonal, hot-swappable `OLLMSP01`/`OLLMSP02` strands** behind a deterministic pure seeded Omega (`OM-2`) **MR-MoE router** and **BCG-TR live compiler/Lean monotone Lyapunov gate**. Unmounting a strand restores the base spine with **`0.000000` nats retention delta** (`0` micro-nats drift), while weaving all 7 strands simultaneously improves held-out loss across mathematics, physics, and pure-OM-2/SM121 engineering.
+
+- **Non-Negotiable Epistemic Floor:** `0 sorry`, `0 native_decide`, `-DwarningAsError=true`, standard core axioms (`[propext, Classical.choice, Quot.sound]`), mandatory load-bearing negative controls & mutation kills (`rc=11..14`), bit-exact cross-node parity, `XID_DELTA=0` on live GB10 silicon, and explicit `OPEN` / `NOT_RUN` / `NOT_QUALIFIED` boundaries (full 7-strand GB10 crystallization remains `NOT_RUN` below).
 
 ## 7-Strand Unified Manifest (`digest=0xeb60238704e2eb6c`)
 
