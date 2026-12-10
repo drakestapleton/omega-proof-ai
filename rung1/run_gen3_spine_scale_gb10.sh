@@ -54,7 +54,9 @@ in_wave3_yield_window() {
 }
 
 get_ckpt_step() {
-  python3 -c 'import struct,sys; f=open(sys.argv[1],"rb"); b=f.read(128); print(struct.unpack("<Q",b[72:80])[0])' "$1" 2>/dev/null || echo 200
+  local s
+  s="$(od -An -j72 -N8 -tu8 "$1" 2>/dev/null | tr -d ' \n' || true)"
+  printf '%s\n' "${s:-200}"
 }
 
 parse_e() { echo "$1" | awk '/^E / {print $4; exit}'; }
@@ -96,10 +98,10 @@ while [ "$CUR_STEP" -lt "$TOTAL_STEPS" ]; do
     continue
   fi
 
-  # 3. Acquire P2 lease via omdrv_lease_broker (--live-sysfs thermal & VRAM guard)
+  # 3. Acquire P2 lease via omdrv_lease_broker (--live-sysfs thermal & VRAM guard; 120s TTL covers 55-67s round)
   NOW_MS="$(( $(date +%s) * 1000 ))"
   set +e
-  P2_GRANT="$("$BRK" acquire "$BSTATE" 2 "$HOLDER_ID" "$NOW_MS" 30000 1048576 4096 --live-sysfs 2>&1)"
+  P2_GRANT="$("$BRK" acquire "$BSTATE" 2 "$HOLDER_ID" "$NOW_MS" 120000 1048576 4096 --live-sysfs 2>&1)"
   GRC=$?
   set -e
   if [ "$GRC" -ne 0 ]; then
@@ -138,7 +140,13 @@ while [ "$CUR_STEP" -lt "$TOTAL_STEPS" ]; do
     SCOPE="FULL_WORKLOAD_GPU_PASS"
   fi
   echo "$(date -u +%FT%TZ) | RELEASE | gen3-156m-p2-r${ROUND} | Gen-3 P2 round ${ROUND} (${CUR_STEP}->${NEXT_STEP}) done (trc=$TRC vrc=$VRC dur=${DUR_MS}ms). PID_PRE=$PID_PRE PID_POST=$PID_POST NVIDIA_MODS=$NV_POST XID_DELTA=$XID_DELTA scope=$SCOPE" >> "$BOARD"
-  [ -n "$P2_TOK" ] && "$BRK" release "$BSTATE" "$HOLDER_ID" "$P2_TOK" >/dev/null 2>&1 || true
+  if [ -n "$P2_TOK" ]; then
+    set +e
+    "$BRK" release "$BSTATE" "$HOLDER_ID" "$P2_TOK" >/dev/null 2>&1
+    RRC=$?
+    set -e
+    [ "$RRC" -ne 0 ] && echo "$(date -u +%FT%TZ) WARN_BROKER_RELEASE round=$ROUND tok=$P2_TOK rc=$RRC"
+  fi
 
   if [ "$SCOPE" != "FULL_WORKLOAD_GPU_PASS" ]; then
     echo "$(date -u +%FT%TZ) ROUND_FAIL round=$ROUND trc=$TRC vrc=$VRC xid=$XID_DELTA nv=$NV_POST restoring best.ck"
