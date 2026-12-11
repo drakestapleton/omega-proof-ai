@@ -93,4 +93,22 @@
   - `OM2_COLD_COMPILE=0/12`, `OM2_COLD_PASS=0/12`, `OM2_BCG_COMPILE=0/12`, `OM2_BCG_PASS=0/12` (`vec=0/63`).
   - `LEAN_COLD_PASS=0/12`, `LEAN_BCG_PASS=0/12`.
   - **`BENCH165_COMPILE=4/165`**, `BENCH165_PASS=0/165` (`BENCH165_WRONG=4`).
-  - **Honest Finding:** Safe 25-step BF16 SFT on live GB10 VFIO (`PID 77456`) eliminated the `trc=84` semaphore wedge (`8/8` rounds `trc=0, vrc=0, XID_DELTA=0`), reduced OOD `sft_val` energy by `-20.9%` (`1,924,935 -> 1,523,204`), and lifted `bench165` compile rate from `0` to `4/165`, while exact semantic pass on the `24`-task sealed `EXP-RSI-003` holdout and `bench165` remains `0` at `155.5M` physical parameters after 200 SFT steps (honestly recorded without inflating stubs).
+  - **Honest Finding:** Safe 25-step BF16 SFT on live GB10 VFIO (`PID 77456`) eliminated the `trc=84` semaphore wedge (`8/8` rounds `trc=0, vrc=0, XID_DELTA=0`), reduced OOD `sft_val` energy by `-20.9%` (`1,924,935 -> 1,523,204`), and lifted `bench165` compile rate from `0` to `4/165`, while exact semantic pass on the `24`-task sealed `EXP-RSI-003` holdout and `bench165` remained `0` under epoch-numbered `sft_v1` (`rot_2001_2200` `_ep_` token pollution + `50/50` dilution).
+
+## 6. Clean Zero-Epoch-Noise `sft_v2` Breakthrough: `0/12 -> 3/12` Sealed Lean 4.36.0 & `16/165` `bench165` Compile (`2026-12-11`, `FULL_WORKLOAD_GPU_PASS`)
+
+- **Execution Window (UTC):** `2026-12-11T10:37:14Z -> 11:45:16Z` (`sft_v2/run_gen3_sft_v2_gb10.sh`, `sft_v2_train.tok`, `stride=25`, `max_rounds=8`, `lr_micro=50 -> 8`, `T=256`-safe eval `max_tokens=200/96`, `top_p=0.9`, `exit=0`).
+- **Root-Cause Diagnosis & Clean `sft_v2` Corpus (`4/4` Leak Audits `CLEAN`):**
+  - Inspecting `post_sft_v1` raw outputs exposed `_ep_ep_ep...` greedy repetition loops caused by `rot_2001_2200` epoch-numbered identifiers drowning out the `28` clean handcrafted pairs (`1.3%`) plus `ctx=512` generation overflowing the `T=256` trained context.
+  - Built a clean, non-epoch-polluted pure-SFT corpus (`sft_v2_train.txt`, `3,056` pairs, `1,654,296 B`, `934,200` tokens): **`238/238`** Lean 4.36.0 (`-DwarningAsError=true`) verified tactic-family pairs + **`44/44`** `omc` + vector-verified canonical OM-2 pairs + `28` verified handcrafted pairs.
+  - **Pairwise `principia1_leak_audit` (`4/4 CLEAN`, `collisions=0`):** Verified `status=CLEAN` against `sft_val.txt` (`117` lines), `om2_semantic_12.tsv` (`13` lines), `lean_semantic_12.tsv` (`13` lines), and full `semantic_holdout` bundle (`160` lines).
+- **Hardware Scope:** **`FULL_WORKLOAD_GPU_PASS`** (`workload_kind=training`, `layers=12`, `tokens=8192`, `payload_bytes=3731447808`, `model=155M-OLLMCK03-NP2`; LIVE 48-SM Blackwell GB10 VFIO `OLLM_DRIVER=vfio`, `PID_PRE=PID_POST=56371`, **`NVIDIA_MODS=0`**, **`XID_DELTA=0`** across all `8/8` rounds, `0` VFIO wedges).
+- **8-Round Live GB10 BF16 `sft_v2` Trajectory (`sft_v2_rounds.tsv`):**
+  - Promoted cleanly under `OMCB01` (`R1: 1,655,150`, `R3: 1,622,106`, `R5: 1,620,607`, **`R6: 1,619,941`**, `bpb=1.281998`, `-15.8%` vs. baseline `1,924,935`, `sft_best.ck` `SHA-256 a34f66ec56f7db4b0af12171c583941a28f19e2036f577d337e812b97234bf6c`); safely rolled back `R2/R4/R7/R8` (`cb_rc=10`, `lr: 50 -> 25 -> 12 -> 8`).
+- **Post-`sft_v2` Sealed `EXP-RSI-003` & `bench165` Breakthrough (`post_sft_v2`, `manifest=26/26_OK`, `0%` GPU):**
+  - **Sealed Lean 4.36.0 (`EXP-RSI-003`, `BCG-TR` 4-iter):** **`3/12` PASS (`0/12 -> 3/12`)** — independently re-verified with `lean -DwarningAsError=true` (`0 sorry`, `0 native_decide`):
+    1. `sem_lean_05_ombn01_escrow_conservation_SOLVED.lean` (`PASS`)
+    2. `sem_lean_06_ombn01_quorum_majority_SOLVED.lean` (`PASS`)
+    3. `sem_lean_10_omgw01_mtu_fit_SOLVED.lean` (`PASS`)
+  - **`bench165` OM-2 Compile Rate:** **`16/165` compile** (`4.0x` lift over `sft_v1`'s `4/165`; `0/165` exact pass).
+  - **Honest Remaining Boundary:** Sealed `EXP-RSI-003` multi-vector OM-2 I/O synthesis (`om2_cold=0/12`, `om2_bcg=0/12`, `0/63` vecs) and Lean 4 cold greedy (`0/12`) remain open at `155.5M` physical parameters (`T=256`).
