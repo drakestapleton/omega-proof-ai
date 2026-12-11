@@ -57,11 +57,11 @@
     - **Shard 2 Round 1 (`s2_step=50` / cumulative `950`, `88.8 s`, `FULL_WORKLOAD_GPU_PASS`, `XID_DELTA=0`, `NVIDIA_MODS=0`, `PID 254889`):** `gen3_val = 1,965,023` (`1.091 bpb`, **`RSI_CB_PROMOTE` past `step=900` plateau**), **`val_lean = 4,276,591`** (**`-352,306` / `-7.6%` drop in 50 steps**), `val_om2 = 2,336,323` (`SHA 4417cc48...624f`).
   - **72-Hour Continuous Soak (`PID 1795721`, `OPEN`):** Verified at `3h 51m` (`elapsed=13872s`, `ticks=47`, `down=0/6`, `52.7 °C`, `nv=0`, `xid=0`, **`OMTM01_VERIFY_OK records=47 alerts=0`**).
 
-## 4. Post-Reboot `trc=84 -> trc=75` Forensics & Zero-Leakage `sft_v1` Preparation (`2026-12-11`, `CPU_ONLY` / GPU `NOT_RUN` — `BLOCKED`)
+## 4. Post-Reboot `trc=84 -> trc=75` Forensics & Zero-Leakage `sft_v1` Preparation (`2026-12-11`, `CPU_ONLY` — Superseded by Section 5 Live GB10 Execution)
 
 - **Hardware Scope:**
   - **Root-Cause Forensics & `sft_v1` Corpus Assembly / Verification / Tokenization:** **`CPU_ONLY`** (`0%` GB10; verified on DGX Spark Grace ARM64 CPU without touching `/dev/vfio/*`, `ck/best.ck`, or `overnight_20261210/`).
-  - **Live GB10 BF16 SFT Pass (`run_gen3_sft_gb10.sh`):** **`NOT_RUN`** (**`BLOCKED`** by `gb10-vfio-guard --check-only` returning `GB10_VFIO_GUARD: BLOCKED reason=pre_tv_nonzero rc=77` + active peer `BOARD.md` claim `omega-router-b8-verify`; no unilateral reboot issued while sibling agents are active).
+  - **Live GB10 BF16 SFT Pass (`run_gen3_sft_gb10.sh`):** Originally held during the `07:11Z` `pre_tv_nonzero` (`rc=77`) wedge; **subsequently executed live to completion in Section 5 below (`2026-12-11T08:41:44Z -> 09:50:51Z`, `FULL_WORKLOAD_GPU_PASS`, `XID_DELTA=0`)** after clean VFIO recovery (`PID 77456`).
 - **Root Cause of `06:43Z` `trc=75` Failure (`overnight_20261210/logs/supervisor_overnight.log`):**
   - Pretraining promoted `best.ck` (`46a4b69657d939cebb47716e1f6305c35f3feb7fba7dae8e6599776a9a1cee84`, `step=400`, `val=1,758,185` / `0.976 bpb`, `val_om2=2,331,290`, `val_lean=3,627,440`).
   - On BOTH `2026-12-11T06:01:47Z` (pre-reboot) and `2026-12-11T06:42:01Z` (post-reboot, `PID 47773`), the second back-to-back 50-step BF16 round (`gen3-ov-s5-r2`) timed out mid-round inside `omega-helix/native/gpu/gg.om` (`ggdie 121`, `gkbsub` `nvstage 42`, `nverr=-110` `ETIMEDOUT`, `trc=84`) after completing `18,111` and `14,934` kernel launches (`~30–36` steps into the 50-step burst, `NVIDIA_MODS=0`, `XID_DELTA=0`).
@@ -76,3 +76,21 @@
 - **Guarded SFT Runner & KV-Cached Evaluator (`rung1/run_gen3_sft_gb10.sh`):**
   - Enforces `gb10-vfio-guard --check-only` before start and every round (live-tested on Spark: aborted cleanly with `GUARD_CHECK_RC=77`), uses safe `25`-step BF16 strides (`~12.5k` launches) + `15 s` cooldown + `78 °C -> < 76 °C` thermal guard + `P2` lease + `OMCB01` + halt-on-first-GPU-fail, never mutates `ck/best.ck`, and runs `8`-worker KV-cached `ollm-gb10 serve` (`ctx=512`, `stop: ["### END"]`) for `EXP-RSI-003` + `bench165`.
   - **72-Hour Continuous Soak (`~/work/rung5_soak/`):** Intentionally held (not restarted) per operator directive while sibling agents work on Spark (`189/189` ticks `OMTM01_VERIFY_OK`, `alerts=0` prior to Spark reboot).
+
+## 5. Live 48-SM GB10 BF16 `sft_v1` Run + Post-SFT `EXP-RSI-003` & `bench165` Evaluation (`2026-12-11`, `FULL_WORKLOAD_GPU_PASS`)
+
+- **Execution Window (UTC):** `2026-12-11T08:41:44Z -> 09:50:51Z` (`run_gen3_sft_gb10.sh`, `sft_train_mix50.tok`, `stride=25`, `max_rounds=8`, `lr_micro=40 -> 8`, `status=COMPLETE post_sft_v1`, `exit=0`).
+- **Hardware Scope:** **`FULL_WORKLOAD_GPU_PASS`** (`workload_kind=training`, `layers=12`, `tokens=8192`, `payload_bytes=3731447808`, `model=155M-OLLMCK03-NP2`; LIVE 48-SM Blackwell GB10 VFIO `OLLM_DRIVER=vfio`, `PID_PRE=PID_POST=77456`, **`NVIDIA_MODS=0`**, **`XID_DELTA=0`**, `gb10-vfio-guard=HEALTHY pre_tv=0` across all 8 rounds, `0` VFIO wedges).
+- **8-Round Live GB10 BF16 SFT Trajectory Under `P2` Lease + `OMCB01` Circuit Breaker (`sft_v1_rounds.tsv`):**
+  - **Baseline (`round=0`, `src=ck/best.ck`, `SHA 46a4b696...1cee84`):** `sft_val = 1,924,935` (`bpb = 1.523366`).
+  - **Round 1 (`step=25`, `lr=40`, `90.5 s`):** `sft_val = 1,678,261` (`1.328 bpb`), `gen3_val = 1,768,854`, `val_om2 = 2,345,698`, `val_lean = 3,625,431` -> **`RSI_CB_PROMOTE` (`cb_rc=0`)**.
+  - **Round 2 (`step=50`, `lr=40`, `90.3 s`):** `sft_val = 1,538,254` (`1.217 bpb`), `gen3_val = 1,792,115` -> **`RSI_CB_PROMOTE` (`cb_rc=0`)**.
+  - **Round 3 (`step=75`, `lr=40`, `90.3 s`):** `sft_val = 1,535,283` (`1.215 bpb`), `gen3_val = 1,816,767` -> **`RSI_CB_PROMOTE` (`cb_rc=0`)**.
+  - **Round 4 (`step=100`, `lr=40`, `90.4 s`):** `sft_val = 1,555,927` (`1.231 bpb`) -> **`RSI_CB_ROLLBACK` (`cb_rc=10`, `lr -> 20`)**.
+  - **Round 5 (`step=25`, `lr=20`, `90.3 s`):** **`sft_val = 1,523,204` (`bpb = 1.205442`, `-20.9%` vs. baseline)**, `gen3_val = 1,817,621`, `val_om2 = 2,379,240`, `val_lean = 3,701,749` -> **`RSI_CB_PROMOTE` (`cb_rc=0`, `sft_best.ck` `SHA-256 a29bf6606a9bb8fb2e065e820ccd7415abd0c220965b771a72f5dfafda9c998a`)**.
+  - **Rounds 6–8 (`lr=20 -> 10 -> 8`, `90.3–90.4 s` each):** `sft_val = 1,532,721 / 1,528,905 / 1,526,778` -> `OMCB01` safely rolled back all 3 (`cb_rc=10`), preserving `sft_best.ck` (`1,523,204`) with `XID_DELTA=0` and `NVIDIA_MODS=0` on every round.
+- **Post-SFT Sealed `EXP-RSI-003` & `bench165` Evaluation (`post_sft_v1`, `8` KV-Cached CPU Workers `ports=18950..18957`, `manifest=26/26_OK`, `0%` GPU):**
+  - `OM2_COLD_COMPILE=0/12`, `OM2_COLD_PASS=0/12`, `OM2_BCG_COMPILE=0/12`, `OM2_BCG_PASS=0/12` (`vec=0/63`).
+  - `LEAN_COLD_PASS=0/12`, `LEAN_BCG_PASS=0/12`.
+  - **`BENCH165_COMPILE=4/165`**, `BENCH165_PASS=0/165` (`BENCH165_WRONG=4`).
+  - **Honest Finding:** Safe 25-step BF16 SFT on live GB10 VFIO (`PID 77456`) eliminated the `trc=84` semaphore wedge (`8/8` rounds `trc=0, vrc=0, XID_DELTA=0`), reduced OOD `sft_val` energy by `-20.9%` (`1,924,935 -> 1,523,204`), and lifted `bench165` compile rate from `0` to `4/165`, while exact semantic pass on the `24`-task sealed `EXP-RSI-003` holdout and `bench165` remains `0` at `155.5M` physical parameters after 200 SFT steps (honestly recorded without inflating stubs).
