@@ -1,0 +1,9 @@
+'RsiBreakerCoreLifted.omir_identity_bound' does not depend on any axioms
+'RsiBreakerCoreLifted.cb_valid_energy_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RsiBreakerCoreLifted.cb_safety_code_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RsiBreakerCoreLifted.cb_decide_cand_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RsiBreakerCoreLifted.cb_anchor_code_refuses_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RsiBreakerCoreLifted.cb_promo_ratio_safe_and_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RsiBreakerCoreLifted.neg_ctrl_nan_never_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RsiBreakerCoreLifted.neg_ctrl_drift_never_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RsiBreakerCoreLifted.neg_ctrl_anchor_breach_never_promotes' depends on axioms: [propext, Classical.choice, Quot.sound]

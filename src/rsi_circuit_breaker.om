@@ -331,12 +331,7 @@ fn set_path_from_text s view uchar * to void
 end
 
 fn promo_ratio_milli to ulong
-  wr = get gFields 4
-  if eq wr 0
-    ret 0
-  end
-  wp = get gFields 5
-  ret div mul wp 1000 wr
+  ret cb_promo_ratio get gFields 5 get gFields 4
 end
 
 fn print_trip rsn view uchar * act view uchar * quiet ulong to void
@@ -454,19 +449,22 @@ fn do_step candE ulong isNan ulong driftU6 ulong entM ulong quiet ulong to int
     ret step_freeze tRsnFroz tActInject RC_FREEZE quiet
   end
   put gFields 4 add get gFields 4 1
-  if or ne isNan 0 or eq candE 0 ge candE SENTINEL_E
-    ret step_freeze tRsnNan tActFreeze RC_SAFETY quiet
-  end
-  if gt driftU6 0
-    put gFields 2 driftU6
-    ret step_freeze tRsnDrift tActFreeze RC_SAFETY quiet
-  end
-  if lt entM get gFields 6
+  ve = cb_valid_energy candE isNan SENTINEL_E
+  sc = cb_safety_code ulong 0 ve driftU6 entM get gFields 6
+  if ne sc ulong 0
+    if eq ve ulong 0
+      ret step_freeze tRsnNan tActFreeze RC_SAFETY quiet
+    end
+    if gt driftU6 0
+      put gFields 2 driftU6
+      ret step_freeze tRsnDrift tActFreeze RC_SAFETY quiet
+    end
     ret step_freeze tRsnEnt tActInject RC_FREEZE quiet
   end
   lastE = get gFields 0
   ancE = get gFields 1
-  if and lt candE lastE le candE ancE
+  dec = cb_decide_cand candE lastE ancE get gFields 3 get gFields 7
+  if eq dec ulong 0
     put gFields 0 candE
     put gFields 2 ulong 0
     put gFields 3 ulong 0
@@ -504,10 +502,11 @@ fn do_check_anchor sealedE ulong badNum ulong quiet ulong to int
     end
     ret rc
   end
-  if or ne badNum 0 or eq sealedE 0 ge sealedE SENTINEL_E
-    ret step_freeze tRsnNan tActFreeze RC_SAFETY quiet
-  end
-  if gt sealedE get gFields 1
+  ac = cb_anchor_code sealedE badNum get gFields 1 SENTINEL_E
+  if ne ac ulong 0
+    if eq cb_valid_energy sealedE badNum SENTINEL_E ulong 0
+      ret step_freeze tRsnNan tActFreeze RC_SAFETY quiet
+    end
     ret step_freeze tRsnAnchor tActFreeze RC_SAFETY quiet
   end
   ret 0
