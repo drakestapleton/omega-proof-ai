@@ -1,0 +1,8 @@
+'RSI004.undo' does not depend on any axioms
+'RSI004.undoAll' depends on axioms: [Quot.sound]
+'RSI004.margin' depends on axioms: [propext, Quot.sound]
+'RSI004.strictFloor' depends on axioms: [propext, Quot.sound]
+'RSI004.allRequired' depends on axioms: [propext]
+'RSI004.rivalAlone' does not depend on any axioms
+'RSI004.noTransfer' depends on axioms: [propext]
+'RSI004.positive' does not depend on any axioms

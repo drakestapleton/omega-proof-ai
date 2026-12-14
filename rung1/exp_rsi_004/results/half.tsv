@@ -1,0 +1,70 @@
+EXP-RSI-004	operator-panel	full-prefix	prior-queries=1	row=1178	alpha_millionths=9154964
+EDIT_OK 1178 37d733b7430a54cb5f6cd170309dc19f00c554707fabd512a54963abd3fbdfaf
+artifact	base_fnv	edit_fnv	changed_bytes
+row1178	7ee8f2b527028e57	cb96a6cb2e364b6b	3070
+rollback	all_bytes_equal=1
+prompt	group_index_encoded_used	0	0	26	26
+greedy	group_index_edited_ids_sentinel4096_word	0	0	0	10	362	284	97	714	0
+greedy	group_index_edited_ids_sentinel4096_word	0	0	1	10	362	284	97	714	0
+prompt	group_index_encoded_used	1	0	19	19
+greedy	group_index_edited_ids_sentinel4096_word	1	0	0	10	362	773	269	880	0
+greedy	group_index_edited_ids_sentinel4096_word	1	0	1	10	362	773	269	880	0
+prompt	group_index_encoded_used	2	0	22	22
+prompt	group_index_encoded_used	0	1	23	23
+greedy	group_index_edited_ids_sentinel4096_word	0	1	0	10	362	263	1667	44	0
+greedy	group_index_edited_ids_sentinel4096_word	0	1	1	10	362	263	1667	44	0
+prompt	group_index_encoded_used	1	1	20	20
+greedy	group_index_edited_ids_sentinel4096_word	1	1	0	10	362	263	1667	44	0
+greedy	group_index_edited_ids_sentinel4096_word	1	1	1	10	362	263	1667	44	0
+prompt	group_index_encoded_used	2	1	16	16
+prompt	group_index_encoded_used	0	2	21	21
+greedy	group_index_edited_ids_sentinel4096_word	0	2	0	10	362	773	269	1490	0
+greedy	group_index_edited_ids_sentinel4096_word	0	2	1	10	362	773	269	1490	0
+prompt	group_index_encoded_used	1	2	17	17
+greedy	group_index_edited_ids_sentinel4096_word	1	2	0	10	362	263	307	259	0
+greedy	group_index_edited_ids_sentinel4096_word	1	2	1	10	362	263	307	259	0
+prompt	group_index_encoded_used	2	2	16	16
+prompt	group_index_encoded_used	0	3	27	27
+greedy	group_index_edited_ids_sentinel4096_word	0	3	0	10	119	599	794	44	0
+greedy	group_index_edited_ids_sentinel4096_word	0	3	1	10	119	599	794	44	0
+prompt	group_index_encoded_used	1	3	21	21
+greedy	group_index_edited_ids_sentinel4096_word	1	3	0	10	362	910	2737	44	0
+greedy	group_index_edited_ids_sentinel4096_word	1	3	1	10	362	910	2737	44	0
+prompt	group_index_encoded_used	2	3	22	22
+prompt	group_index_encoded_used	0	4	22	22
+greedy	group_index_edited_ids_sentinel4096_word	0	4	0	10	362	263	1667	44	0
+greedy	group_index_edited_ids_sentinel4096_word	0	4	1	10	362	263	1667	44	0
+prompt	group_index_encoded_used	1	4	19	19
+greedy	group_index_edited_ids_sentinel4096_word	1	4	0	10	362	263	1667	44	0
+greedy	group_index_edited_ids_sentinel4096_word	1	4	1	10	362	263	1667	44	0
+prompt	group_index_encoded_used	2	4	33	33
+prompt	group_index_encoded_used	0	5	22	22
+greedy	group_index_edited_ids_sentinel4096_word	0	5	0	10	119	599	794	44	0
+greedy	group_index_edited_ids_sentinel4096_word	0	5	1	47	47	47	47	47	0
+prompt	group_index_encoded_used	1	5	23	23
+greedy	group_index_edited_ids_sentinel4096_word	1	5	0	10	362	313	516	269	0
+greedy	group_index_edited_ids_sentinel4096_word	1	5	1	10	362	3086	273	39	0
+prompt	group_index_encoded_used	2	5	19	19
+prompt	group_index_encoded_used	0	6	23	23
+greedy	group_index_edited_ids_sentinel4096_word	0	6	0	10	119	257	112	45	0
+greedy	group_index_edited_ids_sentinel4096_word	0	6	1	10	119	257	112	45	0
+prompt	group_index_encoded_used	1	6	23	23
+greedy	group_index_edited_ids_sentinel4096_word	1	6	0	10	362	263	307	259	0
+greedy	group_index_edited_ids_sentinel4096_word	1	6	1	10	362	263	307	259	0
+prompt	group_index_encoded_used	2	6	18	18
+prompt	group_index_encoded_used	0	7	22	22
+greedy	group_index_edited_ids_sentinel4096_word	0	7	0	10	362	110	44	262	0
+greedy	group_index_edited_ids_sentinel4096_word	0	7	1	10	362	110	44	262	0
+prompt	group_index_encoded_used	1	7	22	22
+greedy	group_index_edited_ids_sentinel4096_word	1	7	0	10	362	773	269	284	0
+greedy	group_index_edited_ids_sentinel4096_word	1	7	1	10	362	773	269	284	0
+prompt	group_index_encoded_used	2	7	22	22
+words	group_n_before_after_gain_loss	0	8	0	0	0	0
+words	group_n_before_after_gain_loss	1	8	0	0	0	0
+delta_add_milli	2839
+controls	residual_bit_equal_top1_equal_n	8	8	8
+kind	contrast	n	rival_before	rival_after	rival_gain	rival_loss	token_before	token_after	token_gain	token_loss	status
+panel	reduce_add	8	0	1	1	0	0	0	0	0	REJECTED
+panel	reduce_mul	8	8	8	0	0	0	0	0	0	INSUFFICIENT_EVIDENCE
+panel	reduce_combined	16	8	9	1	0	0	0	0	0	REJECTED
+EXP-RSI-004_END	REJECTED	eligible=0	promotions=0

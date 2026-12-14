@@ -1,0 +1,6 @@
+record_type	slug_or_src	kind_or_dst	rel_or_title	x_or_weight	y_or_gauge	z_evid	t_causal	epistemic_state	disposition	sha256_or_metric	provenance	claim_disposition	comp_class
+NODE	conductor:rank1-row27	cortex-circuit	Older measurement	0	0	2	11	MEASURED	ACTIVE	fixture=1	fixture:old	SUPPORTED	Dormant
+NODE	conductor:rank1-row1178	cortex-circuit	Eligible replay	0	0	2	12	MEASURED	ACTIVE	fixture=2	fixture:pick	SUPPORTED	Dormant
+NODE	conductor:rank1-row42	cortex-circuit	Not confirmed	0	0	2	13	MEASURED	ACTIVE	fixture=3	fixture:unresolved	UNRESOLVED	Dormant
+NODE	conductor:rank1-row33	cortex-circuit	Not dormant	0	0	2	14	MEASURED	ACTIVE	fixture=4	fixture:identity	SUPPORTED	Identity
+NODE	conductor:rank1-row1536	cortex-circuit	Outside layer	0	0	2	15	MEASURED	ACTIVE	fixture=5	fixture:invalid	SUPPORTED	Dormant

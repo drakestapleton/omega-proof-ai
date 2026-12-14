@@ -1,0 +1,2 @@
+record_type	slug_or_src	kind_or_dst	rel_or_title	x_or_weight	y_or_gauge	z_evid	t_causal	epistemic_state	disposition	sha256_or_metric	provenance	claim_disposition	comp_class
+NODE	conductor:rank1-row29	cortex-circuit	Simultaneous candidate	0	0	2	12	MEASURED	ACTIVE	fixture=6	fixture:tie	SUPPORTED	Dormant
