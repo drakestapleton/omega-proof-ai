@@ -1,0 +1,2 @@
+record_type	slug_or_src	kind_or_dst	rel_or_title	x_or_weight	y_or_gauge	z_evid	t_causal	epistemic_state	disposition	sha256_or_metric	provenance
+NODE	disc:artisan_a9_gb156m_forge	discovery	A9 Blind Neural Discovery GB10_156M: FORGE(sci_physics+sci_math+sci_verify @ 0.375)	340	-220	2	20	MEASURED	ACTIVE	indiv_pass_4=4|mean_delta=-0.117518|worst_prot=-0.036859|comp_class=Cooperative	file:omega-loom/docs/evidence/artisan-a9/A9_RECEIPT.md

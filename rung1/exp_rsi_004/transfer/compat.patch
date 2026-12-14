@@ -1,0 +1,283 @@
+--- project.om
++++ project.om
+@@ -753 +753 @@
+-  memb = add mul mul VOCAB_V get g_cfg 1 8 mul get g_cfg 4 5
++  memb = txMemory
+@@ -826,0 +827,4 @@
++  ret txWte fd hl
++end
++
++fn txWte fd long hl ulong to int
+@@ -903 +907,6 @@
+-    bo = add base mul bi 20
++    txDecode add base mul bi 20 woff mul bi 32
++    bi = add bi 1
++  end
++end
++
++fn txDecode bo ulong woff ulong e0 ulong to void
+@@ -905 +913,0 @@
+-    e0 = mul bi 32
+@@ -914,2 +921,0 @@
+-    bi = add bi 1
+-  end
+@@ -1060,0 +1067,4 @@
++  ret txRecords d dom p_rec
++end
++
++fn txRecords d ulong dom ulong p_rec ulong to int
+@@ -1123,0 +1134,5 @@
++  txMul slot d
++end
++
++fn txMul slot ulong d ulong to void
++  acc = 0.0f64
+@@ -1130 +1145,2 @@
+-      acc = add acc mul get g_phi f2 get g_spw add woff add mul f2 d j
++      pos = add woff add mul f2 d j
++      acc = add acc mul get g_phi f2 get g_spw pos
+@@ -1199,0 +1216,4 @@
++fn txInc k ulong row ulong scale f64 to void
++  put g_dom_grad k add get g_dom_grad k mul scale get g_wte row
++end
++
+@@ -1214 +1234 @@
+-        put g_dom_grad add goff j add get g_dom_grad add goff j mul rscale get g_wte add row j
++        txInc add goff j add row j rscale
+@@ -1247,0 +1268,8 @@
++    txSpec d gidx
++    gidx = add gidx 1
++  end
++  txGrad d
++  txTarget d
++end
++
++fn txSpec d ulong gidx ulong to void
+@@ -1259,2 +1287,3 @@
+-    gidx = add gidx 1
+-  end
++end
++
++fn txGrad d ulong to void
+@@ -1278,0 +1308,3 @@
++end
++
++fn txTarget d ulong to void
+@@ -1290,0 +1323,7 @@
++      txLog s2 p2
++    end
++    s2 = add s2 1
++  end
++end
++
++fn txLog s2 ulong p2 ulong to void
+@@ -1297,3 +1335,0 @@
+-    end
+-    s2 = add s2 1
+-  end
+@@ -1315,0 +1352,11 @@
++    txPair gidx p sa sb w
++    ce_sum = add ce_sum ce_from_ell get g_all_yt gidx
++  end
++  ret sub mul ce_sum 0.25f64 get g_base_dom_ce TARGET_DOM
++end
++
++fn txEll v ulong eb f64 w f64 delta f64 to void
++  put g_ell v add eb mul w delta
++end
++
++fn txPair gidx ulong p ulong sa ulong sb ulong w f64 to void
+@@ -1324 +1371 @@
+-      put g_ell v add eb mul w add da db
++      txEll v eb w add da db
+@@ -1327,3 +1373,0 @@
+-    ce_sum = add ce_sum ce_from_ell get g_all_yt gidx
+-  end
+-  ret sub mul ce_sum 0.25f64 get g_base_dom_ce TARGET_DOM
+@@ -1336,11 +1380 @@
+-    be = mul gidx VOCAB_V
+-    la = mul add mul sa 4 p VOCAB_V
+-    lb = mul add mul sb 4 p VOCAB_V
+-    lc = mul add mul sc 4 p VOCAB_V
+-    v = ulong 0
+-    while lt v VOCAB_V bound 4100
+-      eb = get g_ell_base add be v
+-      sm = add add get g_sp_dell add la v get g_sp_dell add lb v get g_sp_dell add lc v
+-      put g_ell v add eb mul w sm
+-      v = add v 1
+-    end
++    txTripleOffsets gidx p sa sb sc w
+@@ -1351,0 +1386,23 @@
++fn txTripleOffsets gidx ulong p ulong sa ulong sb ulong sc ulong w f64 to void
++  la = mul add mul sa 4 p VOCAB_V
++  lb = mul add mul sb 4 p VOCAB_V
++  lc = mul add mul sc 4 p VOCAB_V
++  txTriple mul gidx VOCAB_V la lb lc w
++end
++
++fn txThreeLogits a ulong b ulong c ulong v ulong to f64
++  x = get g_sp_dell add a v
++  x = add x get g_sp_dell add b v
++  ret add x get g_sp_dell add c v
++end
++
++fn txTriple be ulong la ulong lb ulong lc ulong w f64 to void
++  v = ulong 0
++  while lt v VOCAB_V bound 4100
++    eb = get g_ell_base add be v
++    sm = txThreeLogits la lb lc v
++    put g_ell v add eb mul w sm
++    v = add v 1
++  end
++end
++
+@@ -1356,0 +1414,11 @@
++    txApplyPair gidx first_s second_s w d
++    ce_sum = add ce_sum ce_from_ell get g_all_yt gidx
++  end
++  ret sub mul ce_sum 0.25f64 get g_base_dom_ce TARGET_DOM
++end
++
++fn txMix j ulong w f64 to void
++  put g_h_tmp j add get g_h_tmp j mul w get g_d_tmp j
++end
++
++fn txApplyPair gidx ulong first_s ulong second_s ulong w f64 d ulong to void
+@@ -1361 +1429 @@
+-      put g_h_tmp j add get g_all_z add bz j mul w get g_sp_delta add d1 j
++      txEditDelta j bz w d1
+@@ -1367 +1435 @@
+-      put g_h_tmp j2 add get g_h_tmp j2 mul w get g_d_tmp j2
++      txMix j2 w
+@@ -1371,3 +1438,0 @@
+-    ce_sum = add ce_sum ce_from_ell get g_all_yt gidx
+-  end
+-  ret sub mul ce_sum 0.25f64 get g_base_dom_ce TARGET_DOM
+@@ -1383,0 +1449,4 @@
++fn txPairRecord idx ulong sa ulong sb ulong op ulong to void
++  record_raw_cand idx 0 sa sb 9 op
++end
++
+@@ -1404 +1473 @@
+-          record_raw_cand idx 0 sa sb 9 op
++          txPairRecord idx sa sb op
+@@ -1413,0 +1483,4 @@
++  ret txTriples idx
++end
++
++fn txTriples idx ulong to ulong
+@@ -1508 +1580,0 @@
+-  sc = get g_rc_sc ridx
+@@ -1511,0 +1584,31 @@
++    txSumThree gidx sa sb get g_rc_sc ridx w
++    ret
++  end
++  if eq op 0
++    txSumTwo gidx sa sb w
++    ret
++  end
++  txSeq gidx sa sb op w
++end
++
++fn txEditDelta j ulong bz ulong w f64 d1 ulong to void
++  txEdit j bz w get g_sp_delta add d1 j
++end
++
++fn txEdit j ulong bz ulong w f64 sm f64 to void
++  put g_h_tmp j add get g_all_z add bz j mul w sm
++end
++
++fn txTwo a ulong b ulong j ulong to f64
++  x = get g_sp_delta add a j
++  ret add x get g_sp_delta add b j
++end
++
++fn txThree da ulong db ulong dc ulong j ulong to f64
++  x = txTwo da db j
++  ret add x get g_sp_delta add dc j
++end
++
++fn txSumThree gidx ulong sa ulong sb ulong sc ulong w f64 to void
++    d = get g_cfg 1
++    bz = mul gidx MAX_D
+@@ -1517,2 +1620,2 @@
+-      sm = add add get g_sp_delta add da j get g_sp_delta add db j get g_sp_delta add dc j
+-      put g_h_tmp j add get g_all_z add bz j mul w sm
++      sm = txThree da db dc j
++      txEdit j bz w sm
+@@ -1521,3 +1624,5 @@
+-    ret
+-  end
+-  if eq op 0
++end
++
++fn txSumTwo gidx ulong sa ulong sb ulong w f64 to void
++    d = get g_cfg 1
++    bz = mul gidx MAX_D
+@@ -1528,2 +1633,2 @@
+-      sm2 = add get g_sp_delta add da2 j2 get g_sp_delta add db2 j2
+-      put g_h_tmp j2 add get g_all_z add bz j2 mul w sm2
++      sm2 = txTwo da2 db2 j2
++      txEdit j2 bz w sm2
+@@ -1532,2 +1637,5 @@
+-    ret
+-  end
++end
++
++fn txSeq gidx ulong sa ulong sb ulong op ulong w f64 to void
++  d = get g_cfg 1
++  bz = mul gidx MAX_D
+@@ -1543 +1651 @@
+-    put g_h_tmp j3 add get g_all_z add bz j3 mul w get g_sp_delta add d1 j3
++    txEditDelta j3 bz w d1
+@@ -1549 +1657 @@
+-    put g_h_tmp j4 add get g_h_tmp j4 mul w get g_d_tmp j4
++    txMix j4 w
+@@ -1595,0 +1704,4 @@
++fn txProject j ulong coef f64 off ulong to void
++  put g_v_work j sub get g_v_work j mul coef get g_dom_grad off
++end
++
+@@ -1613 +1725 @@
+-              put g_v_work j sub get g_v_work j mul coef get g_dom_grad add goff j
++              txProject j coef add goff j
+@@ -1636 +1748 @@
+-      put g_h_tmp j add get g_all_z add bz j mul scale_v get g_v_work j
++      txEdit j bz scale_v get g_v_work j
+@@ -1648,0 +1761,4 @@
++fn txAcc j ulong dj f64 to void
++  put g_v_work j add get g_v_work j mul 0.25f64 dj
++end
++
+@@ -1663 +1779 @@
+-      put g_v_work j add get g_v_work j mul 0.25f64 dj
++      txAcc j dj
+@@ -1674 +1790 @@
+-      put g_v_work j1 sub get g_v_work j1 mul eta get g_dom_grad add toff j1
++      txProject j1 eta add toff j1
+@@ -1678,0 +1795,4 @@
++  txSearch
++end
++
++fn txSearch to void
+@@ -2051,0 +2172,4 @@
++  ret txSubmit k ridx
++end
++
++fn txSubmit k ulong ridx ulong to int
+@@ -2055 +2179,2 @@
+-  rhash = fnv_mix2 add shl k 16 ridx add shl get g_sl_op k 8 get g_rc_wi ridx
++  word = add shl get g_sl_op k 8 get g_rc_wi ridx
++  rhash = fnv_mix2 add shl k 16 ridx word
+@@ -2113,0 +2239,4 @@
++  ret txFinish rej adm win_k t0
++end
++
++fn txFinish rej ulong adm ulong win_k ulong t0 long to int
+@@ -2280,0 +2410,6 @@
++end
++
++note Same expression as the envelope builder, factored to keep the
++note pinned 6c562dd1 compiler within its register pool.
++fn txMemory to ulong
++  ret add mul mul VOCAB_V get g_cfg 1 8 mul get g_cfg 4 5

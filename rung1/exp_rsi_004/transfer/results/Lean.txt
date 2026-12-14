@@ -1,0 +1,19 @@
+'Transfer.sums' does not depend on any axioms
+'Transfer.changes' does not depend on any axioms
+'Transfer.proofCost' does not depend on any axioms
+'Transfer.refusedPrimary' does not depend on any axioms
+'Transfer.refusedSecondary' does not depend on any axioms
+'Transfer.failProof' does not depend on any axioms
+'Transfer.exactBias' depends on axioms: [propext]
+'Transfer.active' depends on axioms: [propext]
+'Transfer.skip' depends on axioms: [propext]
+'Transfer.cleared' depends on axioms: [propext]
+'Transfer.carryStep' depends on axioms: [propext, Quot.sound]
+'Transfer.strict' depends on axioms: [propext, Quot.sound]
+'Transfer.ppmBound' depends on axioms: [propext, Quot.sound]
+'Transfer.profileSize' does not depend on any axioms
+'Transfer.segments' does not depend on any axioms
+'Transfer.onePercent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.fixedSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.neverOnTie' does not depend on any axioms
+'Transfer.threshold' does not depend on any axioms
