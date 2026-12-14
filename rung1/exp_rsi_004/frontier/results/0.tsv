@@ -1,0 +1,35 @@
+kind	group	index	target	top	witness	activation_bits	need_milli_floor	gap_lower_q32	movement_upper_q32	excluded
+prompt	group_index_encoded_used	0	0	26	26
+frontier	0	0	2588	10	47	3fe5227c35117151	19146	172423447714	238160687520	0
+prompt	group_index_encoded_used	1	0	19	19
+frontier	1	0	287	10	10	3fcacff96a5df3fd	15682	133576225970	71466869760	1
+prompt	group_index_encoded_used	0	1	23	23
+frontier	0	1	2588	10	10	3fcd131bfdce3405	20246	197892295184	88895636320	1
+prompt	group_index_encoded_used	1	1	20	20
+frontier	1	1	287	10	10	3fadbf8ddb8e0732	15319	130489502993	19824143360	1
+prompt	group_index_encoded_used	0	2	21	21
+frontier	0	2	2588	10	10	3fe1bc7e6100d499	21757	212667520454	216903680640	0
+prompt	group_index_encoded_used	1	2	17	17
+frontier	1	2	287	10	10	0000000000000000	14231	121214659517	0	1
+prompt	group_index_encoded_used	0	3	27	27
+frontier	0	3	2588	10	10	3fe62842dd41347f	21187	207101462956	270974345440	0
+prompt	group_index_encoded_used	1	3	21	21
+frontier	1	3	287	10	10	3fcab7530e2cc3e5	14250	121381229477	71211779680	1
+prompt	group_index_encoded_used	0	4	22	22
+frontier	0	4	2588	10	10	3fe2c813ee9948df	22043	215464988702	229688362400	0
+prompt	group_index_encoded_used	1	4	19	19
+frontier	1	4	287	10	10	3fd1097143eeae29	15763	134280226346	90822480320	1
+prompt	group_index_encoded_used	0	5	22	22
+frontier	0	5	2588	10	47	3ff302912edf46cc	15998	144050692294	428440534480	0
+prompt	group_index_encoded_used	1	5	23	23
+frontier	1	5	287	10	10	3fd43f2b0572df38	12778	108835188189	107934339360	1
+prompt	group_index_encoded_used	0	6	23	23
+frontier	0	6	2588	10	48	3fef29d5ca1a89c2	19293	169732433121	343066495440	0
+prompt	group_index_encoded_used	1	6	23	23
+frontier	1	6	287	10	10	3fca0d6b146014d8	13436	114440811324	69441766880	1
+prompt	group_index_encoded_used	0	7	22	22
+frontier	0	7	2588	10	10	3fd8f06f22bbd9bb	21209	207299655607	152496591680	1
+prompt	group_index_encoded_used	1	7	22	22
+frontier	1	7	287	10	10	3fdd563d6cd7389e	14431	122929819386	156391042720	0
+excluded	add	mul
+totals	2	7

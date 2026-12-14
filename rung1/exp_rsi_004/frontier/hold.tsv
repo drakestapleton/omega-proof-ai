@@ -1,0 +1,3 @@
+record_type	slug_or_src	kind_or_dst	rel_or_title	x_or_weight	y_or_gauge	z_evid	t_causal	epistemic_state	disposition	sha256_or_metric	provenance	claim_disposition	comp_class
+NODE	rsi004:hold-1178-43a54ec6b019068398ea3508c3a570bad86548f43a69290f40245a38ea2a9a2f	cortex-circuit	EXP-RSI-004 hold on the pinned ADD panel at radius 40	260	-60	2	1263	MEASURED	ACTIVE	OMEV02=9965c1f051761d7f075fe8892535a95cbab9ae68e92f368f8bb2fb3d02a15e56	file:omega-proof-ai/rung1/exp_rsi_004/frontier/context.txt	SUPPORTED	Conditional
+EDGE	conductor:rank1-row1178	rsi004:hold-1178-43a54ec6b019068398ea3508c3a570bad86548f43a69290f40245a38ea2a9a2f	depends-on	1000	0	2	1264	MEASURED	ACTIVE	basis=code-proof	basis=code-proof|file:omega-proof-ai/rung1/exp_rsi_004/frontier/context.txt	SUPPORTED	Conditional

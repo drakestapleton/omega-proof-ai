@@ -1,0 +1,16 @@
+'Frontier.strictHigh' depends on axioms: [propext, Quot.sound]
+'Frontier.bounded' depends on axioms: [propext, Quot.sound]
+'Frontier.aggregate' depends on axioms: [propext, Quot.sound]
+'Frontier.jointValue' does not depend on any axioms
+'Frontier.strictGap' does not depend on any axioms
+'Frontier.tieOpen' depends on axioms: [propext, Quot.sound]
+'Frontier.zeroUpdate' depends on axioms: [propext]
+'Frontier.activeLimit' depends on axioms: [propext, Quot.sound]
+'Frontier.newlineLimit' depends on axioms: [propext, Quot.sound]
+'Frontier.conservation' depends on axioms: [propext, Quot.sound]
+'Frontier.blocked' does not depend on any axioms
+'RowProjection.wins_need_movement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowProjection.movement_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowProjection.zero_activation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowProjection.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowProjection.affine_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
