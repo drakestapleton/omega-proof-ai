@@ -1,0 +1,8 @@
+'DirectGeometry.frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectGeometry.hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectGeometry.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectGeometry.wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectGeometry.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectGeometry.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectGeometry.meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectGeometry.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]

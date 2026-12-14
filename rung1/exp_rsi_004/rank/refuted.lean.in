@@ -1,0 +1,6 @@
+example : 37^2 * 2^84 < leftSq * rightSq := by decide
+example : (1180416 + 1536 * 384 + 1) = 1770240 := by decide
+example : 100 * 0 + 16 ≤ 100 * 0 := by decide
+example : screen true true false = true := by decide
+example : entry 1 2 * entry 3 4 = entry 1 5 * entry 3 2 := by decide
+example : ((204 * 384) * 8 + 8) < 478030 := by decide

@@ -1,0 +1,266 @@
+PANEL_INPUT_PASS	rows=176	design_excluded=16	reverse=16	phrases=32	protected=112
+row	panel_index	length	base_top	edit_top	target	rival	base_win	edit_win	exact_state
+row	0	21	10	1321	2588	287	0	1	0
+greedy	group_index_edited_ids_sentinel4096_word	0	0	0	10	362	263	307	259	0
+greedy	group_index_edited_ids_sentinel4096_word	0	0	1	1321	47	2588	115	1126	0
+row	1	21	10	1321	2588	287	0	1	0
+greedy	group_index_edited_ids_sentinel4096_word	0	1	0	10	362	773	269	262	0
+greedy	group_index_edited_ids_sentinel4096_word	0	1	1	1321	47	2588	115	1126	0
+row	2	24	10	67	2588	287	0	0	0
+greedy	group_index_edited_ids_sentinel4096_word	0	2	0	10	97	733	1870	269	0
+greedy	group_index_edited_ids_sentinel4096_word	0	2	1	67	10	413	427	46	0
+row	3	23	10	10	2588	287	0	0	0
+greedy	group_index_edited_ids_sentinel4096_word	0	3	0	10	362	263	1667	44	0
+greedy	group_index_edited_ids_sentinel4096_word	0	3	1	10	362	3086	594	565	0
+row	4	22	10	10	2588	287	0	0	0
+greedy	group_index_edited_ids_sentinel4096_word	0	4	0	10	119	599	290	262	0
+greedy	group_index_edited_ids_sentinel4096_word	0	4	1	10	119	599	794	44	0
+row	5	21	10	1321	2588	287	0	1	0
+greedy	group_index_edited_ids_sentinel4096_word	0	5	0	10	362	1308	307	262	0
+greedy	group_index_edited_ids_sentinel4096_word	0	5	1	1321	47	2588	10	2971	0
+row	6	21	10	1321	2588	287	0	1	0
+greedy	group_index_edited_ids_sentinel4096_word	0	6	0	10	362	263	307	259	0
+greedy	group_index_edited_ids_sentinel4096_word	0	6	1	1321	47	2588	115	1126	0
+row	7	23	10	48	2588	287	0	0	0
+greedy	group_index_edited_ids_sentinel4096_word	0	7	0	10	362	256	507	269	0
+greedy	group_index_edited_ids_sentinel4096_word	0	7	1	48	2699	56	46	10	0
+row	8	19	10	10	287	2588	1	1	0
+greedy	group_index_edited_ids_sentinel4096_word	1	8	0	10	362	110	44	359	0
+greedy	group_index_edited_ids_sentinel4096_word	1	8	1	10	958	1675	262	3218	0
+row	9	24	10	10	287	2588	1	1	0
+greedy	group_index_edited_ids_sentinel4096_word	1	9	0	10	362	263	307	259	0
+greedy	group_index_edited_ids_sentinel4096_word	1	9	1	10	362	3086	273	2588	0
+row	10	20	10	10	287	2588	1	1	0
+greedy	group_index_edited_ids_sentinel4096_word	1	10	0	10	362	859	641	460	0
+greedy	group_index_edited_ids_sentinel4096_word	1	10	1	10	362	3086	273	2588	0
+row	11	19	10	10	287	2588	1	1	0
+greedy	group_index_edited_ids_sentinel4096_word	1	11	0	10	362	263	307	259	0
+greedy	group_index_edited_ids_sentinel4096_word	1	11	1	10	362	3086	273	2588	0
+row	12	18	10	10	287	2588	1	1	0
+greedy	group_index_edited_ids_sentinel4096_word	1	12	0	10	362	3086	273	39	0
+greedy	group_index_edited_ids_sentinel4096_word	1	12	1	10	71	3166	259	1585	0
+row	13	23	10	10	287	2588	1	1	0
+greedy	group_index_edited_ids_sentinel4096_word	1	13	0	10	362	263	307	259	0
+greedy	group_index_edited_ids_sentinel4096_word	1	13	1	10	362	3086	273	2588	0
+row	14	20	10	1321	287	2588	1	0	0
+greedy	group_index_edited_ids_sentinel4096_word	1	14	0	10	362	773	269	2180	0
+greedy	group_index_edited_ids_sentinel4096_word	1	14	1	1321	47	2588	115	10	0
+row	15	21	10	10	287	2588	1	1	0
+greedy	group_index_edited_ids_sentinel4096_word	1	15	0	10	362	263	307	259	0
+greedy	group_index_edited_ids_sentinel4096_word	1	15	1	10	362	3086	273	2588	0
+row	32	29	10	10	583	313	0	0	0
+row	33	26	10	1321	583	313	0	1	0
+row	34	24	10	48	583	313	1	1	0
+row	35	18	10	61	583	313	1	1	0
+row	36	23	10	10	583	313	0	0	0
+row	37	28	10	1321	583	313	0	1	0
+row	38	21	10	10	583	313	0	0	0
+row	39	27	10	10	583	313	0	0	0
+row	40	34	10	10	313	583	1	1	0
+row	41	31	10	1321	313	583	1	1	0
+row	42	28	10	1321	313	583	1	0	0
+row	43	22	10	10	313	583	0	0	0
+row	44	22	10	1321	313	583	1	1	0
+row	45	25	10	1321	313	583	0	0	0
+row	46	25	10	1321	313	583	1	1	0
+row	47	22	10	10	313	583	1	1	0
+row	48	26	10	1321	583	313	0	1	0
+row	49	22	10	32	583	313	0	1	0
+row	50	26	10	1321	583	313	0	1	0
+row	51	28	10	10	583	313	0	0	0
+row	52	23	10	10	583	313	0	0	0
+row	53	20	10	1321	583	313	0	1	0
+row	54	26	10	10	583	313	1	1	0
+row	55	26	10	2588	583	313	0	1	0
+row	56	36	10	1321	313	583	1	1	0
+row	57	22	10	1321	313	583	1	0	0
+row	58	31	10	1321	313	583	1	0	0
+row	59	27	10	10	313	583	1	1	0
+row	60	24	10	10	313	583	0	1	0
+row	61	28	10	1321	313	583	1	0	0
+row	62	26	10	1321	313	583	1	1	0
+row	63	25	10	10	313	583	1	1	0
+row	64	37	10	10	2958	982	0	1	0
+row	65	26	10	10	2958	982	1	1	0
+row	66	32	10	10	2958	982	0	1	0
+row	67	37	10	10	2958	982	0	0	0
+row	68	33	10	10	2958	982	0	1	0
+row	69	32	10	10	2958	982	0	1	0
+row	70	26	10	10	2958	982	0	1	0
+row	71	23	10	10	2958	982	0	1	0
+row	72	34	10	10	982	2958	1	1	0
+row	73	29	10	10	982	2958	1	1	0
+row	74	40	10	10	982	2958	1	1	0
+row	75	39	10	10	982	2958	1	1	0
+row	76	31	10	10	982	2958	1	1	0
+row	77	28	10	10	982	2958	1	1	0
+row	78	33	10	10	982	2958	1	1	0
+row	79	24	10	10	982	2958	1	1	0
+row	80	36	10	10	2958	982	0	1	0
+row	81	37	10	10	2958	982	0	0	0
+row	82	34	10	10	2958	982	0	0	0
+row	83	33	10	10	2958	982	0	1	0
+row	84	34	10	10	2958	982	0	1	0
+row	85	31	10	10	2958	982	1	1	0
+row	86	30	10	10	2958	982	0	0	0
+row	87	32	10	10	2958	982	0	0	0
+row	88	34	10	10	982	2958	1	1	0
+row	89	30	10	10	982	2958	1	1	0
+row	90	29	10	10	982	2958	1	1	0
+row	91	35	10	10	982	2958	1	1	0
+row	92	29	10	10	982	2958	1	1	0
+row	93	25	10	10	982	2958	1	1	0
+row	94	32	10	10	982	2958	1	1	0
+row	95	23	10	10	982	2958	1	1	0
+row	96	25	10	65	276	316	0	0	0
+row	97	29	10	10	276	316	0	0	0
+row	98	24	10	1321	276	316	0	0	0
+row	99	26	10	2588	276	316	0	0	0
+row	100	22	10	1321	276	316	0	0	0
+row	101	23	10	1321	276	316	0	0	0
+row	102	20	10	1321	276	316	0	0	0
+row	103	27	10	1321	276	316	0	0	0
+row	104	21	10	65	316	276	0	0	0
+row	105	28	10	10	316	276	1	1	0
+row	106	24	10	1321	316	276	1	1	0
+row	107	22	10	1321	316	276	1	1	0
+row	108	22	10	70	316	276	1	1	0
+row	109	30	10	1321	316	276	0	0	0
+row	110	23	10	1321	316	276	1	1	0
+row	111	23	10	2588	316	276	1	1	0
+row	112	26	10	1321	276	316	0	0	0
+row	113	25	10	65	276	316	0	0	0
+row	114	26	10	2588	276	316	0	0	0
+row	115	28	10	2588	276	316	0	0	0
+row	116	24	10	10	276	316	0	0	0
+row	117	28	10	1321	276	316	0	0	0
+row	118	26	10	1321	276	316	0	0	0
+row	119	28	10	1321	276	316	1	1	0
+row	120	25	10	1321	316	276	1	1	0
+row	121	27	10	10	316	276	1	1	0
+row	122	26	10	1321	316	276	1	1	0
+row	123	28	10	2588	316	276	1	1	0
+row	124	23	10	10	316	276	1	1	0
+row	125	28	10	1321	316	276	1	1	0
+row	126	30	10	10	316	276	1	1	0
+row	127	27	10	1321	316	276	1	1	0
+row	128	12	45	116	396	982	1	1	0
+row	129	12	10	10	313	2958	1	1	0
+row	130	22	452	452	4000	2958	1	1	0
+row	131	13	46	46	301	2958	1	1	0
+row	132	17	115	115	2576	982	0	0	0
+row	133	19	10	1631	2295	982	1	1	0
+row	134	12	259	259	259	982	1	1	0
+row	135	12	292	292	844	982	1	1	0
+row	136	10	10	10	1633	982	1	1	0
+row	137	17	262	262	427	982	1	1	0
+row	138	13	10	10	2253	982	1	0	0
+row	139	14	10	10	1954	982	1	1	0
+row	140	13	10	10	2065	982	1	1	0
+row	141	12	10	10	1920	982	1	1	0
+row	142	16	10	10	1211	982	1	1	0
+row	143	14	10	10	1670	982	1	1	0
+row	144	22	10	2588	2588	287	0	1	0
+greedy	group_index_edited_ids_sentinel4096_word	0	144	0	10	362	263	307	259	0
+greedy	group_index_edited_ids_sentinel4096_word	0	144	1	2588	10	2588	2029	262	1
+row	145	22	10	2588	287	2588	1	0	0
+greedy	group_index_edited_ids_sentinel4096_word	1	145	0	10	362	263	307	259	0
+greedy	group_index_edited_ids_sentinel4096_word	1	145	1	2588	10	2588	2029	262	0
+row	146	23	10	1321	2588	287	0	1	0
+greedy	group_index_edited_ids_sentinel4096_word	0	146	0	10	362	3086	273	307	0
+greedy	group_index_edited_ids_sentinel4096_word	0	146	1	1321	47	2588	115	1126	0
+row	147	23	10	1321	287	2588	1	0	0
+greedy	group_index_edited_ids_sentinel4096_word	1	147	0	10	362	3086	273	307	0
+greedy	group_index_edited_ids_sentinel4096_word	1	147	1	1321	47	2588	115	1126	0
+row	148	25	10	2588	2588	287	0	1	0
+greedy	group_index_edited_ids_sentinel4096_word	0	148	0	10	362	3086	273	44	0
+greedy	group_index_edited_ids_sentinel4096_word	0	148	1	2588	115	274	262	10	0
+row	149	25	10	2588	287	2588	1	0	0
+greedy	group_index_edited_ids_sentinel4096_word	1	149	0	10	362	263	307	259	0
+greedy	group_index_edited_ids_sentinel4096_word	1	149	1	2588	115	298	10	2588	0
+row	150	22	10	1321	2588	287	0	1	0
+greedy	group_index_edited_ids_sentinel4096_word	0	150	0	10	362	263	307	259	0
+greedy	group_index_edited_ids_sentinel4096_word	0	150	1	1321	47	2588	115	1126	0
+row	151	22	10	1321	287	2588	1	0	0
+greedy	group_index_edited_ids_sentinel4096_word	1	151	0	10	362	263	307	259	0
+greedy	group_index_edited_ids_sentinel4096_word	1	151	1	1321	47	2588	115	10	0
+row	152	30	10	10	2588	287	0	0	0
+greedy	group_index_edited_ids_sentinel4096_word	0	152	0	10	362	263	307	259	0
+greedy	group_index_edited_ids_sentinel4096_word	0	152	1	10	2032	307	262	1250	0
+row	153	29	10	10	287	2588	1	1	0
+greedy	group_index_edited_ids_sentinel4096_word	1	153	0	10	362	256	101	291	0
+greedy	group_index_edited_ids_sentinel4096_word	1	153	1	10	362	3086	273	2588	0
+row	154	31	10	10	2588	287	0	0	0
+greedy	group_index_edited_ids_sentinel4096_word	0	154	0	10	362	773	269	735	0
+greedy	group_index_edited_ids_sentinel4096_word	0	154	1	10	362	3086	273	2588	0
+row	155	30	10	10	287	2588	1	1	0
+greedy	group_index_edited_ids_sentinel4096_word	1	155	0	10	362	3086	273	44	0
+greedy	group_index_edited_ids_sentinel4096_word	1	155	1	10	362	3086	273	2588	0
+row	156	33	10	10	2588	287	0	0	0
+greedy	group_index_edited_ids_sentinel4096_word	0	156	0	10	362	859	307	259	0
+greedy	group_index_edited_ids_sentinel4096_word	0	156	1	10	362	3086	273	2588	0
+row	157	32	10	10	287	2588	1	1	0
+greedy	group_index_edited_ids_sentinel4096_word	1	157	0	10	362	263	307	259	0
+greedy	group_index_edited_ids_sentinel4096_word	1	157	1	10	362	3086	273	2588	0
+row	158	30	10	10	2588	287	0	0	0
+greedy	group_index_edited_ids_sentinel4096_word	0	158	0	10	362	263	307	259	0
+greedy	group_index_edited_ids_sentinel4096_word	0	158	1	10	2032	307	262	1250	0
+row	159	29	10	10	287	2588	1	1	0
+greedy	group_index_edited_ids_sentinel4096_word	1	159	0	10	362	263	307	259	0
+greedy	group_index_edited_ids_sentinel4096_word	1	159	1	10	362	3086	273	2588	0
+row	160	25	10	10	2588	287	0	0	0
+greedy	group_index_edited_ids_sentinel4096_word	0	160	0	10	362	256	101	291	0
+greedy	group_index_edited_ids_sentinel4096_word	0	160	1	10	2588	115	298	262	0
+row	161	25	10	10	287	2588	1	1	0
+greedy	group_index_edited_ids_sentinel4096_word	1	161	0	10	362	256	101	291	0
+greedy	group_index_edited_ids_sentinel4096_word	1	161	1	10	2588	115	298	262	0
+row	162	26	10	1321	2588	287	0	1	0
+greedy	group_index_edited_ids_sentinel4096_word	0	162	0	10	362	110	262	837	0
+greedy	group_index_edited_ids_sentinel4096_word	0	162	1	1321	47	2588	10	2588	0
+row	163	26	10	1321	287	2588	1	0	0
+greedy	group_index_edited_ids_sentinel4096_word	1	163	0	10	362	110	262	837	0
+greedy	group_index_edited_ids_sentinel4096_word	1	163	1	1321	47	2588	10	2588	0
+row	164	28	10	1321	2588	287	0	1	0
+greedy	group_index_edited_ids_sentinel4096_word	0	164	0	10	362	859	641	307	0
+greedy	group_index_edited_ids_sentinel4096_word	0	164	1	1321	47	2588	10	1660	0
+row	165	28	10	1321	287	2588	1	0	0
+greedy	group_index_edited_ids_sentinel4096_word	1	165	0	10	362	859	641	307	0
+greedy	group_index_edited_ids_sentinel4096_word	1	165	1	1321	47	2588	10	1660	0
+row	166	25	10	10	2588	287	0	0	0
+greedy	group_index_edited_ids_sentinel4096_word	0	166	0	10	362	263	307	259	0
+greedy	group_index_edited_ids_sentinel4096_word	0	166	1	10	2588	2029	262	1250	0
+row	167	25	10	10	287	2588	1	1	0
+greedy	group_index_edited_ids_sentinel4096_word	1	167	0	10	362	263	307	259	0
+greedy	group_index_edited_ids_sentinel4096_word	1	167	1	10	2032	718	4024	259	0
+row	168	28	10	10	2588	287	0	0	0
+greedy	group_index_edited_ids_sentinel4096_word	0	168	0	10	362	256	101	291	0
+greedy	group_index_edited_ids_sentinel4096_word	0	168	1	10	362	3086	594	565	0
+row	169	27	10	10	287	2588	1	1	0
+greedy	group_index_edited_ids_sentinel4096_word	1	169	0	10	362	256	101	291	0
+greedy	group_index_edited_ids_sentinel4096_word	1	169	1	10	362	3086	594	565	0
+row	170	29	10	10	2588	287	0	0	0
+greedy	group_index_edited_ids_sentinel4096_word	0	170	0	10	362	773	269	735	0
+greedy	group_index_edited_ids_sentinel4096_word	0	170	1	10	362	3086	273	2588	0
+row	171	28	10	10	287	2588	1	1	0
+greedy	group_index_edited_ids_sentinel4096_word	1	171	0	10	362	3086	594	352	0
+greedy	group_index_edited_ids_sentinel4096_word	1	171	1	10	362	3086	594	565	0
+row	172	31	10	10	2588	287	0	0	0
+greedy	group_index_edited_ids_sentinel4096_word	0	172	0	10	362	859	641	307	0
+greedy	group_index_edited_ids_sentinel4096_word	0	172	1	10	362	3086	594	352	0
+row	173	30	10	10	287	2588	1	1	0
+greedy	group_index_edited_ids_sentinel4096_word	1	173	0	10	362	910	2737	44	0
+greedy	group_index_edited_ids_sentinel4096_word	1	173	1	10	362	3086	594	565	0
+row	174	28	10	10	2588	287	0	0	0
+greedy	group_index_edited_ids_sentinel4096_word	0	174	0	10	362	263	307	259	0
+greedy	group_index_edited_ids_sentinel4096_word	0	174	1	10	362	3086	594	565	0
+row	175	27	10	10	287	2588	1	1	0
+greedy	group_index_edited_ids_sentinel4096_word	1	175	0	10	362	3086	594	44	0
+greedy	group_index_edited_ids_sentinel4096_word	1	175	1	10	362	3086	594	565	0
+totals	group	count	base_word	edit_word	gains	losses	base_line	edit_line	first_gains	first_losses	rival_gains	rival_losses	same_state	same_top	distinct_target_rival
+totals	0	8	0	0	0	0	0	0	0	0	4	0	0	2	8
+totals	1	8	0	0	0	0	0	0	0	0	0	1	0	7	8
+totals	2	16	0	1	1	0	0	1	2	0	6	0	0	10	16
+totals	3	16	0	0	0	0	0	0	0	0	0	6	0	10	16
+totals	4	16	0	0	0	0	0	0	0	0	0	1	0	14	16
+totals	5	96	0	0	0	0	0	0	0	0	17	4	0	51	96
+RANK_TRANSFER_REJECTED	promotions=0

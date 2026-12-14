@@ -1,0 +1,115 @@
+case	slot	goal	low_micros	high_micros	possible	base_top
+prompt	group_index_encoded_used	0	0	26	26
+case	0	2588	47925085	1000000000000	1	10
+case	8	10	10705923	1000000000000	1	115
+prompt	group_index_encoded_used	1	0	19	19
+prompt	group_index_encoded_used	2	0	22	22
+prompt	group_index_encoded_used	0	1	23	23
+case	1	2588	46759588	1000000000000	1	10
+case	9	10	8652319	1000000000000	1	115
+prompt	group_index_encoded_used	1	1	20	20
+prompt	group_index_encoded_used	2	1	16	16
+prompt	group_index_encoded_used	0	2	21	21
+case	2	2588	52495391	1000000000000	1	10
+case	10	10	5912655	1000000000000	1	115
+prompt	group_index_encoded_used	1	2	17	17
+prompt	group_index_encoded_used	2	2	16	16
+prompt	group_index_encoded_used	0	3	27	27
+case	3	2588	48675969	1000000000000	1	10
+case	11	10	9995557	1000000000000	1	115
+prompt	group_index_encoded_used	1	3	21	21
+prompt	group_index_encoded_used	2	3	22	22
+prompt	group_index_encoded_used	0	4	22	22
+case	4	2588	49247838	1000000000000	1	10
+case	12	10	6056615	1000000000000	1	115
+prompt	group_index_encoded_used	1	4	19	19
+prompt	group_index_encoded_used	2	4	33	33
+prompt	group_index_encoded_used	0	5	22	22
+case	5	2588	41332159	1000000000000	1	10
+case	13	10	6037134	1000000000000	1	115
+prompt	group_index_encoded_used	1	5	23	23
+prompt	group_index_encoded_used	2	5	19	19
+prompt	group_index_encoded_used	0	6	23	23
+case	6	2588	58662296	1000000000000	1	10
+case	14	10	6491221	1000000000000	1	115
+prompt	group_index_encoded_used	1	6	23	23
+prompt	group_index_encoded_used	2	6	18	18
+prompt	group_index_encoded_used	0	7	22	22
+case	7	2588	51641737	1000000000000	1	10
+case	15	10	7067161	1000000000000	1	115
+prompt	group_index_encoded_used	1	7	22	22
+prompt	group_index_encoded_used	2	7	22	22
+support	unmasked	productive	axis_l2_squared_bits
+support	1167	207	3feffff82a271200
+selection	feasible_masks	chosen_mask	cases	active_rows	u2_q40	v2_q44
+selection	129	231	6	204	1503549317229945	17592120316809
+rollback	all_bytes_equal=1
+constructed	fnv	changed_bytes	changed_entries
+constructed	4e350e3c8b8ccb74	478030	78336
+W2_RELOADED	all_coefficients_exact=1	unchanged_outside_mask=1
+prompt	group_index_encoded_used	0	0	26	26
+greedy	group_index_edited_ids_sentinel4096_word	0	0	0	10	362	284	97	714	0
+greedy	group_index_edited_ids_sentinel4096_word	0	0	1	2588	10	2588	115	298	1
+prompt	group_index_encoded_used	1	0	19	19
+greedy	group_index_edited_ids_sentinel4096_word	1	0	0	10	362	773	269	880	0
+greedy	group_index_edited_ids_sentinel4096_word	1	0	1	10	958	1675	262	558	0
+prompt	group_index_encoded_used	2	0	22	22
+prompt	group_index_encoded_used	0	1	23	23
+greedy	group_index_edited_ids_sentinel4096_word	0	1	0	10	362	263	1667	44	0
+greedy	group_index_edited_ids_sentinel4096_word	0	1	1	2588	10	2588	2029	262	1
+prompt	group_index_encoded_used	1	1	20	20
+greedy	group_index_edited_ids_sentinel4096_word	1	1	0	10	362	263	1667	44	0
+greedy	group_index_edited_ids_sentinel4096_word	1	1	1	10	362	3086	273	2588	0
+prompt	group_index_encoded_used	2	1	16	16
+prompt	group_index_encoded_used	0	2	21	21
+greedy	group_index_edited_ids_sentinel4096_word	0	2	0	10	362	773	269	1490	0
+greedy	group_index_edited_ids_sentinel4096_word	0	2	1	2588	10	2588	115	298	1
+prompt	group_index_encoded_used	1	2	17	17
+greedy	group_index_edited_ids_sentinel4096_word	1	2	0	10	362	263	307	259	0
+greedy	group_index_edited_ids_sentinel4096_word	1	2	1	10	362	3086	273	2588	0
+prompt	group_index_encoded_used	2	2	16	16
+prompt	group_index_encoded_used	0	3	27	27
+greedy	group_index_edited_ids_sentinel4096_word	0	3	0	10	119	599	794	44	0
+greedy	group_index_edited_ids_sentinel4096_word	0	3	1	10	119	599	794	352	0
+prompt	group_index_encoded_used	1	3	21	21
+greedy	group_index_edited_ids_sentinel4096_word	1	3	0	10	362	910	2737	44	0
+greedy	group_index_edited_ids_sentinel4096_word	1	3	1	10	362	3086	273	2588	0
+prompt	group_index_encoded_used	2	3	22	22
+prompt	group_index_encoded_used	0	4	22	22
+greedy	group_index_edited_ids_sentinel4096_word	0	4	0	10	362	263	1667	44	0
+greedy	group_index_edited_ids_sentinel4096_word	0	4	1	1321	47	2588	115	10	0
+prompt	group_index_encoded_used	1	4	19	19
+greedy	group_index_edited_ids_sentinel4096_word	1	4	0	10	362	263	1667	44	0
+greedy	group_index_edited_ids_sentinel4096_word	1	4	1	10	362	3086	273	2588	0
+prompt	group_index_encoded_used	2	4	33	33
+prompt	group_index_encoded_used	0	5	22	22
+greedy	group_index_edited_ids_sentinel4096_word	0	5	0	10	119	599	794	44	0
+greedy	group_index_edited_ids_sentinel4096_word	0	5	1	2588	10	2588	2029	262	1
+prompt	group_index_encoded_used	1	5	23	23
+greedy	group_index_edited_ids_sentinel4096_word	1	5	0	10	362	313	516	269	0
+greedy	group_index_edited_ids_sentinel4096_word	1	5	1	10	958	1675	262	3218	0
+prompt	group_index_encoded_used	2	5	19	19
+prompt	group_index_encoded_used	0	6	23	23
+greedy	group_index_edited_ids_sentinel4096_word	0	6	0	10	119	257	112	45	0
+greedy	group_index_edited_ids_sentinel4096_word	0	6	1	2588	10	1660	115	269	1
+prompt	group_index_encoded_used	1	6	23	23
+greedy	group_index_edited_ids_sentinel4096_word	1	6	0	10	362	263	307	259	0
+greedy	group_index_edited_ids_sentinel4096_word	1	6	1	10	1498	48	2699	57	0
+prompt	group_index_encoded_used	2	6	18	18
+prompt	group_index_encoded_used	0	7	22	22
+greedy	group_index_edited_ids_sentinel4096_word	0	7	0	10	362	110	44	262	0
+greedy	group_index_edited_ids_sentinel4096_word	0	7	1	2588	10	2588	2029	262	1
+prompt	group_index_encoded_used	1	7	22	22
+greedy	group_index_edited_ids_sentinel4096_word	1	7	0	10	362	773	269	284	0
+greedy	group_index_edited_ids_sentinel4096_word	1	7	1	10	3106	3079	1242	269	0
+prompt	group_index_encoded_used	2	7	22	22
+words	group_n_before_after_gain_loss	0	8	0	6	6	0
+words	group_n_before_after_gain_loss	1	8	0	0	0	0
+controls	residual_bit_equal_top1_equal_n	8	8	8
+kind	contrast	n	rival_before	rival_after	rival_gain	rival_loss	token_before	token_after	token_gain	token_loss	status
+panel	reduce_add	8	0	7	7	0	0	6	6	0	INSUFFICIENT_EVIDENCE
+panel	reduce_mul	8	8	8	0	0	0	0	0	0	INSUFFICIENT_EVIDENCE
+panel	reduce_combined	16	8	15	7	0	0	6	6	0	INSUFFICIENT_EVIDENCE
+operator_newline	selected	exact	eligible
+operator_newline	6	6	0
+RANK_DIAGNOSTIC_PASS	transfer_required=1	promotions=0

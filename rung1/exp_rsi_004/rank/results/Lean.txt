@@ -1,0 +1,16 @@
+'RankOne.minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankOne.zeroRow' depends on axioms: [propext]
+'RankOne.zeroFeature' depends on axioms: [propext]
+'RankOne.safeMantissa' does not depend on any axioms
+'RankOne.bound' does not depend on any axioms
+'RankOne.observed' does not depend on any axioms
+'RankOne.bounded' does not depend on any axioms
+'RankOne.rowCount' does not depend on any axioms
+'RankOne.payloadSize' does not depend on any axioms
+'RankOne.beforeLast' does not depend on any axioms
+'RankOne.address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankOne.roundTrip' depends on axioms: [Quot.sound]
+'RankOne.strict' depends on axioms: [propext, Quot.sound]
+'RankOne.observedGain' does not depend on any axioms
+'RankOne.necessary' depends on axioms: [propext]
+'RankOne.defaultHold' depends on axioms: [propext]

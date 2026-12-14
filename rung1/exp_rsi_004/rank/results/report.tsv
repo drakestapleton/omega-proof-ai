@@ -1,0 +1,11 @@
+group	n	base_word	edit_word	gains	losses	base_line	edit_line	first_gains	first_losses	rival_gains	rival_losses	same_state	same_top	distinct_target_rival
+0	8	0	0	0	0	0	0	0	0	4	0	0	2	8
+1	8	0	0	0	0	0	0	0	0	0	1	0	7	8
+2	16	0	1	1	0	0	1	2	0	6	0	0	10	16
+3	16	0	0	0	0	0	0	0	0	0	6	0	10	16
+4	16	0	0	0	0	0	0	0	0	0	1	0	14	16
+5	96	0	0	0	0	0	0	0	0	17	4	0	51	96
+calibration_words	6
+frobenius_times_1000000_truncated	36979251
+transfer	REJECTED
+promotions	0

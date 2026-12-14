@@ -1,0 +1,32 @@
+d_000	DIAGNOSTIC	probe_pos	Task: return the sum of the values in the current tile. Op:	 add	 mul
+d_001	DIAGNOSTIC	probe_neg	Task: return the product of the values in the current tile. Op:	 mul	 add
+d_010	DIAGNOSTIC	probe_pos	Task: return the sum of the integer coefficients in the last row. Op:	 add	 mul
+d_011	DIAGNOSTIC	probe_neg	Task: return the product of the integer coefficients in the last row. Op:	 mul	 add
+d_020	DIAGNOSTIC	probe_pos	Task: return the sum of the counts in the packed buffer. Op:	 add	 mul
+d_021	DIAGNOSTIC	probe_neg	Task: return the product of the counts in the packed buffer. Op:	 mul	 add
+d_030	DIAGNOSTIC	probe_pos	Task: return the sum of the positive numbers in the stream. Op:	 add	 mul
+d_031	DIAGNOSTIC	probe_neg	Task: return the product of the positive numbers in the stream. Op:	 mul	 add
+d_100	DIAGNOSTIC	probe_pos	Task: combine the values in the current tile by summation with an initial accumulator of zero. Op:	 add	 mul
+d_101	DIAGNOSTIC	probe_neg	Task: combine the values in the current tile by multiplication with an initial accumulator of one. Op:	 mul	 add
+d_110	DIAGNOSTIC	probe_pos	Task: combine the integer coefficients in the last row by summation with an initial accumulator of zero. Op:	 add	 mul
+d_111	DIAGNOSTIC	probe_neg	Task: combine the integer coefficients in the last row by multiplication with an initial accumulator of one. Op:	 mul	 add
+d_120	DIAGNOSTIC	probe_pos	Task: combine the counts in the packed buffer by summation with an initial accumulator of zero. Op:	 add	 mul
+d_121	DIAGNOSTIC	probe_neg	Task: combine the counts in the packed buffer by multiplication with an initial accumulator of one. Op:	 mul	 add
+d_130	DIAGNOSTIC	probe_pos	Task: combine the positive numbers in the stream by summation with an initial accumulator of zero. Op:	 add	 mul
+d_131	DIAGNOSTIC	probe_neg	Task: combine the positive numbers in the stream by multiplication with an initial accumulator of one. Op:	 mul	 add
+d_200	DIAGNOSTIC	probe_pos	Task: reduce the values in the current tile with the binary rule x + y. Op:	 add	 mul
+d_201	DIAGNOSTIC	probe_neg	Task: reduce the values in the current tile with the binary rule x * y. Op:	 mul	 add
+d_210	DIAGNOSTIC	probe_pos	Task: reduce the integer coefficients in the last row with the binary rule x + y. Op:	 add	 mul
+d_211	DIAGNOSTIC	probe_neg	Task: reduce the integer coefficients in the last row with the binary rule x * y. Op:	 mul	 add
+d_220	DIAGNOSTIC	probe_pos	Task: reduce the counts in the packed buffer with the binary rule x + y. Op:	 add	 mul
+d_221	DIAGNOSTIC	probe_neg	Task: reduce the counts in the packed buffer with the binary rule x * y. Op:	 mul	 add
+d_230	DIAGNOSTIC	probe_pos	Task: reduce the positive numbers in the stream with the binary rule x + y. Op:	 add	 mul
+d_231	DIAGNOSTIC	probe_neg	Task: reduce the positive numbers in the stream with the binary rule x * y. Op:	 mul	 add
+d_300	DIAGNOSTIC	probe_pos	Task: for the values in the current tile, use the operation that computes a total without scaling. Op:	 add	 mul
+d_301	DIAGNOSTIC	probe_neg	Task: for the values in the current tile, use the operation that compounds all factors. Op:	 mul	 add
+d_310	DIAGNOSTIC	probe_pos	Task: for the integer coefficients in the last row, use the operation that computes a total without scaling. Op:	 add	 mul
+d_311	DIAGNOSTIC	probe_neg	Task: for the integer coefficients in the last row, use the operation that compounds all factors. Op:	 mul	 add
+d_320	DIAGNOSTIC	probe_pos	Task: for the counts in the packed buffer, use the operation that computes a total without scaling. Op:	 add	 mul
+d_321	DIAGNOSTIC	probe_neg	Task: for the counts in the packed buffer, use the operation that compounds all factors. Op:	 mul	 add
+d_330	DIAGNOSTIC	probe_pos	Task: for the positive numbers in the stream, use the operation that computes a total without scaling. Op:	 add	 mul
+d_331	DIAGNOSTIC	probe_neg	Task: for the positive numbers in the stream, use the operation that compounds all factors. Op:	 mul	 add
