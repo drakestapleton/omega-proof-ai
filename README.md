@@ -10,7 +10,7 @@
 
 Ordinary AI coding and math assistants generate one token at a time from left to right and hope for the best. If they make a bad type choice on line 3 or slip a `sorry` into a Lean 4 proof, they keep plowing forward until the whole file collapses — like a builder pouring a roof before checking whether the foundation is square.
 
-**`omega-proof-ai`** is the **closed-loop verifiable-reward RSI engine** for an AlphaZero-style deterministic self-play habitat on bare silicon. It turns verified `(spec/contract -> .om -> binary/SASS telemetry -> Lean 4 -> killed neg_ctrl_* mutants)` tuples from [`omega-principia`](https://interplane.io/drakestapleton/omega-principia) into **compounding local Spark capability** — pairing compiler- and theorem-prover-in-the-loop decoding with an honest **3-repository Lean 4 proof-understanding suite**:
+**`omega-proof-ai`** is the **closed-loop verifiable-reward RSI engine** for an AlphaZero-style deterministic self-play habitat on bare silicon. It turns verified `(spec/contract -> .om -> binary/SASS telemetry -> Lean 4 -> killed neg_ctrl_* mutants)` tuples from [`omega-principia`](https://github.com/drakestapleton/omega-principia) into **compounding local Spark capability** — pairing compiler- and theorem-prover-in-the-loop decoding with an honest **3-repository Lean 4 proof-understanding suite**:
 
 - **Non-Negotiable Epistemic Floor:** `0 sorry`, `0 native_decide`, `-DwarningAsError=true`, standard core axioms (`[propext, Classical.choice, Quot.sound]`), mandatory load-bearing `neg_ctrl_*` broken-model negative controls & mutation kills, multi-node bit-exact parity, `XID_DELTA=0` on live GB10 silicon, and explicit `OPEN` / `NOT_RUN` / `NOT_QUALIFIED` boundaries.
 
@@ -96,8 +96,8 @@ shasum -a 256 -c docs/evidence/SHA256SUMS.txt
 ## Publication & Provenance
 
 - **BCG-TR Live Zenodo DOI:** [10.5281/zenodo.24755073](https://zenodo.org/records/24755073) (Concept DOI `10.5281/zenodo.24755072`)
-- **Upstream Compendium:** Extracted cleanly from [`omega-principia`](https://interplane.io/drakestapleton/omega-principia) (Paper #145 + Universal 3-Repo Proof-Understanding Suite)
-- **Tools:** Pure Seeded Omega (`omc`, [`omega-mv`](https://interplane.io/drakestapleton/omega-mv)) and [`omega-inspector`](https://github.com/drakestapleton/omega-inspector)
+- **Upstream Compendium:** Extracted cleanly from [`omega-principia`](https://github.com/drakestapleton/omega-principia) (Paper #145 + Universal 3-Repo Proof-Understanding Suite)
+- **Tools:** Pure Seeded Omega (`omc`, [`omega-mv`](https://github.com/drakestapleton/omega-mv)) and [`omega-inspector`](https://github.com/drakestapleton/omega-inspector)
 - **Author:** M. Drake Stapleton (ORCID [0009-0002-6890-7111](https://orcid.org/0009-0002-6890-7111))
 
 ### Audit Metadata (2026-11-28 Standards)
